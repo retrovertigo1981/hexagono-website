@@ -5,11 +5,11 @@ import Link from 'next/link'
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
 const FEATURES: string[] = [
-    'Actualizaciones de contenido cuando cambien tus precios, servicios o fotos',
+    'Actualizaciones cuando cambien tus precios, servicios o flujos internos',
     'Monitoreo básico — si algo se cae, te avisamos antes de que te enteres tú',
     'Hasta 2 horas de ajustes o mejoras mensuales',
     'Prioridad de respuesta frente a clientes nuevos',
-    'Respaldo mensual de tu web — nunca pierdes lo construido',
+    'Respaldo mensual de tu sistema — nunca pierdes lo construido',
 ]
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
@@ -62,7 +62,7 @@ function PlanCard() {
             <div className="mt-7 pt-5 border-t border-white/[0.07]">
                 <p className="text-[12px] leading-[1.7] text-white/30">
                     Este plan no es para todos — y está bien. Está pensado para negocios que
-                    crecen y necesitan que su web los acompañe.
+                    crecen y necesitan que su sistema los acompañe.
                 </p>
             </div>
 
@@ -95,9 +95,9 @@ export function PlanContinuidad() {
                         </p>
 
                         <h2 className="text-[clamp(2rem,4vw,3rem)] font-black tracking-[-0.04em] leading-[1.1] mb-6">
-                            Tu web entregada
+                            Tu sistema entregado
                             <br />
-                            es tuya.
+                            es tuyo.
                             <br />
                             <span className="text-[#00F0FF]">Punto.</span>
                         </h2>
@@ -105,14 +105,14 @@ export function PlanContinuidad() {
                         <p className="text-[15px] leading-[1.9] text-white/55 mb-5">
                             No existe ninguna obligación de seguir trabajando con nosotros después
                             de la entrega. El código es tuyo, el dominio es tuyo, el hosting lo
-                            eliges tú. Puedes llevar tu web a cualquier otro desarrollador mañana
+                            eliges tú. Puedes llevar tu sistema a cualquier otro equipo mañana
                             si quieres — y te va a funcionar igual.
                         </p>
 
                         <p className="text-[15px] leading-[1.9] text-white/55">
-                            Dicho eso: las webs se oxidan. Los precios cambian, los servicios
-                            evolucionan, Google actualiza sus reglas. Si en algún momento quieres
-                            que sigamos trabajando juntos para que tu web siga al día, tienes esa
+                            Dicho eso: el software envejece. Los precios cambian, los servicios
+                            evolucionan, las integraciones se actualizan. Si en algún momento quieres
+                            que sigamos trabajando juntos para que tu sistema siga al día, tienes esa
                             opción. Sin contrato anual, sin permanencia mínima — cancelas cuando
                             quieras.
                         </p>

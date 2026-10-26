@@ -3,22 +3,22 @@
 const steps = [
     {
         num: '01',
-        title: 'Entendemos tu negocio',
-        desc: 'Conversamos contigo, entendemos quiénes son tus clientes y que los hace decidir. Eso determina que poner primero, qué destacar y qué camino debe recorrer el vistitante para convertirse en contacto.',
-        tags: ['Entrevista Incial', 'Objetivos Claros', 'Arquitectura']
+        title: 'Diagnóstico',
+        desc: 'Antes de escribir una línea de código, entendemos dónde se pierde el tiempo y el dinero en tu operación.',
+        tags: ['Operación', 'Datos', 'Prioridades']
     },
     {
         num: '02',
-        title: 'Diseñamos para tu cliente',
-        desc: 'Creamos una web que se sienta tuya  \u2014 no una plantilla con tu logo encima. El diseño trabaja en silencio: le dice a tu cliente que eres profesional, que eres confiable, que merece la pena llamarte.',
-        tags: ['Diseño Original', 'Mobile First', 'Identidad Visual', 'Branding']
+        title: 'Desarrollo',
+        desc: "Código legible, pruebas reales y despliegues controlados. Nada de 'funciona en mi máquina'.",
+        tags: ['Código propio', 'Pruebas reales', 'Despliegue controlado']
     },
 
     {
         num: '03',
-        title: 'Construimos y te lo entregamos',
-        desc: 'Código limpio, rápido y tuyo al 100%. Sin plataformas de arriendo, sin Wix, sin Wordpress que se rompe solo. La web queda en tus manos para siempre \u2014 y no desaparecemos al entregar. Si algo falla en los primeros 30 dias, lo resolvemos sin discutir.',
-        tags: ['Código Propio', 'Entrega Total', '30 dias de respaldo'],
+        title: 'Evolución',
+        desc: 'Entregamos, capacitamos y quedamos disponibles. El software no es un entregable; es un activo que sigue vivo.',
+        tags: ['Capacitación', 'Soporte', 'Mejora continua'],
     },
 ]
 
@@ -33,7 +33,8 @@ export function Metodo() {
                     </h2>
                 </div>
                 <p className="text-base leading-[1.9] text-foreground/40 lg:self-end">
-                    Antes de tocar una sola línea de código, nos aseguramos de entender qué necesita tu cliente para contactarte. Eso es lo que guía cada decisión de diseño y tecnología.
+                    Antes de escribir una línea de código, revisamos dónde se pierde el tiempo y el dinero.
+                    El diagnóstico define qué construir primero y qué no vale la pena tocar.
                 </p>
             </div>
             <div className="border-t border-(--hex-border)">

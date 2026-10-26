@@ -8,88 +8,74 @@ interface Feature {
     boldEnd?: string    // texto en negrita al final (ej: "El código es 100% tuyo.")
 }
 
-interface Package {
-    id: 'esencia' | 'estudio' | 'ecom'
+interface Solution {
+    id: 'sistemas' | 'integraciones' | 'evolucion' | 'auditoria'
     tag: string
     name: string
     pitch: string
-    priceFrom: string
-    priceTo: string
-    priceLabel: string
     features: Feature[]
     time: string
     ideal: string
-    featured?: boolean
-    featuredLabel?: string
     ctaVariant: 'cyan' | 'amber' | 'ghost'
 }
 
-// ─── Data (ACTUALIZADO) ──────────────────────────────────────────────────────
-const PACKAGES: Package[] = [
+// ─── Data ────────────────────────────────────────────────────────────────────
+const SOLUTIONS: Solution[] = [
     {
-        id: 'esencia',
-        tag: 'Para empezar',
-        name: 'Presencia Digital',
-        pitch: '"Valida tu negocio en línea. Genera confianza inmediata y convierte la primera visita en un contacto real."',
-        priceFrom: '$220.000',
-        priceTo: '$280.000',
-        priceLabel: 'CLP · precio fijo · sin sorpresas',
+        id: 'sistemas',
+        tag: 'Para operar',
+        name: 'Sistemas a medida',
+        pitch: 'El software que tu operación necesita, hecho desde cero. Sin licencias, sin límites de usuarios, sin depender de un proveedor que desaparece.',
         features: [
-            { bold: 'Una página que le explica a tu cliente', text: ' quién eres, qué ofreces y cómo contactarte', boldEnd: '— sin confusión' },
-            { text: 'Diseño original creado específicamente para tu modelo de negocio, no sacado de una librería genérica' },
-            { text: 'Optimizada para móvil: donde hoy ocurren más del 80% de las búsquedas y decisiones de compra' },
-            { text: 'Botón de WhatsApp o formulario de contacto integrado y funcionando desde el día 1' },
-            { text: 'Carga rápida y estructura técnica optimizada para que Google te indexe correctamente' },
-            { bold: 'El código es 100% tuyo.', text: ' Pagas una sola vez. Sin mensualidades, sin dependencias externas.' },
+            { bold: 'Una sola fuente de verdad.', text: ' Ventas, stock, clientes y documentos en el mismo lugar.' },
+            { text: 'Accesos por rol: cada persona ve lo que necesita ver.' },
+            { bold: 'El código es tuyo.', text: ' Puedes moverlo, modificarlo o cambiar de proveedor cuando quieras.' },
         ],
-        time: '5 a 7 días hábiles',
-        ideal: 'Emprendedores y profesionales que dan el salto de depender solo de redes sociales a tener un activo web propio, rápido y profesional.',
+        time: '4 a 8 semanas',
+        ideal: 'Para negocios que ya no pueden operar con planillas sueltas y mensajes cruzados.',
         ctaVariant: 'cyan',
     },
     {
-        id: 'estudio',
-        tag: 'Para crecer',
-        name: 'Autoridad Comercial',
-        pitch: '"Una plataforma que presenta tu empresa en serio, automatiza el contacto y trabaja para ti mientras gestionas tu negocio."',
-        priceFrom: '$550.000',
-        priceTo: '$750.000',
-        priceLabel: 'CLP · precio fijo · sin mensualidades',
+        id: 'integraciones',
+        tag: 'Para conectar',
+        name: 'Integraciones y automatización',
+        pitch: 'Conectamos tu CRM, tu correo, tu WhatsApp y tu facturación. Que los datos fluyan solos, no a punta de copiar y pegar.',
         features: [
-            { bold: 'Web completa de 5 a 8 secciones:', text: ' inicio, servicios, sobre nosotros, contacto', boldEnd: 'y lo que tu flujo necesite' },
-            { text: 'Arrancamos con una semana de estrategia — entendemos tu negocio antes de diseñar una sola pantalla' },
-            { text: 'El visitante entiende en segundos por qué elegirte a ti y no a tu competencia' },
-            { text: 'Rendimiento y velocidad de nivel corporativo — sin el costo ni la burocracia de una agencia grande' },
-            { text: 'Estructura SEO semántico y datos estructurados para que los motores de búsqueda (y la IA) te recomienden' },
-            { text: 'Segura, escalable y con experiencia de usuario impecable en cualquier dispositivo' },
-            { bold: 'Código propio, tuyo para siempre.', text: ' Sin WordPress que se actualiza y rompe, sin Wix que te ata a su ecosistema.' },
+            { text: 'Un cliente nuevo se crea una vez y aparece donde tiene que aparecer.' },
+            { text: 'Cotizaciones, respaldos y avisos que se disparan sin intervención manual.' },
+            { text: 'Menos tareas repetitivas para tu equipo. Menos errores de transcripción.' },
         ],
-        time: '3 a 4 semanas',
-        ideal: 'Empresas y profesionales que necesitan una presencia que refleje su nivel real de servicio — y dejar de perder oportunidades por una web que no convence.',
-        featured: true,
-        featuredLabel: 'Más solicitado',
+        time: '2 a 4 semanas',
+        ideal: 'Para equipos que pasan el día moviendo datos de una herramienta a otra.',
         ctaVariant: 'amber',
     },
     {
-        id: 'ecom',
-        tag: 'Para vender',
-        name: 'Ventas Autónomas',
-        pitch: '"Tu sucursal digital abierta 24/7. Vende con pagos chilenos integrados y sin depender de que alguien te escriba por Instagram."',
-        priceFrom: '$950.000',
-        priceTo: '$1.600.000',
-        priceLabel: 'CLP · inversión única · sin arriendo eterno',
+        id: 'evolucion',
+        tag: 'Para crecer',
+        name: 'Evolución de sistemas',
+        pitch: 'Tu sistema actual funciona, pero ya no da para más. Lo auditamos, lo mejoramos y lo preparamos para lo que viene.',
         features: [
-            { bold: 'Tienda completa donde tus clientes pueden', text: ' ver, elegir y pagar sin salir del sitio' },
-            { text: 'Pagos con Webpay, MercadoPago y transferencia — los métodos que usan tus clientes en Chile' },
-            { text: 'Catálogo inteligente con búsqueda, filtros y categorías que reducen la fricción y aumentan el ticket promedio' },
-            { text: 'SEO técnico y estructura optimizada para que aparezcas cuando buscan lo que tú vendes' },
-            { text: 'Velocidad extrema en móvil: la mayoría de compras online en Chile nacen en el teléfono' },
-            { text: 'Tú administras productos, precios y stock sin depender de un desarrollador para cambios básicos' },
-            { bold: 'Estabilidad garantizada.', text: ' Construida para aguantar tráfico real sin caerse en campañas o fechas altas.' },
-            { text: 'Pagas una vez y la tienda es tuya — sin comisiones de plataforma, sin cuotas mensuales' },
+            { text: 'Revisamos el código, la base de datos y los puntos que hoy te frenan.' },
+            { text: 'Mejoramos por etapas, sin detener la operación.' },
+            { text: 'Documentamos lo que queda para que no dependas de una sola persona.' },
         ],
-        time: '5 a 8 semanas',
-        ideal: 'Comercios y marcas que quieren vender en internet con control total, sin depender de algoritmos ni pagar comisiones por venta.',
+        time: '3 a 6 semanas',
+        ideal: 'Para empresas que ya tienen un sistema y necesitan que rinda de verdad.',
         ctaVariant: 'ghost',
+    },
+    {
+        id: 'auditoria',
+        tag: 'Para dormir tranquilo',
+        name: 'Auditoría y seguridad de datos',
+        pitch: 'Revisamos cómo tratas la información de tus clientes y la alineamos con la normativa vigente. Sin sustos, sin multas.',
+        features: [
+            { text: 'Revisión de accesos, respaldos y datos personales.' },
+            { text: 'Ajustes concretos y documentados, priorizados por riesgo.' },
+            { text: 'Te dejamos claro qué tienes que hacer y qué ya está cubierto.' },
+        ],
+        time: '1 a 2 semanas',
+        ideal: 'Para negocios que manejan datos de clientes y quieren hacer las cosas bien.',
+        ctaVariant: 'cyan',
     },
 ]
 
@@ -126,11 +112,21 @@ function IconEcom() {
         </svg>
     )
 }
+function IconAuditoria() {
+    return (
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <path d="M24 4L40 12V24C40 33 33 40 24 44C15 40 8 33 8 24V12L24 4Z" stroke="#00F0FF" strokeWidth="1" fill="none" opacity=".5" />
+            <rect x="18" y="22" width="12" height="10" rx="1.5" stroke="#00F0FF" strokeWidth="1" opacity=".7" />
+            <path d="M20 22V19C20 16.8 21.8 15 24 15C26.2 15 28 16.8 28 19V22" stroke="#00F0FF" strokeWidth="1" opacity=".7" />
+        </svg>
+    )
+}
 
-const ICONS: Record<Package['id'], React.FC> = {
-    esencia: IconEsencia,
-    estudio: IconEstudio,
-    ecom: IconEcom,
+const ICONS: Record<Solution['id'], React.FC> = {
+    sistemas: IconEsencia,
+    integraciones: IconEstudio,
+    evolucion: IconEcom,
+    auditoria: IconAuditoria,
 }
 
 // Renderiza un feature con fragmentos en negrita
@@ -158,7 +154,7 @@ function FeatureItem({ feature }: { feature: Feature }) {
 }
 
 // Estilos de CTA por variante
-const CTA_STYLES: Record<Package['ctaVariant'], string> = {
+const CTA_STYLES: Record<Solution['ctaVariant'], string> = {
     cyan: [
         'inline-flex items-center gap-2 px-5 py-3 rounded text-[11px] tracking-widest uppercase font-mono font-bold',
         'transition-all duration-200',
@@ -179,22 +175,24 @@ const CTA_STYLES: Record<Package['ctaVariant'], string> = {
     ].join(' '),
 }
 
-// Estilos del nombre por paquete
-const NAME_STYLES: Record<Package['id'], string> = {
-    esencia: 'text-[#00F0FF]',
-    estudio: 'text-[#FF6B35]',
-    ecom: 'bg-gradient-to-r from-[#FF6B35] to-[#00F0FF] bg-clip-text text-transparent',
+// Estilos del nombre por solución
+const NAME_STYLES: Record<Solution['id'], string> = {
+    sistemas: 'text-[#00F0FF]',
+    integraciones: 'text-[#FF6B35]',
+    evolucion: 'bg-gradient-to-r from-[#FF6B35] to-[#00F0FF] bg-clip-text text-transparent',
+    auditoria: 'text-[#00F0FF]',
 }
 
 // Accent line top del card
-const ACCENT_STYLES: Record<Package['id'], string> = {
-    esencia: 'bg-[#00F0FF]',
-    estudio: 'bg-[#FF6B35]',
-    ecom: 'bg-gradient-to-r from-[#FF6B35] to-[#00F0FF]',
+const ACCENT_STYLES: Record<Solution['id'], string> = {
+    sistemas: 'bg-[#00F0FF]',
+    integraciones: 'bg-[#FF6B35]',
+    evolucion: 'bg-gradient-to-r from-[#FF6B35] to-[#00F0FF]',
+    auditoria: 'bg-[#00F0FF]',
 }
 
-function PackageCard({ pkg }: { pkg: Package }) {
-    const Icon = ICONS[pkg.id]
+function SolutionCard({ solution }: { solution: Solution }) {
+    const Icon = ICONS[solution.id]
     return (
         <div className="relative bg-[#0A0A0A] flex flex-col overflow-hidden transition-colors duration-300 hover:bg-[#0e0e0e] group px-11 py-[52px] max-md:px-8 max-md:py-10">
             {/* Accent top line — scale on hover */}
@@ -203,58 +201,43 @@ function PackageCard({ pkg }: { pkg: Package }) {
                     'absolute top-0 left-0 right-0 h-[2px]',
                     'scale-x-0 origin-left transition-transform duration-500',
                     'group-hover:scale-x-100',
-                    ACCENT_STYLES[pkg.id],
+                    ACCENT_STYLES[solution.id],
                 ].join(' ')}
             />
-            {/* Featured badge */}
-            {pkg.featured && (
-                <span className="absolute top-5 right-5 font-mono text-[9px] tracking-[.2em] uppercase px-3 py-[5px] rounded-full bg-[#FF6B35] text-[#0A0A0A] font-bold">
-                    {pkg.featuredLabel}
-                </span>
-            )}
             {/* Icon */}
             <div className="w-12 h-12 mb-7">
                 <Icon />
             </div>
             {/* Tag + Name */}
             <span className="font-mono text-[9px] tracking-[.25em] text-white/30 uppercase mb-2.5">
-                {pkg.tag}
+                {solution.tag}
             </span>
-            <h3 className={`text-[2rem] font-black tracking-[-0.04em] mb-2 leading-none ${NAME_STYLES[pkg.id]}`}>
-                {pkg.name}
+            <h3 className={`text-[2rem] font-black tracking-[-0.04em] mb-2 leading-none ${NAME_STYLES[solution.id]}`}>
+                {solution.name}
             </h3>
             {/* Pitch */}
-            <p className="text-[13px] leading-[1.7] text-white/40 mb-7 italic">
-                {pkg.pitch}
+            <p className="text-[13px] leading-[1.7] text-white/40 mb-7">
+                {solution.pitch}
             </p>
             {/* Divider */}
             <div className="h-px bg-white/[0.07] mb-7" />
-            {/* Price */}
-            <div className="text-[1.5rem] font-black tracking-[-0.03em] mb-1 text-white">
-                {pkg.priceFrom}{' '}
-                <span className="text-[.9rem] text-white/30">–</span>{' '}
-                {pkg.priceTo}
-            </div>
-            <div className="font-mono text-[11px] text-white/35 mb-6">
-                {pkg.priceLabel}
-            </div>
             {/* Features */}
             <ul className="flex flex-col gap-3 flex-1 mb-9">
-                {pkg.features.map((f, i) => (
+                {solution.features.map((f, i) => (
                     <FeatureItem key={i} feature={f} />
                 ))}
             </ul>
             {/* Time */}
             <div className="font-mono text-[10px] tracking-[.15em] text-white/25 uppercase mb-6 flex items-center gap-2 before:content-[''] before:w-5 before:h-px before:bg-white/15">
-                ⏱ {pkg.time}
+                ⏱ {solution.time}
             </div>
             {/* Ideal */}
             <div className="text-[12px] leading-[1.7] text-white/30 px-[18px] py-[14px] bg-white/[0.03] rounded border-l-2 border-[rgba(255,107,53,0.3)] mb-7 italic">
-                {pkg.ideal}
+                {solution.ideal}
             </div>
             {/* CTA */}
-            <Link href="#contacto" className={CTA_STYLES[pkg.ctaVariant]}>
-                Quiero este paquete →
+            <Link href="#contacto" className={CTA_STYLES[solution.ctaVariant]}>
+                Cotizar solución →
             </Link>
         </div>
     )
@@ -264,19 +247,19 @@ function PackageCard({ pkg }: { pkg: Package }) {
 export function Paquetes() {
     return (
         <section
-            id="paquetes"
+            id="soluciones"
             className="bg-[#141414] border-t border-white/[0.07] py-[140px] px-12 max-md:px-6 max-md:py-20"
         >
             <div className="max-w-[1300px] mx-auto">
                 {/* ── Ancla de valor ── */}
                 <div className="mb-[60px] px-10 py-8 border-l-2 border-[#FF6B35] bg-[rgba(255,107,53,0.04)]">
                     <p className="font-mono text-[9px] tracking-[.25em] text-[#FF6B35] uppercase mb-3">
-                        Una cosa antes de ver los precios
+                        Antes de cotizar
                     </p>
                     <p className="text-[16px] leading-[1.8] text-white/70 max-w-[1200px]">
-                        Una web mal hecha no es gratis. Te cuesta cada cliente que llega, no entiende
-                        lo que ofreces en los primeros segundos y se va. Ese costo es invisible pero
-                        real. Lo que ves abajo no es un gasto — es lo que cuesta dejar de perderlo.
+                        La mayoría de los problemas de operación no se arreglan comprando otra herramienta.
+                        Se arreglan ordenando la información y automatizando lo que hoy se hace a mano.
+                        Eso es lo que hacemos.
                     </p>
                 </div>
                 {/* ── Header ── */}
@@ -284,25 +267,24 @@ export function Paquetes() {
                     <div className="flex justify-between items-end flex-wrap gap-6 mb-4">
                         <div>
                             <p className="font-mono text-[13px] tracking-[.3em] text-primary uppercase">
-                                {'// 03 — Paquetes y precios'}
+                                {'// 03 — Líneas de Soluciones'}
                             </p>
                             <h2 className="text-[clamp(2.5rem,5vw,4rem)] font-black tracking-[-0.05em] leading-none mt-1">
-                                Precio fijo.{' '}
+                                Tecnología a la medida.{' '}
                                 <br />
-                                <span className="text-[#FF6B35]">Sin letra chica.</span>
+                                <span className="text-[#FF6B35]">Sin humo.</span>
                             </h2>
                         </div>
                     </div>
                     <p className="text-[15px] leading-[1.8] text-white/[0.38] max-w-[560px]">
-                        Tres puntos de entrada según lo que necesitas ahora. Sabes exactamente qué
-                        recibes, cuánto demora y cuánto cuesta — antes de comprometer un peso. Y si
-                        después quieres que sigamos trabajando juntos, tienes esa opción también.
+                        Cuatro formas de entrar. Si tu problema no calza exacto en una, lo conversamos
+                        y armamos el alcance que corresponde. Sin paquetes rígidos ni letra chica.
                     </p>
                 </div>
                 {/* ── Cards grid ── */}
-                <div className="grid grid-cols-3 gap-[2px] bg-white/[0.07] border border-white/[0.07] rounded-md overflow-hidden max-[960px]:grid-cols-1">
-                    {PACKAGES.map((pkg) => (
-                        <PackageCard key={pkg.id} pkg={pkg} />
+                <div className="grid grid-cols-2 gap-[2px] bg-white/[0.07] border border-white/[0.07] rounded-md overflow-hidden max-[960px]:grid-cols-1">
+                    {SOLUTIONS.map((solution) => (
+                        <SolutionCard key={solution.id} solution={solution} />
                     ))}
                 </div>
                 {/* ── Nota transparencia ── */}
@@ -311,10 +293,10 @@ export function Paquetes() {
                         Transparencia
                     </span>
                     <p className="text-[14px] leading-[1.7] text-white/40 flex-1 min-w-[200px]">
-                        ¿No sabes qué paquete necesitas?{' '}
+                        ¿No sabes qué necesitas?{' '}
                         <strong className="text-white">Conversemos primero.</strong>{' '}
-                        Te ayudamos a identificar qué tiene más sentido para tu negocio hoy — sin
-                        compromiso y sin presionarte a elegir el más caro.
+                        Revisamos tu operación y te decimos qué conviene resolver ahora y qué puede
+                        esperar. Sin compromiso y sin venderte lo que no necesitas.
                     </p>
                     <Link
                         href="#contacto"

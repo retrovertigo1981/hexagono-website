@@ -16,9 +16,9 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'HEXAGONO 8 - Desarrollo Web',
+  title: 'HEXAGONO 8 — Software para Pymes',
   description:
-    "Agencia de desarrollo web, Diseño original, codigo robusto, estrategia de conversión, Rancagua, Rengo, Region de O'Higgins, Chile",
+    'Construimos sistemas, integraciones y automatizaciones para pymes. Código propio, sin arriendos mensuales.',
   // icons: {
   //   icon: [
   //     { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },

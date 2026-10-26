@@ -5,7 +5,7 @@ import { useState } from 'react'
 const info = [
     'hola@hexagono.cl',
     'Rancagua \u00B7 Santiago, Chile',
-    'Respuesta en < 24 horas habiles',
+    'Respuesta en < 24 horas hábiles',
 ]
 
 export function Contacto() {
@@ -21,7 +21,8 @@ export function Contacto() {
                         Empezar<br />proyecto
                     </h2>
                     <p className="text-[15px] leading-[1.9] text-[rgba(10,10,10,0.5)] mb-10">
-                        Sin formularios eternos, sin contratos innecesarios. Solo una conversacion honesta sobre si somos el equipo que necesitas &mdash; y que paquete se ajusta mejor.
+                        Sin formularios eternos ni contratos innecesarios. Cuéntanos qué se te está
+                        complicando y vemos si somos el equipo que necesitas.
                     </p>
                     <div className="flex flex-col gap-4">
                         {info.map((text, i) => (
@@ -42,7 +43,7 @@ export function Contacto() {
                             </label>
                             <input
                                 type="text"
-                                placeholder="Maria Pérez - Tienda Machali"
+                                placeholder="María Pérez - Tienda Machalí"
                                 value={formData.name}
                                 onChange={e => setFormData(p => ({ ...p, name: e.target.value }))}
                                 className="w-full bg-[#ffffff] border border-[rgba(10,10,10,0.12)] rounded-sm px-[18px] py-[15px] font-sans text-sm text-[var(--hex-black)] outline-none transition-all duration-200 focus:border-primary focus:shadow-[0_0_0_3px_rgba(255,107,53,0.1)]"
@@ -63,19 +64,20 @@ export function Contacto() {
                     </div>
                     <div>
                         <label className="font-mono text-[9px] tracking-[0.25em] uppercase text-[rgba(10,10,10,0.4)] block mb-[7px]">
-                            Paquete de interes
+                            Solución de interés
                         </label>
                         <select
                             value={formData.paquete}
                             onChange={e => setFormData(p => ({ ...p, paquete: e.target.value }))}
                             className="w-full bg-[#ffffff] border border-[rgba(10,10,10,0.12)] rounded-sm px-[18px] py-[15px] font-sans text-sm text-[var(--hex-black)] outline-none transition-all duration-200 focus:border-primary focus:shadow-[0_0_0_3px_rgba(255,107,53,0.1)] appearance-none"
                         >
-                            <option value="" disabled>Selecciona un paquete</option>
-                            <option>{'Paquete Esencia \u2014 $220.000 a $280.000'}</option>
-                            <option>{'Paquete Estudio \u2014 $550.000 a $750.000'}</option>
-                            <option>{'Paquete E-commerce \u2014 $950.000 a $1.600.000'}</option>
-                            <option>{'Plan Continuidad (mantenimiento) \u2014 $45000/mes'}</option>
-                            <option>{'Aun no lo se / quiero asesoria'}</option>
+                            <option value="" disabled>Selecciona una solución</option>
+                            <option>Sistemas a medida</option>
+                            <option>Integraciones y automatización</option>
+                            <option>Evolución de sistemas</option>
+                            <option>Auditoría y seguridad de datos</option>
+                            <option>Plan Continuidad (mantenimiento) — $45000/mes</option>
+                            <option>Aún no lo sé / quiero asesoría</option>
                         </select>
                     </div>
                     <div>
@@ -83,7 +85,7 @@ export function Contacto() {
                             {'En que andas?'}
                         </label>
                         <textarea
-                            placeholder="Cuentanos el contexto, urgencia y cualquier detalle que ayude. Sin filtros."
+                            placeholder="Cuéntanos qué pasa hoy en tu operación, qué has intentado y qué necesitas resolver primero."
                             value={formData.mensaje}
                             onChange={e => setFormData(p => ({ ...p, mensaje: e.target.value }))}
                             className="w-full bg-[#ffffff] border border-[rgba(10,10,10,0.12)] rounded-sm px-[18px] py-[15px] font-sans text-sm text-[var(--hex-black)] outline-none transition-all duration-200 focus:border-primary focus:shadow-[0_0_0_3px_rgba(255,107,53,0.1)] resize-y min-h-[120px]"
@@ -93,7 +95,7 @@ export function Contacto() {
                         type="submit"
                         className="self-start px-9 py-[17px] bg-[var(--hex-black)] text-[var(--hex-white)] font-mono text-[11px] font-bold tracking-[0.12em] uppercase border-none rounded-sm transition-all duration-200 hover:bg-primary hover:-translate-y-0.5"
                     >
-                        {'Empezar proyecto \u2192'}
+                        {'Cotizar solución \u2192'}
                     </button>
                 </form>
             </div>

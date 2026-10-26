@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollToPlugin);
 const itemsMenu = [
     { label: 'Manifiesto', num: '01', href: '#manifiesto' },
     { label: 'Proyectos', num: '02', href: '#work' },
-    { label: 'Paquetes', num: '03', href: '#paquetes' },
+    { label: 'Soluciones', num: '03', href: '#soluciones' },
     { label: 'Nosotros', num: '04', href: '#valor' },
     { label: 'Empezar Proyecto', num: '05', href: '#contacto' },
 ]
@@ -256,7 +256,7 @@ export function Navbar() {
 // const itemsMenu = [
 //     { label: 'Manifiesto', num: '01', href: '#manifiesto' },
 //     { label: 'Proyectos', num: '02', href: '#work' },
-//     { label: 'Paquetes', num: '03', href: '#paquetes' },
+//     { label: 'Soluciones', num: '03', href: '#soluciones' },
 //     { label: 'Nosotros', num: '04', href: '#valor' },
 //     { label: 'Empezar Proyecto', num: '05', href: '#contacto' },
 // ]

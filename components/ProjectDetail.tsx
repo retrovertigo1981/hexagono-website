@@ -393,7 +393,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
                     <div className="pd-rv mb-12">
                         <SectionTag>La solución</SectionTag>
                         <h2 className="text-[clamp(1.8rem,3vw,2.6rem)] font-black tracking-[-0.04em] leading-[1.05] mb-6">
-                            Diseño con propósito de negocio
+                            Cómo lo resolvimos
                         </h2>
                         <div className="text-[16px] leading-[1.9] text-white/55 space-y-4">
                             {project.solution.map((p, i) => (

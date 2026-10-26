@@ -6,7 +6,7 @@ import Image from 'next/image'
 import macbookMockup from '@/public/images/mockup_macbook_hexagono8.webp'
 
 
-const drivenWords = ['VENTAS', 'CLIENTES', 'CONFIANZA', 'RESULTADOS', 'CRECIMIENTO']
+const drivenWords = ['SISTEMAS', 'INTEGRACIONES', 'AUTOMATIZACIÓN', 'CÓDIGO PROPIO']
 
 export function Hero() {
 
@@ -129,7 +129,7 @@ export function Hero() {
                     duration: 0.65,
                     ease: 'power3.inOut',
                     onComplete: () => {
-                        if (wi >= 5) {
+                        if (wi >= drivenWords.length) {
                             wi = 0
                             gsap.set(track, { y: 0 })
                         }
@@ -209,18 +209,18 @@ export function Hero() {
                         <circle cx="80" cy="80" r="70" stroke="rgba(255,107,53,0.25)" strokeWidth="1" strokeDasharray="4 6" />
                         <path id="textPath" d="M80,80 m-60,0 a60,60 0 1,1 120,0 a60,60 0 1,1 -120,0" fill="none" />
                         <text fontFamily="JetBrains Mono" fontSize="10.5" fill="rgba(255,107,53,0.6)" letterSpacing="3">
-                            <textPath href="#textPath">{'WEBS QUE CONVIERTEN  \u00B7 WEBS PERSUASIVAS \u00B7 ESCALABLES \u00B7  OPTIMIZADAS'}</textPath>
+                            <textPath href="#textPath">{'SISTEMAS A MEDIDA  \u00B7 INTEGRACIONES \u00B7 AUTOMATIZACIÓN \u00B7 CÓDIGO PROPIO'}</textPath>
                         </text>
                     </svg>
                     <div className="absolute inset-0 flex items-center justify-center font-mono text-[18px] font-bold text-primary text-center leading-[1.3] tracking-[0.05em]">
-                        {'DISENO'}<br />{'WENOS'}
+                        {'DISEÑO'}<br />{'WENO'}
                     </div>
                 </div>
 
                 <div className="relative z-10 lg:max-w-3xl lg:min-h-[calc(100vh-8rem)] lg:flex lg:flex-col lg:justify-center lg:py-[clamp(3rem,7vh,5.5rem)]">
                     {/* Driven words */}
                     <div className="hero-driven-wrap relative z-10 pt-[clamp(5rem,9.5vh,7.5rem)] md:pt-[clamp(5.6rem,10.5vh,8.5rem)] lg:pt-0 max-w-[min(100%,44rem)]">
-                        <p className="font-mono text-[clamp(0.66rem,2.1vw,1rem)] tracking-[0.2em] md:tracking-[0.24em] text-foreground/25 uppercase mb-2.5 md:mb-3">tu web construida para generar</p>
+                        <p className="font-mono text-[clamp(0.66rem,2.1vw,1rem)] tracking-[0.2em] md:tracking-[0.24em] text-foreground/25 uppercase mb-2.5 md:mb-3">SOFTWARE PARA PYMES QUE QUIEREN ORDENARSE</p>
                         <div className="overflow-hidden" style={{ height: drivenWordHeight }}>
                             <div ref={trackRef} className="flex flex-col">
                                 {drivenWords.map((word, i) => (
@@ -250,18 +250,16 @@ export function Hero() {
 
                         </p> */}
                             <p className="text-[15px] md:text-base leading-[1.85] text-foreground/40 mb-8">
-                                <strong className="text-foreground font-bold text-2xl">Tu negocio merece una web que trabaje para ti.</strong><br />
-                                Diseñamos y programamos activos digitales propios, rápidos y construidos con un solo objetivo:
-                                <strong className='text-foreground ml-0.5'> que cada visita se convierta en una oportunidad real de negocio.</strong>
-                                &nbsp;Sin plataformas que te cobren por existir. Sin plantillas que te hagan ver igual que todos.
+                                <strong className="text-foreground font-bold text-2xl">¿Tu negocio crece, pero todo sigue en planillas y mensajes sueltos?</strong><br />
+                                Construimos el sistema que conecta tus datos, tus ventas y tu equipo. Desde una web que de verdad vende hasta el software interno que te devuelve el control. <strong className='text-foreground ml-0.5'>Tuyo, sin arriendos mensuales.</strong>
                             </p>
                             <div className="flex gap-4 flex-wrap items-center">
                                 <a
-                                    href="#paquetes"
-                                    onClick={(e) => handleClick(e, '#paquetes')}
+                                    href="#soluciones"
+                                    onClick={(e) => handleClick(e, '#soluciones')}
                                     className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-primary text-primary-foreground font-mono text-xs font-bold tracking-widest uppercase no-underline rounded-sm transition-all duration-200 hover:bg-[#ff8a5e] hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(255,107,53,0.25)]"
                                 >
-                                    Ver paquetes
+                                    Ver soluciones
                                     <ArrowRight size={14} />
                                 </a>
                                 <a
@@ -290,11 +288,11 @@ export function Hero() {
                                 <circle cx="80" cy="80" r="70" stroke="rgba(255,107,53,0.25)" strokeWidth="1" strokeDasharray="4 6" />
                                 <path id="textPathTablet" d="M80,80 m-60,0 a60,60 0 1,1 120,0 a60,60 0 1,1 -120,0" fill="none" />
                                 <text fontFamily="JetBrains Mono" fontSize="10.5" fill="rgba(255,107,53,0.6)" letterSpacing="3">
-                                    <textPath href="#textPathTablet">{'WEBS QUE CONVIERTEN  · WEBS PERSUASIVAS · ESCALABLES ·  OPTIMIZADAS'}</textPath>
+                                    <textPath href="#textPathTablet">{'SISTEMAS A MEDIDA  · INTEGRACIONES · AUTOMATIZACIÓN · CÓDIGO PROPIO'}</textPath>
                                 </text>
                             </svg>
                             <div className="absolute inset-0 flex items-center justify-center font-mono text-[16px] font-bold text-primary text-center leading-[1.3] tracking-[0.05em]">
-                                {'DISENO'}<br />{'WENO'}
+                                {'DISEÑO'}<br />{'WENO'}
                             </div>
                         </div>
                     </div>

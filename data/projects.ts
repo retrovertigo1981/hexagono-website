@@ -13,7 +13,7 @@ export interface TechTag {
 }
 
 export interface ProjectImage {
-  /** Ruta relativa desde /public, ej: '/images/projects/medicos-hero.jpg' */
+  /** Ruta relativa desde /public, ej: '/images/project-ecommerce.jpg' */
   src: string
   alt: string
   /** Etiqueta que aparece al hover en la galería, ej: 'Hero section' */
@@ -94,67 +94,134 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: 'cuchadoras',
-    type: 'Arte · fondart',
-    name: 'Cucháforas',
-    image: '/images/cuchaforas_shots_so.webp',
+    slug: 'aura-tcg-store',
+    type: 'E-commerce · Trading Cards',
+    name: 'Aura TCG Store',
+    image: '/images/project-ecommerce.jpg',
 
-    title: 'Proyecto',
-    titleAccent: 'Cucháforas',
-    category: 'Mujeres · Arte · Comunidad · Artesanias',
+    title: 'Aura TCG',
+    titleAccent: 'Store',
+    category: 'E-commerce · TCG · Retail',
 
-    client: 'Médicos al Rescate SpA',
-    city: 'Santiago',
-    location: 'Santiago, RM',
-    projectType: 'Landing page',
-    deliveryTime: '3 semanas',
-    package: 'Estudio',
-    year: '2025',
+    client: 'Aura TCG',
+    city: 'Rengo',
+    location: 'Rengo, VI',
+    projectType: 'E-commerce + plataforma',
+    deliveryTime: '8 semanas',
+    package: 'Sistemas a medida',
+    year: '2026',
     status: 'En producción',
 
     description: [
-      'Médicos al Rescate es un servicio de atención médica a domicilio en Santiago. Llegaron con una web desactualizada que no reflejaba la seriedad del servicio ni generaba confianza suficiente para que un paciente agendara en línea.',
-      'El desafío principal: en el sector salud, la confianza lo es todo. Un visitante que no entiende en segundos que está frente a profesionales reales, se va. La web anterior no lograba eso.',
+      'Aura TCG vende cartas coleccionables y organiza torneos todas las semanas en Rengo. El catálogo vivía en una planilla, los pedidos en WhatsApp y la inscripción a torneos en un formulario aparte. Cada venta obligaba a repetir datos y cada torneo a revisar a mano quién había pagado.',
+      'La tienda es una plataforma propia. Los torneos son otra. Comparten backend y un sistema de login único (SSO), para que el jugador no tenga que crear dos cuentas ni el equipo duplicar información.',
     ],
     challenge:
-      'Tráfico suficiente, conversión insuficiente. La gente llegaba a la web pero no agendaba — porque el diseño no transmitía credibilidad médica ni hacía obvio el siguiente paso.',
+      'El jugador compraba en un lugar y se inscribía en otro. Dos cuentas, dos contraseñas, dos bases de datos. El equipo corregía a mano lo que el sistema debía resolver solo.',
     solution: [
-      'Construimos una landing page orientada a conversión: hero con propuesta de valor inmediata, sección de servicios con jerarquía clara, y un proceso de agendamiento que elimina la fricción.',
-      'Usamos los colores de marca reales del cliente — naranja #ED7D31 y verde #316A36 — integrados en un sistema visual que comunica salud, urgencia y profesionalismo al mismo tiempo.',
-      'Animaciones con GSAP y ScrollTrigger para que la información aparezca de forma progresiva, sin abrumar. El formulario de agendamiento queda visible en todo momento desde un CTA fijo.',
+      'Construimos Aura TCG Store: catálogo, carrito, pagos y control de inventario. Cada carta vendida descuenta stock y queda asociada a la cuenta del jugador.',
+      'En paralelo, Aura Torneos: inscripciones, emparejamientos automáticos, rankings en vivo y administración de usuarios. Ambos proyectos corren sobre el mismo backend y el mismo login (SSO).',
+      'El jugador usa un solo login para comprar cartas y gestionar sus torneos, sin duplicar datos ni fricción. La tienda y los torneos se despliegan por separado, pero comparten la misma identidad de usuario.',
     ],
     result:
-      'Web entregada en 3 semanas. Código 100% propiedad del cliente, hospedada en Vercel. Sin dependencias de plataformas de arriendo.',
+      'Un solo registro para comprar y competir. La tienda y los torneos operan con los mismos datos, sin planillas paralelas ni cuentas duplicadas.',
 
     mainImage: {
-      src: '/images/projects/medicos-main.jpg',
-      alt: 'Médicos al Rescate — vista principal',
-      label: 'Hero',
+      src: '/images/project-ecommerce.jpg',
+      alt: 'Aura TCG Store — tienda online',
+      label: 'Tienda',
     },
     thumbnails: [
-      { src: '/images/projects/medicos-thumb1.jpg', alt: 'Sección servicios', label: 'Servicios' },
-      { src: '/images/projects/medicos-thumb2.jpg', alt: 'Formulario de contacto', label: 'Contacto' },
-      { src: '/images/projects/medicos-thumb3.jpg', alt: 'Vista mobile', label: 'Mobile' },
+      { src: '/images/project-ecommerce.jpg', alt: 'Catálogo de cartas', label: 'Catálogo' },
+      { src: '/images/project-saas.jpg', alt: 'Cuenta de jugador', label: 'Cuenta' },
+      { src: '/images/project-corporate.jpg', alt: 'Proceso de pago', label: 'Pago' },
     ],
     gallery: [
-      { src: '/images/projects/medicos-gallery1.jpg', alt: 'Hero section', label: 'Hero section' },
-      { src: '/images/projects/medicos-gallery2.jpg', alt: 'Sección servicios', label: 'Servicios' },
-      { src: '/images/projects/medicos-gallery3.jpg', alt: 'Formulario', label: 'Formulario' },
+      { src: '/images/project-ecommerce.jpg', alt: 'Vista de la tienda', label: 'Tienda' },
+      { src: '/images/project-saas.jpg', alt: 'Panel de cuenta', label: 'Cuenta' },
+      { src: '/images/project-branding.jpg', alt: 'Vista mobile', label: 'Mobile' },
     ],
 
     tech: [
-      { name: 'Astro',         color: '#FF6B35' },
+      { name: 'Next.js',       color: '#ffffff' },
+      { name: 'TypeScript',    color: '#3178c6' },
+      { name: 'PostgreSQL',    color: '#4169e1' },
+      { name: 'Prisma',        color: '#ffffff' },
+      { name: 'Webpay',        color: '#e31837' },
+      { name: 'SSO',           color: '#00F0FF' },
       { name: 'Tailwind',      color: '#38bdf8' },
-      { name: 'GSAP',          color: '#88ce02' },
-      { name: 'ScrollTrigger', color: '#88ce02' },
-      { name: 'JavaScript',    color: '#f7df1e' },
-      { name: 'Vercel',        color: '#ffffff' },
     ],
 
-    liveUrl: 'https://medicosalrescate.cl',
+    liveUrl: null,
     repoUrl: null,
 
     prevSlug: null,
+    nextSlug: 'aura-tcg-torneos',
+  },
+
+  {
+    slug: 'aura-tcg-torneos',
+    type: 'Plataforma · Torneos',
+    name: 'Aura TCG Torneos',
+    image: '/images/project-saas.jpg',
+
+    title: 'Aura TCG',
+    titleAccent: 'Torneos',
+    category: 'Torneos · TCG · Comunidad',
+
+    client: 'Aura TCG',
+    city: 'Rengo',
+    location: 'Rengo, VI',
+    projectType: 'Plataforma web',
+    deliveryTime: '6 semanas',
+    package: 'Sistemas a medida',
+    year: '2026',
+    status: 'En producción',
+
+    description: [
+      'Aura Torneos nació para ordenar los torneos de cartas que antes se armaban en una planilla y un grupo de WhatsApp. Inscripciones, pagos, parejas y resultados vivían en lugares distintos.',
+      'Es una plataforma independiente de la tienda, pero comparte su backend y su login. El jugador que compra una carta en Store entra a Torneos con la misma cuenta.',
+    ],
+    challenge:
+      'Los emparejamientos se hacían a mano. Un error en la ronda 3 obligaba a rearmar todo el torneo. Los jugadores preguntaban por su posición por WhatsApp y el organizador respondía uno por uno.',
+    solution: [
+      'Construimos la gestión del torneo en tiempo real: inscripción de jugadores, generación automática de emparejamientos, carga de resultados y ranking que se actualiza al instante.',
+      'La administración de usuarios vive en el mismo backend que la tienda. Un solo registro (SSO) habilita la compra y la inscripción. El organizador ve el estado del torneo desde un panel; el jugador ve su posición sin preguntar.',
+      'Torneos puede cambiar sin arrastrar a la tienda. Si una ronda necesita una regla nueva, se toca esa plataforma y el resto sigue igual.',
+    ],
+    result:
+      'Torneos administrados sin planillas ni mensajes sueltos. El jugador usa un solo login para comprar cartas y gestionar sus torneos, sin duplicar datos ni fricción.',
+
+    mainImage: {
+      src: '/images/project-saas.jpg',
+      alt: 'Aura TCG Torneos — panel de administración',
+      label: 'Panel',
+    },
+    thumbnails: [
+      { src: '/images/project-saas.jpg', alt: 'Emparejamientos del torneo', label: 'Rondas' },
+      { src: '/images/project-corporate.jpg', alt: 'Ranking en vivo', label: 'Ranking' },
+      { src: '/images/project-ecommerce.jpg', alt: 'Inscripción de jugadores', label: 'Inscripción' },
+    ],
+    gallery: [
+      { src: '/images/project-saas.jpg', alt: 'Panel del organizador', label: 'Panel' },
+      { src: '/images/project-corporate.jpg', alt: 'Ranking en vivo', label: 'Ranking' },
+      { src: '/images/project-ecommerce.jpg', alt: 'Vista mobile', label: 'Mobile' },
+    ],
+
+    tech: [
+      { name: 'Next.js',       color: '#ffffff' },
+      { name: 'TypeScript',    color: '#3178c6' },
+      { name: 'Node.js',       color: '#339933' },
+      { name: 'PostgreSQL',    color: '#4169e1' },
+      { name: 'WebSockets',    color: '#FF6B35' },
+      { name: 'SSO',           color: '#00F0FF' },
+      { name: 'Tailwind',      color: '#38bdf8' },
+    ],
+
+    liveUrl: null,
+    repoUrl: null,
+
+    prevSlug: 'aura-tcg-store',
     nextSlug: 'muebles-el-romero',
   },
 
@@ -173,37 +240,37 @@ export const projects: Project[] = [
     location: 'Rancagua, VI',
     projectType: 'E-commerce',
     deliveryTime: '6 semanas',
-    package: 'E-commerce',
+    package: 'Sistemas a medida',
     year: '2025',
     status: 'En producción',
 
     description: [
-      'Muebles El Romero es una mueblería familiar en Rancagua con más de 15 años de historia. Tenían ventas presenciales sólidas pero cero presencia digital — perdían clientes de la región que buscaban muebles online.',
-      'El objetivo era claro: una tienda online que funcionara como su mejor vendedor, disponible las 24 horas, con catálogo completo y pago integrado.',
+      'Una tienda online que conecta el catálogo, los pagos y el stock. El cliente compra sin llamar y el equipo vende sin fricción.',
+      'Muebles El Romero lleva más de 15 años vendiendo en Rancagua. La tienda online les abrió la región sin sumar otro teléfono que atender ni otra planilla que mantener.',
     ],
     challenge:
-      'Hostinger como hosting con restricciones de CSP que bloqueaban Google Fonts. Catálogo grande con múltiples variantes de producto que necesitaban filtrarse rápido en mobile.',
+      'Todo el catálogo dependía del local. Fuera de horario, el cliente no podía ver precios ni disponibilidad, y el equipo respondía las mismas preguntas por WhatsApp todos los días.',
     solution: [
-      'Tienda completa con carrito, Webpay y MercadoPago integrados. Carousel de productos con shadcn/ui, autoplay optimizado y scroll behavior corregido para mobile.',
-      'Fuentes self-hosted para resolver el bloqueo de CSP de Hostinger. SEO técnico desde el día 1 — estructura de URLs limpias y metadatos por producto.',
+      'Construimos la tienda con catálogo, filtros, carrito y pagos en línea. El stock se descuenta al confirmar la compra.',
+      'El equipo carga productos, precios y disponibilidad sin depender de un desarrollador. Las ventas y el inventario quedan en el mismo lugar.',
     ],
     result:
-      'Tienda operativa con más de 80 productos cargados. Primera venta online en la primera semana de lanzamiento.',
+      'Más de 80 productos publicados y la primera venta online en la primera semana. La tienda atiende sola mientras el local está cerrado.',
 
     mainImage: {
-      src: '/images/mueblesromero_principal.png',
+      src: '/images/mueblesromero_inicio_shots_so.webp',
       alt: 'Muebles El Romero — tienda online',
       label: 'Tienda',
     },
     thumbnails: [
-      { src: '/images/projects/romero-thumb1.jpg', alt: 'Catálogo de productos', label: 'Catálogo' },
-      { src: '/images/projects/romero-thumb2.jpg', alt: 'Detalle de producto', label: 'Producto' },
-      { src: '/images/projects/romero-thumb3.jpg', alt: 'Carrito de compras', label: 'Carrito' },
+      { src: '/images/mueblesromero_inicio_shots_so.webp', alt: 'Catálogo de productos', label: 'Catálogo' },
+      { src: '/images/project-ecommerce.jpg', alt: 'Detalle de producto', label: 'Producto' },
+      { src: '/images/project-saas.jpg', alt: 'Carrito de compras', label: 'Carrito' },
     ],
     gallery: [
-      { src: '/images/projects/romero-gallery1.jpg', alt: 'Página de inicio', label: 'Inicio' },
-      { src: '/images/projects/romero-gallery2.jpg', alt: 'Catálogo', label: 'Catálogo' },
-      { src: '/images/projects/romero-gallery3.jpg', alt: 'Mobile view', label: 'Mobile' },
+      { src: '/images/mueblesromero_inicio_shots_so.webp', alt: 'Página de inicio', label: 'Inicio' },
+      { src: '/images/project-ecommerce.jpg', alt: 'Catálogo', label: 'Catálogo' },
+      { src: '/images/project-saas.jpg', alt: 'Vista mobile', label: 'Mobile' },
     ],
 
     tech: [
@@ -212,13 +279,140 @@ export const projects: Project[] = [
       { name: 'Tailwind',   color: '#38bdf8' },
       { name: 'shadcn/ui',  color: '#ffffff' },
       { name: 'Webpay',     color: '#e31837' },
-      { name: 'Hostinger',  color: '#FF6B35' },
+      { name: 'MercadoPago', color: '#00b1ea' },
     ],
 
     liveUrl: 'https://mueblesromero.cl',
     repoUrl: null,
 
-    prevSlug: 'medicos-al-rescate',
+    prevSlug: 'aura-tcg-torneos',
+    nextSlug: 'cecilia-porta',
+  },
+
+  {
+    slug: 'cecilia-porta',
+    type: 'Consultoría · Marca personal',
+    name: 'Cecilia Porta',
+    image: '/images/project-corporate.jpg',
+
+    title: 'Cecilia',
+    titleAccent: 'Porta',
+    category: 'Consultoría · Minería · Desarrollo profesional',
+
+    client: 'Cecilia Porta',
+    city: 'Santiago',
+    location: 'Santiago, RM',
+    projectType: 'Sitio profesional',
+    deliveryTime: '4 semanas',
+    package: 'Presencia Digital',
+    year: '2026',
+    status: 'En producción',
+
+    description: [
+      'Un sitio que proyecta autoridad y capta consultas de forma ordenada, sin depender de que el teléfono suene.',
+      'Cecilia Porta es consultora en minería, gobierno corporativo y desarrollo profesional. Su trabajo tenía peso, pero el sitio no lo mostraba: la información estaba repartida entre LinkedIn, presentaciones y correos.',
+      'El objetivo era tener un lugar propio donde una empresa pudiera entender su experiencia y agendar una conversación sin depender de una llamada.',
+    ],
+    challenge:
+      'Su autoridad se explicaba de persona a persona. Quien llegaba por recomendación no encontraba un resumen claro de su experiencia ni una forma ordenada de escribirle.',
+    solution: [
+      'Construimos un sitio sobrio, con su trayectoria, sus áreas de trabajo y una forma simple de agendar una conversación.',
+      'Cada consulta llega con contexto: quién escribe, qué necesita y para cuándo. Menos ida y vuelta antes de la primera reunión.',
+    ],
+    result:
+      'Las consultas llegan ordenadas desde el primer contacto. Su experiencia se entiende sin una llamada previa, incluso cuando ella está en otra reunión.',
+
+    mainImage: {
+      src: '/images/project-corporate.jpg',
+      alt: 'Cecilia Porta — sitio profesional',
+      label: 'Inicio',
+    },
+    thumbnails: [
+      { src: '/images/project-corporate.jpg', alt: 'Presentación profesional', label: 'Inicio' },
+      { src: '/images/project-branding.jpg', alt: 'Áreas de trabajo', label: 'Servicios' },
+      { src: '/images/project-ecommerce.jpg', alt: 'Formulario de contacto', label: 'Contacto' },
+    ],
+    gallery: [
+      { src: '/images/project-corporate.jpg', alt: 'Página de inicio', label: 'Inicio' },
+      { src: '/images/project-branding.jpg', alt: 'Áreas de trabajo', label: 'Servicios' },
+      { src: '/images/project-saas.jpg', alt: 'Vista mobile', label: 'Mobile' },
+    ],
+
+    tech: [
+      { name: 'Next.js',    color: '#ffffff' },
+      { name: 'TypeScript', color: '#3178c6' },
+      { name: 'Tailwind',   color: '#38bdf8' },
+      { name: 'GSAP',       color: '#88ce02' },
+      { name: 'Vercel',     color: '#ffffff' },
+    ],
+
+    liveUrl: 'https://www.ceciliaporta.cl',
+    repoUrl: null,
+
+    prevSlug: 'muebles-el-romero',
+    nextSlug: 'cuchadoras',
+  },
+
+  {
+    slug: 'cuchadoras',
+    type: 'Arte · Fondart',
+    name: 'Cucháforas',
+    image: '/images/cuchaforas_shots_so.webp',
+
+    title: 'Proyecto',
+    titleAccent: 'Cucháforas',
+    category: 'Artesanía · Comunidad · Fondart',
+
+    client: 'Cucháforas',
+    city: 'Rancagua',
+    location: 'Rancagua, VI',
+    projectType: 'Sitio de proyecto',
+    deliveryTime: '3 semanas',
+    package: 'Presencia Digital',
+    year: '2025',
+    status: 'Entregado',
+
+    description: [
+      'Cucháforas es un proyecto de artesanía y memoria colectiva financiado por Fondart. Reúne el trabajo de mujeres artesanas de la región y necesitaba un espacio propio para contar su historia, mostrar sus piezas y coordinar talleres.',
+      'La información estaba repartida entre redes sociales y documentos. Quien quería conocer el proyecto o inscribirse en un taller tenía que escribir para preguntar lo básico.',
+    ],
+    challenge:
+      'Un proyecto con respaldo institucional que se veía más pequeño de lo que era. Sin un lugar central, cada consulta dependía de una respuesta manual.',
+    solution: [
+      'Construimos un sitio claro y sobrio: historia del proyecto, galería de piezas, calendario de talleres y un formulario de contacto ordenado.',
+      'El diseño respeta el trabajo de las artesanas. Las fotos y los textos tienen espacio para respirar; la navegación no compite con las piezas.',
+    ],
+    result:
+      'Un sitio que presenta el proyecto como lo que es: una iniciativa cultural con trayectoria. Las inscripciones y consultas llegan por un solo canal.',
+
+    mainImage: {
+      src: '/images/cuchaforas_shots_so.webp',
+      alt: 'Cucháforas — proyecto de artesanía',
+      label: 'Inicio',
+    },
+    thumbnails: [
+      { src: '/images/cuchaforas_shots_so.webp', alt: 'Galería de piezas', label: 'Piezas' },
+      { src: '/images/project-branding.jpg', alt: 'Historia del proyecto', label: 'Proyecto' },
+      { src: '/images/project-corporate.jpg', alt: 'Talleres', label: 'Talleres' },
+    ],
+    gallery: [
+      { src: '/images/cuchaforas_shots_so.webp', alt: 'Página de inicio', label: 'Inicio' },
+      { src: '/images/project-branding.jpg', alt: 'Galería de piezas', label: 'Galería' },
+      { src: '/images/project-ecommerce.jpg', alt: 'Vista mobile', label: 'Mobile' },
+    ],
+
+    tech: [
+      { name: 'Next.js',       color: '#ffffff' },
+      { name: 'Tailwind',      color: '#38bdf8' },
+      { name: 'GSAP',          color: '#88ce02' },
+      { name: 'ScrollTrigger', color: '#88ce02' },
+      { name: 'Vercel',        color: '#ffffff' },
+    ],
+
+    liveUrl: null,
+    repoUrl: null,
+
+    prevSlug: 'cecilia-porta',
     nextSlug: null,
   },
 ]

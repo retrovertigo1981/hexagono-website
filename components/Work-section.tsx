@@ -209,7 +209,7 @@ export function WorkSection() {
                 {/* Header */}
                 <div className="absolute top-10 left-6 md:left-12 z-[2]">
                     <span className="font-mono text-[10px] tracking-[0.3em] text-[#FF6B35] uppercase opacity-60">
-                        {'// 02 \u2014 Especímenes de trabajo'}
+                        {'// 02 \u2014 Proyectos reales'}
                     </span>
                 </div>
 
@@ -226,7 +226,7 @@ export function WorkSection() {
                             <span className="text-[#FF6B35] mr-3">hacemos</span>
                         </h2>
                         <p className="mt-5 text-[14px] leading-[1.8] text-white/30">
-                            Cada proyecto tiene<br />un propósito de negocio<br />detrás del diseño.
+                            Cada proyecto resuelve<br />un problema concreto.<br />Esto es lo que cambió.
                         </p>
                     </div>
 

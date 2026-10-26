@@ -4,16 +4,16 @@ import { Check } from 'lucide-react'
 
 
 const checks = [
-    { bold: 'Tu cliente decide en los primeros 5 segundos. ', text: ' Diseñamos para que esos 5 segundos hablen bien de ti.' },
-    { bold: 'Pagas una vez, el código es tuyo para siempre.', text: ' Sin plataformas que te cobren mensualmente por seguir existiendo.' },
-    { bold: 'Diseño pensado para tu negocio específico.', text: ' No para un negocio genérico que podría ser cualquiera.' },
-    { bold: 'Precio fijo, plazo claro, sin sorpresas.', text: ' Sabes qué recibes antes de pagar un peso.' },
+    { bold: 'La información de tu negocio deja de estar regada.', text: ' Ventas, stock y clientes viven en el mismo sistema.' },
+    { bold: 'El software queda en tus manos.', text: ' Sin licencias ni arriendos mensuales por algo que ya pagaste.' },
+    { bold: 'Se adapta a cómo trabajas hoy.', text: ' No al revés: no cambias tu operación para que calce con una plantilla.' },
+    { bold: 'Precio y plazo acordados antes de empezar.', text: ' Sabes qué recibes y cuándo, antes de pagar.' },
 ]
 
 const stats = [
-    { num: '1\u00D7', title: 'Pagas una sola vez', desc: 'Sin mensualidades, sin renovaciones, sin plataformas que te cobran por seguir existiendo.' },
-    { num: '5"', title: 'La primera impresión lo decide todo', desc: 'Diseñamos para que tu cliente entienda en 5 segundos por qué elegirte a ti.' },
-    { num: '100%', title: 'El código es tuyo para siempre', desc: 'No un arriendo disfrazado. No un login que pierdes si dejas de pagar.' },
+    { num: '1\u00D7', title: 'Pagas una vez', desc: 'Sin mensualidades ni licencias. El código queda en tu servidor.' },
+    { num: '0', title: 'Planillas paralelas', desc: 'Ventas, stock y clientes en el mismo lugar, actualizados al día.' },
+    { num: '100%', title: 'El código es tuyo', desc: 'Puedes moverlo, modificarlo o cambiar de proveedor cuando quieras.' },
 ]
 
 export function Manifiesto() {
@@ -36,19 +36,19 @@ export function Manifiesto() {
                         La mayoría de negocios en la región no tienen una web, o tienen una web que existe pero no trabaja. Carga lento, se ve igual que la competencia, nadie la encuentra en Google y el cliente que llega no entiende en 5 segundos qué haces ni por qué elegirte. Eso tiene un costo real — cada visita que se va sin contactarte es un cliente que fue a otra parte.
                     </p> */}
                     <span className="font-mono text-[13px] tracking-[0.3em] text-accent uppercase block mb-6">
-                        {'// 00 — Lo que resolvemos'}
+                        {'// 00 — Lo que resolvemos.'}
                     </span>
                     <h2 className="text-[clamp(2.8rem,5vw,4.5rem)] font-black tracking-[-0.05em] leading-[1.02] mb-8 text-balance">
-                        {'Tu negocio crece. '}
+                        {'Tu negocio creció. '}
                         <br />
-                        {'Tu web debería '}
-                        <span className="text-primary">{'acompañarlo.'}</span>
+                        {'Tus procesos se quedaron '}
+                        <span className="text-primary">{'en el camino.'}</span>
                     </h2>
                     <p className="text-base leading-[1.9] text-foreground/45 mb-9">
-                        Muchas PYMEs y profesionales tienen una web que existe, pero no trabaja. Carga lento, no se encuentra en Google,
-                        y el cliente que llega no entiende en 5 segundos por qué elegirte. Eso tiene un costo: cada visita que se va
-                        sin contactarte es una oportunidad perdida.
-                        En Hexágono 8 construimos infraestructura digital que convierte visitas en contactos, y contactos en clientes.
+                        No necesitas otro plan de modernización. Necesitas que la venta de hoy no se pierda entre tres
+                        planillas distintas. Que el cliente que te escribe por Instagram reciba respuesta a tiempo.
+                        Que la información de tu negocio esté en un solo lugar, segura y a la vista.
+                        Eso no se resuelve con una plantilla. Se resuelve con software hecho para ti.
                     </p>
                     <div className="flex flex-col gap-4">
                         {checks.map((c, i) => (

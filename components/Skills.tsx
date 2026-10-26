@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from 'react'
 
-const row1 = ['Desarrollo Web', 'E-commerce', 'UI/UX Estrategico', 'Codigo Original', 'Next.js', 'Sin Plantillas']
-const row2 = ['Rancagua', 'Santiago', 'Branding', 'Node.js', 'SEO Tecnico', 'Motion Design']
+const row1 = ['Sistemas a medida', 'Integraciones', 'Automatización', 'Código propio', 'Next.js', 'Sin licencias']
+const row2 = ['Rancagua', 'Rengo', 'Santiago', 'Node.js', 'PostgreSQL', 'APIs']
 
 export function Skills() {
     const r1Ref = useRef<HTMLDivElement>(null)

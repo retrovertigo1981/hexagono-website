@@ -10,7 +10,7 @@ export function Footer() {
                     {'HEXAGONO 8'}<span className="text-primary" style={{ fontStyle: 'normal' }}>.</span>
                 </div>
                 <p className="font-mono text-[10px] tracking-[0.12em] text-foreground/30">
-                    {`©${currentYear} HEXAGONO 8 STUDIO || Rengo \u2014 Rancagua \u00B7 Santiago, CL`}
+                    {`©${currentYear} HEXAGONO 8 STUDIO \u00B7 Rengo \u2014 Rancagua \u00B7 Santiago, CL`}
                 </p>
                 <div className="flex gap-5 flex-wrap">
                     {['Instagram', 'LinkedIn', 'GitHub'].map(s => (
