@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'HEXAGONO 8 — Software para Pymes',
   description:
-    'Construimos sistemas, integraciones y automatizaciones para pymes. Código propio, sin arriendos mensuales.',
+    'Construimos sistemas, integraciones, landings de alto rendimiento y automatizaciones para pymes. Código propio, sin arriendos mensuales.',
   // icons: {
   //   icon: [
   //     { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },

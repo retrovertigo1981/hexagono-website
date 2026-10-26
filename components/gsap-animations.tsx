@@ -17,7 +17,37 @@ export function GsapAnimations() {
                 // Hero enter animations
                 gsap.from('.hero-driven-wrap', { x: -50, opacity: 0, duration: 1, delay: 0.5, ease: 'power3.out' })
                 gsap.from('.hero-bottom-wrap', { y: 40, opacity: 0, duration: 1.1, delay: 1, ease: 'power3.out' })
-                gsap.from('.hero-stamp-wrap', { opacity: 0, scale: 0.8, duration: 1.2, delay: 1.3, ease: 'back.out(1.7)' })
+                gsap.from('.hero-system-wrap', { opacity: 0, duration: 1.2, delay: 1.3, ease: 'power3.out' })
+
+                // Hero system diagram — line draw + traveling signal
+                gsap.fromTo(
+                    '.hero-link-path',
+                    { strokeDashoffset: 48, opacity: 0 },
+                    {
+                        strokeDashoffset: 0,
+                        opacity: 1,
+                        duration: 1.2,
+                        stagger: 0.18,
+                        delay: 1.1,
+                        ease: 'power2.inOut',
+                    }
+                )
+                gsap.from('.hero-system-node', {
+                    opacity: 0,
+                    duration: 0.7,
+                    stagger: 0.12,
+                    delay: 1.2,
+                    ease: 'power3.out',
+                })
+
+                gsap.set('.hero-signal-dot', { attr: { cx: 150, cy: 300 }, opacity: 0 })
+                const signalTl = gsap.timeline({ repeat: -1, repeatDelay: 0.8, delay: 1.8 })
+                signalTl
+                    .to('.hero-signal-dot', { opacity: 1, duration: 0.2 }, 0)
+                    .to('.hero-signal-dot', { attr: { cx: 300 }, duration: 0.9, ease: 'power2.inOut' }, 0)
+                    .to('.hero-signal-dot', { attr: { cx: 450 }, duration: 0.9, ease: 'power2.inOut' }, 0.9)
+                    .to('.hero-signal-dot', { opacity: 0, duration: 0.3 }, 1.6)
+                    .set('.hero-signal-dot', { attr: { cx: 150, cy: 300 } })
                 // gsap.from('.hero-right-wrap', { x: 50, opacity: 0, duration: 1.3, delay: 1.9, ease: 'power3.out' })
 
                 // Reveal animations

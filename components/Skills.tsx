@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 
-const row1 = ['Sistemas a medida', 'Integraciones', 'Automatización', 'Código propio', 'Next.js', 'Sin licencias']
+const row1 = ['Webs y landings', 'Sistemas a medida', 'Integraciones', 'Automatización', 'Código propio', 'Next.js']
 const row2 = ['Rancagua', 'Rengo', 'Santiago', 'Node.js', 'PostgreSQL', 'APIs']
 
 export function Skills() {

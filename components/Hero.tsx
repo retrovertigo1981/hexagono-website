@@ -2,8 +2,6 @@
 
 import React, { useEffect, useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
-import Image from 'next/image'
-import macbookMockup from '@/public/images/mockup_macbook_hexagono8.webp'
 
 
 const drivenWords = ['SISTEMAS', 'INTEGRACIONES', 'AUTOMATIZACIÓN', 'CÓDIGO PROPIO']
@@ -180,25 +178,50 @@ export function Hero() {
             />
 
             <div className="relative max-w-400 min-h-screen mx-auto w-full flex flex-col">
-                {/* Hero img */}
-                <div
-                    className="hero-stamp-wrap absolute rotate-12 pointer-events-none hidden lg:block"
-                    style={{
-                        width: 'clamp(16rem, 34vw, 40rem)',
-                        height: 'clamp(16rem, 34vw, 40rem)',
-                        right: 'clamp(-5rem, 20vw, 12rem)',
-                        top: 'clamp(2rem, 7vw, 4.5rem)',
-                    }}
-                >
-                    <Image
-                        src={macbookMockup}
-                        alt='Macbook Pro con web desarrollada por Hexagono 8 Studio'
-                    />
+                {/* Hero system diagram */}
+                <div className="hero-system-wrap absolute right-0 top-1/2 -translate-y-1/2 hidden lg:block rotate-6 pointer-events-none w-[clamp(22rem,42vw,37.5rem)] h-[clamp(22rem,42vw,37.5rem)]">
+                    <div className="w-full h-full opacity-80">
+                        <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+                            {/* Líneas de conexión */}
+                            <path className="hero-link-path" style={{ strokeDashoffset: 48 }} d="M150 300 L300 300" stroke="rgba(255, 107, 53, 0.3)" strokeWidth="2" strokeDasharray="8 8" />
+                            <path className="hero-link-path" style={{ strokeDashoffset: 48 }} d="M300 300 L450 300" stroke="rgba(0, 240, 255, 0.3)" strokeWidth="2" strokeDasharray="8 8" />
+                            <path className="hero-link-path" style={{ strokeDashoffset: 48 }} d="M300 300 L300 450" stroke="rgba(255, 255, 255, 0.1)" strokeWidth="2" strokeDasharray="8 8" />
+
+                            {/* Nodo 1: Caos / Entrada */}
+                            <g className="hero-system-node" transform="translate(100, 260)">
+                                <rect width="100" height="80" rx="8" fill="#141414" stroke="#FF6B35" strokeWidth="1.5" />
+                                <path d="M20 30 H80 M20 45 H60 M20 60 H70" stroke="#FF6B35" strokeWidth="2" strokeLinecap="round" />
+                            </g>
+
+                            {/* Nodo 2: Sistema / Procesamiento */}
+                            <g className="hero-system-node" transform="translate(250, 260)">
+                                <rect width="100" height="80" rx="8" fill="#141414" stroke="#00F0FF" strokeWidth="1.5" />
+                                <circle cx="50" cy="40" r="15" stroke="#00F0FF" strokeWidth="2" />
+                                <path d="M50 25 V55 M25 40 H75" stroke="#00F0FF" strokeWidth="2" />
+                            </g>
+
+                            {/* Nodo 3: Resultado / Salida */}
+                            <g className="hero-system-node" transform="translate(400, 260)">
+                                <rect width="100" height="80" rx="8" fill="#141414" stroke="#ffffff" strokeOpacity="0.2" strokeWidth="1.5" />
+                                <path d="M20 60 L40 40 L60 50 L80 20" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </g>
+
+                            {/* Sub-nodo: Base de datos (debajo del sistema) */}
+                            <g className="hero-system-node" transform="translate(250, 400)">
+                                <rect width="100" height="60" rx="8" fill="#141414" stroke="#ffffff" strokeOpacity="0.1" strokeWidth="1.5" />
+                                <ellipse cx="50" cy="20" rx="20" ry="8" stroke="#ffffff" strokeOpacity="0.4" strokeWidth="1.5" />
+                                <path d="M30 20 V40 C30 45 50 48 50 48 C50 48 70 45 70 40 V20" stroke="#ffffff" strokeOpacity="0.4" strokeWidth="1.5" />
+                            </g>
+
+                            {/* Señal que recorre las conexiones */}
+                            <circle className="hero-signal-dot" cx="150" cy="300" r="5" fill="#FF6B35" opacity="0" />
+                        </svg>
+                    </div>
                 </div>
 
                 {/* Anti-template stamp */}
                 <div
-                    className="hero-orbit-wrap absolute top-2/4 -translate-y-1/2 rotate-15 hidden lg:flex items-center justify-center"
+                    className="hero-orbit-wrap absolute top-[clamp(2rem,7vw,4.5rem)] rotate-15 hidden lg:flex items-center justify-center"
                     style={{
                         width: 'clamp(10rem, 13vw, 12.5rem)',
                         height: 'clamp(10rem, 13vw, 12.5rem)',
@@ -269,30 +292,6 @@ export function Hero() {
                                 >
                                     {'Hablemos \u2192'}
                                 </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Tablet visual block: fills empty space below content */}
-                <div className="hidden md:flex lg:hidden relative z-10 mt-6 justify-center">
-                    <div className="relative w-[min(100%, 40rem)] flex items-end justify-center">
-                        <div className="w-[clamp(20rem,58vw,30rem)] rotate-6 pointer-events-none">
-                            <Image
-                                src={macbookMockup}
-                                alt='Macbook Pro con web desarrollada por Hexagono 8 Studio'
-                            />
-                        </div>
-                        <div className="absolute right-[clamp(0.25rem,2vw,1.5rem)] bottom-[clamp(1.25rem,5vw,3.25rem)] rotate-15 flex items-center justify-center w-[clamp(7.75rem,16vw,10.5rem)] h-[clamp(7.75rem,16vw,10.5rem)]">
-                            <svg viewBox="0 0 160 160" fill="none" className="w-full h-full animate-[spin_20s_linear_infinite]">
-                                <circle cx="80" cy="80" r="70" stroke="rgba(255,107,53,0.25)" strokeWidth="1" strokeDasharray="4 6" />
-                                <path id="textPathTablet" d="M80,80 m-60,0 a60,60 0 1,1 120,0 a60,60 0 1,1 -120,0" fill="none" />
-                                <text fontFamily="JetBrains Mono" fontSize="10.5" fill="rgba(255,107,53,0.6)" letterSpacing="3">
-                                    <textPath href="#textPathTablet">{'SISTEMAS A MEDIDA  · INTEGRACIONES · AUTOMATIZACIÓN · CÓDIGO PROPIO'}</textPath>
-                                </text>
-                            </svg>
-                            <div className="absolute inset-0 flex items-center justify-center font-mono text-[16px] font-bold text-primary text-center leading-[1.3] tracking-[0.05em]">
-                                {'DISEÑO'}<br />{'WENO'}
                             </div>
                         </div>
                     </div>

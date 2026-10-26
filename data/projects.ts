@@ -113,6 +113,7 @@ export const projects: Project[] = [
     status: 'En producción',
 
     description: [
+      'Tienda online con catálogo, pagos y gestión de inventario. Conectada directamente con la plataforma de torneos.',
       'Aura TCG vende cartas coleccionables y organiza torneos todas las semanas en Rengo. El catálogo vivía en una planilla, los pedidos en WhatsApp y la inscripción a torneos en un formulario aparte. Cada venta obligaba a repetir datos y cada torneo a revisar a mano quién había pagado.',
       'La tienda es una plataforma propia. Los torneos son otra. Comparten backend y un sistema de login único (SSO), para que el jugador no tenga que crear dos cuentas ni el equipo duplicar información.',
     ],
@@ -179,6 +180,7 @@ export const projects: Project[] = [
     status: 'En producción',
 
     description: [
+      'Plataforma de gestión de torneos en tiempo real. Emparejamientos automáticos, rankings en vivo y administración de usuarios.',
       'Aura Torneos nació para ordenar los torneos de cartas que antes se armaban en una planilla y un grupo de WhatsApp. Inscripciones, pagos, parejas y resultados vivían en lugares distintos.',
       'Es una plataforma independiente de la tienda, pero comparte su backend y su login. El jugador que compra una carta en Store entra a Torneos con la misma cuenta.',
     ],

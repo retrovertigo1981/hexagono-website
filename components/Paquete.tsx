@@ -9,7 +9,7 @@ interface Feature {
 }
 
 interface Solution {
-    id: 'sistemas' | 'integraciones' | 'evolucion' | 'auditoria'
+    id: 'webs' | 'sistemas' | 'integraciones' | 'evolucion' | 'auditoria'
     tag: string
     name: string
     pitch: string
@@ -21,6 +21,20 @@ interface Solution {
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 const SOLUTIONS: Solution[] = [
+    {
+        id: 'webs',
+        tag: 'Para vender',
+        name: 'Webs y Plataformas',
+        pitch: 'Sitios corporativos, landings de alto rendimiento y portales. Código rápido, seguro y pensado para convertir visitas en clientes.',
+        features: [
+            { bold: 'Diseño propio.', text: ' Nada de plantillas que se vean iguales a las de tu competencia.' },
+            { bold: 'Rápido en móvil.', text: ' Ahí llega la mayoría de tus visitas.' },
+            { text: 'Formularios, WhatsApp y analítica conectados desde el primer día.' },
+        ],
+        time: '3 a 5 semanas',
+        ideal: 'Para negocios que necesitan una web que venda, no solo que exista.',
+        ctaVariant: 'amber',
+    },
     {
         id: 'sistemas',
         tag: 'Para operar',
@@ -47,7 +61,7 @@ const SOLUTIONS: Solution[] = [
         ],
         time: '2 a 4 semanas',
         ideal: 'Para equipos que pasan el día moviendo datos de una herramienta a otra.',
-        ctaVariant: 'amber',
+        ctaVariant: 'ghost',
     },
     {
         id: 'evolucion',
@@ -61,7 +75,7 @@ const SOLUTIONS: Solution[] = [
         ],
         time: '3 a 6 semanas',
         ideal: 'Para empresas que ya tienen un sistema y necesitan que rinda de verdad.',
-        ctaVariant: 'ghost',
+        ctaVariant: 'cyan',
     },
     {
         id: 'auditoria',
@@ -75,7 +89,7 @@ const SOLUTIONS: Solution[] = [
         ],
         time: '1 a 2 semanas',
         ideal: 'Para negocios que manejan datos de clientes y quieren hacer las cosas bien.',
-        ctaVariant: 'cyan',
+        ctaVariant: 'ghost',
     },
 ]
 
@@ -121,11 +135,21 @@ function IconAuditoria() {
         </svg>
     )
 }
+function IconEvolucion() {
+    return (
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <path d="M24 4L42 14.5V33.5L24 44L6 33.5V14.5L24 4Z" stroke="#FF6B35" strokeWidth="1" fill="none" opacity=".5" />
+            <path d="M15 31L21 25L25 29L33 19" stroke="#FF6B35" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" opacity=".8" />
+            <path d="M28 19H33V24" stroke="#FF6B35" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" opacity=".8" />
+        </svg>
+    )
+}
 
 const ICONS: Record<Solution['id'], React.FC> = {
+    webs: IconEcom,
     sistemas: IconEsencia,
     integraciones: IconEstudio,
-    evolucion: IconEcom,
+    evolucion: IconEvolucion,
     auditoria: IconAuditoria,
 }
 
@@ -177,6 +201,7 @@ const CTA_STYLES: Record<Solution['ctaVariant'], string> = {
 
 // Estilos del nombre por solución
 const NAME_STYLES: Record<Solution['id'], string> = {
+    webs: 'text-[#FF6B35]',
     sistemas: 'text-[#00F0FF]',
     integraciones: 'text-[#FF6B35]',
     evolucion: 'bg-gradient-to-r from-[#FF6B35] to-[#00F0FF] bg-clip-text text-transparent',
@@ -185,16 +210,17 @@ const NAME_STYLES: Record<Solution['id'], string> = {
 
 // Accent line top del card
 const ACCENT_STYLES: Record<Solution['id'], string> = {
+    webs: 'bg-[#FF6B35]',
     sistemas: 'bg-[#00F0FF]',
     integraciones: 'bg-[#FF6B35]',
     evolucion: 'bg-gradient-to-r from-[#FF6B35] to-[#00F0FF]',
     auditoria: 'bg-[#00F0FF]',
 }
 
-function SolutionCard({ solution }: { solution: Solution }) {
+function SolutionCard({ solution, wide = false }: { solution: Solution; wide?: boolean }) {
     const Icon = ICONS[solution.id]
     return (
-        <div className="relative bg-[#0A0A0A] flex flex-col overflow-hidden transition-colors duration-300 hover:bg-[#0e0e0e] group px-11 py-[52px] max-md:px-8 max-md:py-10">
+        <div className={`relative bg-[#0A0A0A] flex flex-col overflow-hidden transition-colors duration-300 hover:bg-[#0e0e0e] group px-11 py-[52px] max-md:px-8 max-md:py-10 ${wide ? 'col-span-2 max-[700px]:col-span-1' : ''}`}>
             {/* Accent top line — scale on hover */}
             <span
                 className={[
@@ -222,7 +248,7 @@ function SolutionCard({ solution }: { solution: Solution }) {
             {/* Divider */}
             <div className="h-px bg-white/[0.07] mb-7" />
             {/* Features */}
-            <ul className="flex flex-col gap-3 flex-1 mb-9">
+            <ul className={`flex flex-col gap-3 flex-1 mb-9 ${wide ? 'md:grid md:grid-cols-2 md:gap-x-8' : ''}`}>
                 {solution.features.map((f, i) => (
                     <FeatureItem key={i} feature={f} />
                 ))}
@@ -277,14 +303,14 @@ export function Paquetes() {
                         </div>
                     </div>
                     <p className="text-[15px] leading-[1.8] text-white/[0.38] max-w-[560px]">
-                        Cuatro formas de entrar. Si tu problema no calza exacto en una, lo conversamos
+                        Cinco formas de entrar. Si tu problema no calza exacto en una, lo conversamos
                         y armamos el alcance que corresponde. Sin paquetes rígidos ni letra chica.
                     </p>
                 </div>
                 {/* ── Cards grid ── */}
-                <div className="grid grid-cols-2 gap-[2px] bg-white/[0.07] border border-white/[0.07] rounded-md overflow-hidden max-[960px]:grid-cols-1">
-                    {SOLUTIONS.map((solution) => (
-                        <SolutionCard key={solution.id} solution={solution} />
+                <div className="grid grid-cols-3 gap-[2px] bg-white/[0.07] border border-white/[0.07] rounded-md overflow-hidden max-[1100px]:grid-cols-2 max-[700px]:grid-cols-1">
+                    {SOLUTIONS.map((solution, i) => (
+                        <SolutionCard key={solution.id} solution={solution} wide={i === SOLUTIONS.length - 1} />
                     ))}
                 </div>
                 {/* ── Nota transparencia ── */}

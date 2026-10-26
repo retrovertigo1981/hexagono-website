@@ -72,6 +72,7 @@ export function Contacto() {
                             className="w-full bg-[#ffffff] border border-[rgba(10,10,10,0.12)] rounded-sm px-[18px] py-[15px] font-sans text-sm text-[var(--hex-black)] outline-none transition-all duration-200 focus:border-primary focus:shadow-[0_0_0_3px_rgba(255,107,53,0.1)] appearance-none"
                         >
                             <option value="" disabled>Selecciona una solución</option>
+                            <option>Webs y Plataformas</option>
                             <option>Sistemas a medida</option>
                             <option>Integraciones y automatización</option>
                             <option>Evolución de sistemas</option>
