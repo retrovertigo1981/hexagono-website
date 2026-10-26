@@ -1,275 +1,269 @@
 'use client'
+
 import Link from 'next/link'
+import { ArrowUpRight, Boxes, MonitorSmartphone, ShieldCheck, Workflow } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
-interface Feature {
-    text: string
-    bold?: string       // texto en negrita al inicio del feature
-    boldEnd?: string    // texto en negrita al final (ej: "El código es 100% tuyo.")
-}
 
 interface Solution {
-    id: 'webs' | 'sistemas' | 'integraciones' | 'evolucion' | 'auditoria'
+    id: string
+    index: string
     tag: string
     name: string
     pitch: string
-    features: Feature[]
-    time: string
-    ideal: string
-    ctaVariant: 'cyan' | 'amber' | 'ghost'
+    points: string[]
+    accent: 'amber' | 'cyan'
+    span: 'wide' | 'narrow'
+    icon: LucideIcon
 }
 
 // ─── Data ────────────────────────────────────────────────────────────────────
+
 const SOLUTIONS: Solution[] = [
     {
-        id: 'webs',
-        tag: 'Para vender',
-        name: 'Webs y Plataformas',
-        pitch: 'Sitios corporativos, landings de alto rendimiento y portales. Código rápido, seguro y pensado para convertir visitas en clientes.',
-        features: [
-            { bold: 'Diseño propio.', text: ' Nada de plantillas que se vean iguales a las de tu competencia.' },
-            { bold: 'Rápido en móvil.', text: ' Ahí llega la mayoría de tus visitas.' },
-            { text: 'Formularios, WhatsApp y analítica conectados desde el primer día.' },
-        ],
-        time: '3 a 5 semanas',
-        ideal: 'Para negocios que necesitan una web que venda, no solo que exista.',
-        ctaVariant: 'amber',
-    },
-    {
         id: 'sistemas',
+        index: '01',
         tag: 'Para operar',
-        name: 'Sistemas a medida',
-        pitch: 'El software que tu operación necesita, hecho desde cero. Sin licencias, sin límites de usuarios, sin depender de un proveedor que desaparece.',
-        features: [
-            { bold: 'Una sola fuente de verdad.', text: ' Ventas, stock, clientes y documentos en el mismo lugar.' },
-            { text: 'Accesos por rol: cada persona ve lo que necesita ver.' },
-            { bold: 'El código es tuyo.', text: ' Puedes moverlo, modificarlo o cambiar de proveedor cuando quieras.' },
+        name: 'Sistemas a Medida',
+        pitch: 'El software que tu operación necesita, hecho desde cero.',
+        points: [
+            'Ventas, stock y clientes en un solo lugar.',
+            'Accesos por rol para cada persona del equipo.',
+            'Sin licencias por usuario ni límites de asientos.',
         ],
-        time: '4 a 8 semanas',
-        ideal: 'Para negocios que ya no pueden operar con planillas sueltas y mensajes cruzados.',
-        ctaVariant: 'cyan',
+        accent: 'amber',
+        span: 'wide',
+        icon: Boxes,
     },
     {
         id: 'integraciones',
+        index: '02',
         tag: 'Para conectar',
-        name: 'Integraciones y automatización',
-        pitch: 'Conectamos tu CRM, tu correo, tu WhatsApp y tu facturación. Que los datos fluyan solos, no a punta de copiar y pegar.',
-        features: [
-            { text: 'Un cliente nuevo se crea una vez y aparece donde tiene que aparecer.' },
-            { text: 'Cotizaciones, respaldos y avisos que se disparan sin intervención manual.' },
-            { text: 'Menos tareas repetitivas para tu equipo. Menos errores de transcripción.' },
+        name: 'Integraciones e IA',
+        pitch: 'Conectamos tus sistemas y automatizamos el caos.',
+        points: [
+            'WhatsApp, correo y documentos tributarios trabajando juntos.',
+            'El dato se escribe una vez y llega a todas partes.',
+            'Menos copiar y pegar para tu equipo.',
         ],
-        time: '2 a 4 semanas',
-        ideal: 'Para equipos que pasan el día moviendo datos de una herramienta a otra.',
-        ctaVariant: 'ghost',
+        accent: 'cyan',
+        span: 'narrow',
+        icon: Workflow,
     },
     {
-        id: 'evolucion',
-        tag: 'Para crecer',
-        name: 'Evolución de sistemas',
-        pitch: 'Tu sistema actual funciona, pero ya no da para más. Lo auditamos, lo mejoramos y lo preparamos para lo que viene.',
-        features: [
-            { text: 'Revisamos el código, la base de datos y los puntos que hoy te frenan.' },
-            { text: 'Mejoramos por etapas, sin detener la operación.' },
-            { text: 'Documentamos lo que queda para que no dependas de una sola persona.' },
+        id: 'webs',
+        index: '03',
+        tag: 'Para vender',
+        name: 'Webs y Plataformas',
+        pitch: 'Landings y e-commerce con estándares de ingeniería.',
+        points: [
+            'Landings que convierten visitas en consultas.',
+            'Pagos y stock conectados en la misma tienda.',
+            'Rápido en móvil, sin plantillas genéricas.',
         ],
-        time: '3 a 6 semanas',
-        ideal: 'Para empresas que ya tienen un sistema y necesitan que rinda de verdad.',
-        ctaVariant: 'cyan',
+        accent: 'amber',
+        span: 'narrow',
+        icon: MonitorSmartphone,
     },
     {
         id: 'auditoria',
-        tag: 'Para dormir tranquilo',
-        name: 'Auditoría y seguridad de datos',
-        pitch: 'Revisamos cómo tratas la información de tus clientes y la alineamos con la normativa vigente. Sin sustos, sin multas.',
-        features: [
-            { text: 'Revisión de accesos, respaldos y datos personales.' },
-            { text: 'Ajustes concretos y documentados, priorizados por riesgo.' },
-            { text: 'Te dejamos claro qué tienes que hacer y qué ya está cubierto.' },
+        index: '04',
+        tag: 'Para diagnosticar',
+        name: 'Auditoría y plan de mejoras',
+        pitch: 'Revisamos el sistema, priorizamos riesgos y armamos un plan de mejoras.',
+        points: [
+            'Diagnóstico de código, datos, accesos y respaldos.',
+            'Prioridades por riesgo e impacto, no por moda.',
+            'Plan de trabajo con estimaciones y próximos pasos.',
         ],
-        time: '1 a 2 semanas',
-        ideal: 'Para negocios que manejan datos de clientes y quieren hacer las cosas bien.',
-        ctaVariant: 'ghost',
+        accent: 'cyan',
+        span: 'wide',
+        icon: ShieldCheck,
     },
 ]
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
-function IconEsencia() {
-    return (
-        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-            <path d="M24 4L42 14.5V33.5L24 44L6 33.5V14.5L24 4Z" stroke="#00F0FF" strokeWidth="1" fill="none" opacity=".5" />
-            <circle cx="24" cy="24" r="5" stroke="#00F0FF" strokeWidth="1" opacity=".8" />
-        </svg>
-    )
-}
-function IconEstudio() {
-    return (
-        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-            <path d="M24 4L42 14.5V33.5L24 44L6 33.5V14.5L24 4Z" stroke="#FF6B35" strokeWidth="1" fill="rgba(255,107,53,.06)" opacity=".8" />
-            <path d="M24 14L33 19.5V30.5L24 36L15 30.5V19.5L24 14Z" stroke="#FF6B35" strokeWidth=".6" fill="none" opacity=".4" />
-        </svg>
-    )
-}
-function IconEcom() {
-    return (
-        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-            <defs>
-                <linearGradient id="pg" x1="6" y1="10" x2="42" y2="38" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#FF6B35" />
-                    <stop offset="1" stopColor="#00F0FF" />
-                </linearGradient>
-            </defs>
-            <rect x="6" y="10" width="36" height="28" rx="3" stroke="url(#pg)" strokeWidth="1" fill="none" opacity=".7" />
-            <path d="M6 18h36" stroke="url(#pg)" strokeWidth=".6" opacity=".4" />
-            <rect x="12" y="24" width="10" height="8" rx="1" fill="url(#pg)" opacity=".2" />
-            <rect x="26" y="24" width="10" height="8" rx="1" fill="url(#pg)" opacity=".2" />
-        </svg>
-    )
-}
-function IconAuditoria() {
-    return (
-        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-            <path d="M24 4L40 12V24C40 33 33 40 24 44C15 40 8 33 8 24V12L24 4Z" stroke="#00F0FF" strokeWidth="1" fill="none" opacity=".5" />
-            <rect x="18" y="22" width="12" height="10" rx="1.5" stroke="#00F0FF" strokeWidth="1" opacity=".7" />
-            <path d="M20 22V19C20 16.8 21.8 15 24 15C26.2 15 28 16.8 28 19V22" stroke="#00F0FF" strokeWidth="1" opacity=".7" />
-        </svg>
-    )
-}
-function IconEvolucion() {
-    return (
-        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-            <path d="M24 4L42 14.5V33.5L24 44L6 33.5V14.5L24 4Z" stroke="#FF6B35" strokeWidth="1" fill="none" opacity=".5" />
-            <path d="M15 31L21 25L25 29L33 19" stroke="#FF6B35" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" opacity=".8" />
-            <path d="M28 19H33V24" stroke="#FF6B35" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" opacity=".8" />
-        </svg>
-    )
+
+const GLOW_STYLES: Record<Solution['accent'], string> = {
+    amber: 'bg-[radial-gradient(circle_at_top_left,rgba(255,107,53,0.13),transparent_62%)]',
+    cyan: 'bg-[radial-gradient(circle_at_top_right,rgba(0,240,255,0.11),transparent_62%)]',
 }
 
-const ICONS: Record<Solution['id'], React.FC> = {
-    webs: IconEcom,
-    sistemas: IconEsencia,
-    integraciones: IconEstudio,
-    evolucion: IconEvolucion,
-    auditoria: IconAuditoria,
+const ICON_STYLES: Record<Solution['accent'], string> = {
+    amber: 'border-primary/25 bg-primary/10 text-primary',
+    cyan: 'border-accent/25 bg-accent/10 text-accent',
 }
 
-// Renderiza un feature con fragmentos en negrita
-function FeatureItem({ feature }: { feature: Feature }) {
-    if (feature.bold) {
-        return (
-            <li className="flex gap-3 items-start text-[13.5px] leading-relaxed text-white/50">
-                <span className="font-mono text-[11px] text-[#FF6B35] shrink-0 mt-0.75">—</span>
-                <span>
-                    <strong className="text-white font-semibold">{feature.bold}</strong>
-                    {feature.text}
-                    {feature.boldEnd && (
-                        <> <strong className="text-white font-semibold">{feature.boldEnd}</strong></>
-                    )}
+const TAG_STYLES: Record<Solution['accent'], string> = {
+    amber: 'text-primary',
+    cyan: 'text-accent',
+}
+
+const CTA_STYLES: Record<Solution['accent'], string> = {
+    amber: 'text-white/70 hover:text-primary',
+    cyan: 'text-white/70 hover:text-accent',
+}
+
+function SistemasVisual() {
+    const rows = [
+        { label: 'Ventas', value: '$1.240.000' },
+        { label: 'Stock', value: '84 unidades' },
+        { label: 'Clientes', value: '12 nuevos' },
+    ]
+
+    return (
+        <div className="relative flex flex-col justify-center rounded-xl border border-white/10 bg-[#0E0E0E]/80 p-5">
+            <div className="mb-4 flex items-center justify-between">
+                <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/30">
+                    Operación
                 </span>
-            </li>
-        )
-    }
-    return (
-        <li className="flex gap-3 items-start text-[13.5px] leading-relaxed text-white/50">
-            <span className="font-mono text-[11px] text-[#FF6B35] shrink-0 mt-0.75">—</span>
-            <span>{feature.text}</span>
-        </li>
-    )
-}
-
-// Estilos de CTA por variante
-const CTA_STYLES: Record<Solution['ctaVariant'], string> = {
-    cyan: [
-        'inline-flex items-center gap-2 px-5 py-3 rounded text-[11px] tracking-widest uppercase font-mono font-bold',
-        'transition-all duration-200',
-        'bg-[rgba(0,240,255,0.15)] text-[#00F0FF] border border-[rgba(0,240,255,0.25)]',
-        'hover:bg-[rgba(0,240,255,0.25)]',
-    ].join(' '),
-    amber: [
-        'inline-flex items-center gap-2 px-5 py-3 rounded text-[11px] tracking-widest uppercase font-mono font-bold',
-        'transition-all duration-200',
-        'bg-[#FF6B35] text-[#0A0A0A]',
-        'hover:bg-[#ff825a]',
-    ].join(' '),
-    ghost: [
-        'inline-flex items-center gap-2 px-5 py-3 rounded text-[11px] tracking-widest uppercase font-mono font-bold',
-        'transition-all duration-200',
-        'bg-transparent text-white/80 border border-[rgba(255,107,53,0.3)]',
-        'hover:border-[rgba(255,107,53,0.6)] hover:text-white',
-    ].join(' '),
-}
-
-// Estilos del nombre por solución
-const NAME_STYLES: Record<Solution['id'], string> = {
-    webs: 'text-[#FF6B35]',
-    sistemas: 'text-[#00F0FF]',
-    integraciones: 'text-[#FF6B35]',
-    evolucion: 'bg-gradient-to-r from-[#FF6B35] to-[#00F0FF] bg-clip-text text-transparent',
-    auditoria: 'text-[#00F0FF]',
-}
-
-// Accent line top del card
-const ACCENT_STYLES: Record<Solution['id'], string> = {
-    webs: 'bg-[#FF6B35]',
-    sistemas: 'bg-[#00F0FF]',
-    integraciones: 'bg-[#FF6B35]',
-    evolucion: 'bg-gradient-to-r from-[#FF6B35] to-[#00F0FF]',
-    auditoria: 'bg-[#00F0FF]',
-}
-
-function SolutionCard({ solution, wide = false }: { solution: Solution; wide?: boolean }) {
-    const Icon = ICONS[solution.id]
-    return (
-        <div className={`relative bg-[#0A0A0A] flex flex-col overflow-hidden transition-colors duration-300 hover:bg-[#0e0e0e] group px-11 py-[52px] max-md:px-8 max-md:py-10 ${wide ? 'col-span-2 max-[700px]:col-span-1' : ''}`}>
-            {/* Accent top line — scale on hover */}
-            <span
-                className={[
-                    'absolute top-0 left-0 right-0 h-[2px]',
-                    'scale-x-0 origin-left transition-transform duration-500',
-                    'group-hover:scale-x-100',
-                    ACCENT_STYLES[solution.id],
-                ].join(' ')}
-            />
-            {/* Icon */}
-            <div className="w-12 h-12 mb-7">
-                <Icon />
+                <span className="flex items-center gap-1.5 font-mono text-[9px] text-accent">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                    En línea
+                </span>
             </div>
-            {/* Tag + Name */}
-            <span className="font-mono text-[9px] tracking-[.25em] text-white/30 uppercase mb-2.5">
-                {solution.tag}
-            </span>
-            <h3 className={`text-[2rem] font-black tracking-[-0.04em] mb-2 leading-none ${NAME_STYLES[solution.id]}`}>
-                {solution.name}
-            </h3>
-            {/* Pitch */}
-            <p className="text-[13px] leading-[1.7] text-white/40 mb-7">
-                {solution.pitch}
-            </p>
-            {/* Divider */}
-            <div className="h-px bg-white/[0.07] mb-7" />
-            {/* Features */}
-            <ul className={`flex flex-col gap-3 flex-1 mb-9 ${wide ? 'md:grid md:grid-cols-2 md:gap-x-8' : ''}`}>
-                {solution.features.map((f, i) => (
-                    <FeatureItem key={i} feature={f} />
+            <div className="flex flex-col">
+                {rows.map((row) => (
+                    <div
+                        key={row.label}
+                        className="flex items-center justify-between border-b border-white/[0.06] py-3 last:border-b-0"
+                    >
+                        <span className="flex items-center gap-2.5 text-[12px] text-white/45">
+                            <span className="flex h-5 w-5 items-center justify-center rounded-md border border-white/10 bg-white/[0.03] font-mono text-[8px] text-white/30">
+                                {row.label.charAt(0)}
+                            </span>
+                            {row.label}
+                        </span>
+                        <span className="font-mono text-[11px] font-bold text-white/80">{row.value}</span>
+                    </div>
                 ))}
-            </ul>
-            {/* Time */}
-            <div className="font-mono text-[10px] tracking-[.15em] text-white/25 uppercase mb-6 flex items-center gap-2 before:content-[''] before:w-5 before:h-px before:bg-white/15">
-                ⏱ {solution.time}
             </div>
-            {/* Ideal */}
-            <div className="text-[12px] leading-[1.7] text-white/30 px-[18px] py-[14px] bg-white/[0.03] rounded border-l-2 border-[rgba(255,107,53,0.3)] mb-7 italic">
-                {solution.ideal}
+            <div className="mt-4 flex items-center justify-between gap-4 rounded-lg border border-primary/20 bg-primary/[0.06] px-4 py-3">
+                <span className="text-[10px] leading-tight text-white/40">Dato compartido</span>
+                <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.14em] text-primary">Sincronizado</span>
             </div>
-            {/* CTA */}
-            <Link href="#contacto" className={CTA_STYLES[solution.ctaVariant]}>
-                Cotizar solución →
-            </Link>
         </div>
     )
 }
 
+function AuditoriaVisual() {
+    return (
+        <div className="relative flex flex-col justify-center rounded-xl border border-white/10 bg-[#0E0E0E]/80 p-5">
+            <div className="flex items-center justify-between">
+                <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/30">
+                    Diagnóstico
+                </span>
+                <span className="rounded-full border border-accent/25 bg-accent/[0.08] px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-accent">
+                    Revisado
+                </span>
+            </div>
+            <svg viewBox="0 0 220 78" fill="none" className="mt-5 w-full">
+                <defs>
+                    <linearGradient id="evo-area" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#00F0FF" stopOpacity=".18" />
+                        <stop offset="100%" stopColor="#00F0FF" stopOpacity="0" />
+                    </linearGradient>
+                </defs>
+                <path d="M2 66 L36 60 L70 63 L104 46 L138 50 L172 30 L218 18 L218 78 L2 78 Z" fill="url(#evo-area)" />
+                <path
+                    d="M2 66 L36 60 L70 63 L104 46 L138 50 L172 30 L218 18"
+                    stroke="#00F0FF"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                />
+                <circle cx="218" cy="18" r="3" fill="#00F0FF" />
+            </svg>
+            <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3">
+                <span className="text-[10px] text-white/40">Respaldos</span>
+                <span className="font-mono text-[10px] font-bold text-white/75">Verificados</span>
+            </div>
+            <div className="mt-2 flex items-center justify-between">
+                <span className="text-[10px] text-white/40">Accesos</span>
+                <span className="font-mono text-[10px] font-bold text-white/75">Revisados</span>
+            </div>
+        </div>
+    )
+}
+
+function SolutionCard({ solution }: { solution: Solution }) {
+    const Icon = solution.icon
+    const isWide = solution.span === 'wide'
+
+    return (
+        <article
+            className={[
+                'package-card group relative flex overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] p-7',
+                'transition-colors duration-300 hover:border-white/20 md:p-9',
+                isWide ? 'md:col-span-2' : 'md:col-span-1',
+            ].join(' ')}
+        >
+            {/* Resplandor al hover */}
+            <div
+                aria-hidden="true"
+                className={[
+                    'pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100',
+                    GLOW_STYLES[solution.accent],
+                ].join(' ')}
+            />
+
+            <div className={isWide ? 'relative grid w-full gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch' : 'relative flex w-full flex-col'}>
+                <div className="flex flex-col">
+                    <div className="flex items-start justify-between">
+                        <span className={`flex h-11 w-11 items-center justify-center rounded-xl border ${ICON_STYLES[solution.accent]}`}>
+                            <Icon size={19} strokeWidth={1.6} />
+                        </span>
+                        <span className="font-mono text-[10px] tracking-[0.18em] text-white/15">
+                            {solution.index}
+                        </span>
+                    </div>
+
+                    <p className={`mt-7 font-mono text-[9px] uppercase tracking-[0.24em] ${TAG_STYLES[solution.accent]}`}>
+                        {solution.tag}
+                    </p>
+                    <h3 className="mt-2.5 text-[clamp(1.5rem,2.4vw,2.15rem)] font-black leading-[1.02] tracking-[-0.04em] text-white">
+                        {solution.name}
+                    </h3>
+                    <p className="mt-3 max-w-md text-[14px] leading-[1.7] text-white/45">
+                        {solution.pitch}
+                    </p>
+
+                    <ul className="mt-6 flex flex-col gap-3">
+                        {solution.points.map((point) => (
+                            <li key={point} className="flex items-start gap-3 text-[12.5px] leading-[1.6] text-white/40">
+                                <span className={`mt-1.5 h-1 w-1 shrink-0 rounded-full ${solution.accent === 'amber' ? 'bg-primary' : 'bg-accent'}`} />
+                                {point}
+                            </li>
+                        ))}
+                    </ul>
+
+                    <div className="mt-auto pt-8">
+                        <Link
+                            href="#contacto"
+                            className={[
+                                'inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.18em] transition-colors duration-200',
+                                CTA_STYLES[solution.accent],
+                            ].join(' ')}
+                        >
+                            Cotizar solución
+                            <ArrowUpRight size={13} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </Link>
+                    </div>
+                </div>
+
+                {isWide && (
+                    <div className="hidden lg:flex lg:items-stretch">
+                        {solution.id === 'sistemas' ? <SistemasVisual /> : <AuditoriaVisual />}
+                    </div>
+                )}
+            </div>
+        </article>
+    )
+}
+
 // ─── Main Component ───────────────────────────────────────────────────────────
+
 export function Paquetes() {
     return (
         <section
@@ -278,47 +272,48 @@ export function Paquetes() {
         >
             <div className="max-w-[1300px] mx-auto">
                 {/* ── Ancla de valor ── */}
-                <div className="mb-[60px] px-10 py-8 border-l-2 border-[#FF6B35] bg-[rgba(255,107,53,0.04)]">
-                    <p className="font-mono text-[9px] tracking-[.25em] text-[#FF6B35] uppercase mb-3">
+                <div className="mb-14 border-l-2 border-primary bg-primary/[0.04] px-8 py-7">
+                    <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.25em] text-primary">
                         Antes de cotizar
                     </p>
-                    <p className="text-[16px] leading-[1.8] text-white/70 max-w-[1200px]">
+                    <p className="max-w-4xl text-[15px] leading-[1.8] text-white/60">
                         La mayoría de los problemas de operación no se arreglan comprando otra herramienta.
                         Se arreglan ordenando la información y automatizando lo que hoy se hace a mano.
                         Eso es lo que hacemos.
                     </p>
                 </div>
+
                 {/* ── Header ── */}
-                <div className="mb-[72px]">
-                    <div className="flex justify-between items-end flex-wrap gap-6 mb-4">
-                        <div>
-                            <p className="font-mono text-[13px] tracking-[.3em] text-primary uppercase">
-                                {'// 03 — Líneas de Soluciones'}
-                            </p>
-                            <h2 className="text-[clamp(2.5rem,5vw,4rem)] font-black tracking-[-0.05em] leading-none mt-1">
-                                Tecnología a la medida.{' '}
-                                <br />
-                                <span className="text-[#FF6B35]">Sin humo.</span>
-                            </h2>
-                        </div>
+                <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                    <div>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-primary">
+                            03 — Líneas de solución
+                        </p>
+                        <h2 className="mt-4 text-[clamp(2.5rem,5vw,4rem)] font-black leading-none tracking-[-0.05em]">
+                            Tecnología a la medida.{' '}
+                            <br />
+                            <span className="text-primary">Sin humo.</span>
+                        </h2>
                     </div>
-                    <p className="text-[15px] leading-[1.8] text-white/[0.38] max-w-[560px]">
-                        Cinco formas de entrar. Si tu problema no calza exacto en una, lo conversamos
-                        y armamos el alcance que corresponde. Sin paquetes rígidos ni letra chica.
+                    <p className="max-w-md text-[14px] leading-[1.8] text-white/40 md:text-right">
+                        Cuatro frentes de trabajo. Si tu problema no encaja exacto en uno,
+                        lo conversamos y armamos el alcance que corresponde.
                     </p>
                 </div>
-                {/* ── Cards grid ── */}
-                <div className="grid grid-cols-3 gap-[2px] bg-white/[0.07] border border-white/[0.07] rounded-md overflow-hidden max-[1100px]:grid-cols-2 max-[700px]:grid-cols-1">
-                    {SOLUTIONS.map((solution, i) => (
-                        <SolutionCard key={solution.id} solution={solution} wide={i === SOLUTIONS.length - 1} />
+
+                {/* ── Bento grid ── */}
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                    {SOLUTIONS.map((solution) => (
+                        <SolutionCard key={solution.id} solution={solution} />
                     ))}
                 </div>
+
                 {/* ── Nota transparencia ── */}
-                <div className="mt-6 px-9 py-7 border border-white/[0.07] rounded flex items-center gap-6 flex-wrap bg-[rgba(0,240,255,0.02)]">
-                    <span className="font-mono text-[10px] tracking-[.2em] text-[#00F0FF] uppercase flex-shrink-0">
+                <div className="mt-6 flex flex-wrap items-center gap-6 rounded-xl border border-white/[0.07] bg-accent/[0.02] px-9 py-7">
+                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
                         Transparencia
                     </span>
-                    <p className="text-[14px] leading-[1.7] text-white/40 flex-1 min-w-[200px]">
+                    <p className="min-w-[200px] flex-1 text-[14px] leading-[1.7] text-white/40">
                         ¿No sabes qué necesitas?{' '}
                         <strong className="text-white">Conversemos primero.</strong>{' '}
                         Revisamos tu operación y te decimos qué conviene resolver ahora y qué puede
@@ -326,7 +321,7 @@ export function Paquetes() {
                     </p>
                     <Link
                         href="#contacto"
-                        className="flex-shrink-0 inline-flex items-center gap-2 px-[22px] py-3 rounded text-[11px] tracking-widest uppercase font-mono font-bold bg-[#FF6B35] text-[#0A0A0A] hover:bg-[#ff825a] transition-colors duration-200"
+                        className="shrink-0 inline-flex items-center gap-2 rounded-lg bg-primary px-[22px] py-3 font-mono text-[11px] font-bold uppercase tracking-widest text-[#0A0A0A] transition-colors duration-200 hover:bg-[#ff825a]"
                     >
                         Hablemos →
                     </Link>

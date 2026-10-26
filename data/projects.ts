@@ -1,10 +1,10 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// HEXAGONO STUDIO — Fuente de datos de proyectos
+// HEXAGONO 8 — Fuente de datos de proyectos
 // Agrega, edita o elimina proyectos desde este archivo.
 // El slug debe ser único — se usa como ruta: /work/[slug]
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type ProjectStatus = 'En producción' | 'En desarrollo' | 'Entregado'
+export type ProjectStatus = 'En producción' | 'En desarrollo' | 'Completado'
 
 export interface TechTag {
   name: string
@@ -49,7 +49,7 @@ export interface Project {
   projectType: string
   /** Ej: '3 semanas' | '5 días hábiles' */
   deliveryTime: string
-  /** Ej: 'Esencia' | 'Estudio' | 'E-commerce' */
+  /** Ej: 'Webs y Plataformas' | 'Sistemas a Medida' | 'Integraciones e IA' */
   package: string
   year: string
   status: ProjectStatus
@@ -108,21 +108,21 @@ export const projects: Project[] = [
     location: 'Rengo, VI',
     projectType: 'E-commerce + plataforma',
     deliveryTime: '8 semanas',
-    package: 'Sistemas a medida',
+    package: 'Sistemas a Medida',
     year: '2026',
     status: 'En producción',
 
     description: [
-      'Tienda online con catálogo, pagos y gestión de inventario. Conectada directamente con la plataforma de torneos.',
-      'Aura TCG vende cartas coleccionables y organiza torneos todas las semanas en Rengo. El catálogo vivía en una planilla, los pedidos en WhatsApp y la inscripción a torneos en un formulario aparte. Cada venta obligaba a repetir datos y cada torneo a revisar a mano quién había pagado.',
-      'La tienda es una plataforma propia. Los torneos son otra. Comparten backend y un sistema de login único (SSO), para que el jugador no tenga que crear dos cuentas ni el equipo duplicar información.',
+      'Tienda online con catálogo, pagos y control de inventario. Conectada desde el primer día con la plataforma de torneos del mismo negocio.',
+      'Aura TCG vende cartas coleccionables y organiza torneos todas las semanas en Rengo. El catálogo vivía en una planilla, los pedidos en WhatsApp y las inscripciones en un formulario aparte. Cada venta obligaba a repetir datos; cada torneo, a revisar a mano quién había pagado.',
+      'La tienda y los torneos son dos productos independientes que comparten backend y un login único (SSO). El jugador compra y compite con la misma cuenta. El equipo administra una sola base de clientes.',
     ],
     challenge:
       'El jugador compraba en un lugar y se inscribía en otro. Dos cuentas, dos contraseñas, dos bases de datos. El equipo corregía a mano lo que el sistema debía resolver solo.',
     solution: [
       'Construimos Aura TCG Store: catálogo, carrito, pagos y control de inventario. Cada carta vendida descuenta stock y queda asociada a la cuenta del jugador.',
-      'En paralelo, Aura Torneos: inscripciones, emparejamientos automáticos, rankings en vivo y administración de usuarios. Ambos proyectos corren sobre el mismo backend y el mismo login (SSO).',
-      'El jugador usa un solo login para comprar cartas y gestionar sus torneos, sin duplicar datos ni fricción. La tienda y los torneos se despliegan por separado, pero comparten la misma identidad de usuario.',
+      'La tienda se apoya en un backend compartido con Aura Torneos. Un solo registro (SSO) habilita la compra, la inscripción y el historial del jugador. No hay cuentas duplicadas ni datos que se pisen.',
+      'Store y Torneos se despliegan por separado. Una campaña nueva en la tienda no toca el sistema de torneos, y una regla nueva en los torneos no obliga a republicar la tienda.',
     ],
     result:
       'Un solo registro para comprar y competir. La tienda y los torneos operan con los mismos datos, sin planillas paralelas ni cuentas duplicadas.',
@@ -175,7 +175,7 @@ export const projects: Project[] = [
     location: 'Rengo, VI',
     projectType: 'Plataforma web',
     deliveryTime: '6 semanas',
-    package: 'Sistemas a medida',
+    package: 'Sistemas a Medida',
     year: '2026',
     status: 'En producción',
 
@@ -242,19 +242,19 @@ export const projects: Project[] = [
     location: 'Rancagua, VI',
     projectType: 'E-commerce',
     deliveryTime: '6 semanas',
-    package: 'Sistemas a medida',
+    package: 'Sistemas a Medida',
     year: '2025',
     status: 'En producción',
 
     description: [
-      'Una tienda online que conecta el catálogo, los pagos y el stock. El cliente compra sin llamar y el equipo vende sin fricción.',
+      'Una tienda online que conecta catálogo, pagos y stock. El cliente compra sin llamar y el equipo vende sin fricción.',
       'Muebles El Romero lleva más de 15 años vendiendo en Rancagua. La tienda online les abrió la región sin sumar otro teléfono que atender ni otra planilla que mantener.',
     ],
     challenge:
       'Todo el catálogo dependía del local. Fuera de horario, el cliente no podía ver precios ni disponibilidad, y el equipo respondía las mismas preguntas por WhatsApp todos los días.',
     solution: [
-      'Construimos la tienda con catálogo, filtros, carrito y pagos en línea. El stock se descuenta al confirmar la compra.',
-      'El equipo carga productos, precios y disponibilidad sin depender de un desarrollador. Las ventas y el inventario quedan en el mismo lugar.',
+      'Construimos la tienda con catálogo, filtros, carrito y pagos en línea con Webpay y MercadoPago. El stock se descuenta al confirmar la compra, no cuando alguien lo revisa a mano.',
+      'El equipo carga productos, precios, fotos y disponibilidad sin depender de un desarrollador. Catálogo, pagos y stock quedan en el mismo panel, así que una venta no obliga a actualizar tres lugares.',
     ],
     result:
       'Más de 80 productos publicados y la primera venta online en la primera semana. La tienda atiende sola mientras el local está cerrado.',
@@ -306,20 +306,21 @@ export const projects: Project[] = [
     location: 'Santiago, RM',
     projectType: 'Sitio profesional',
     deliveryTime: '4 semanas',
-    package: 'Presencia Digital',
+    package: 'Webs y Plataformas',
     year: '2026',
     status: 'En producción',
 
     description: [
-      'Un sitio que proyecta autoridad y capta consultas de forma ordenada, sin depender de que el teléfono suene.',
+      'Un sitio que proyecta autoridad y ordena las consultas desde el primer contacto, sin depender de que el teléfono suene.',
       'Cecilia Porta es consultora en minería, gobierno corporativo y desarrollo profesional. Su trabajo tenía peso, pero el sitio no lo mostraba: la información estaba repartida entre LinkedIn, presentaciones y correos.',
-      'El objetivo era tener un lugar propio donde una empresa pudiera entender su experiencia y agendar una conversación sin depender de una llamada.',
+      'Antes de diseñar, definimos la arquitectura de contenidos: qué necesita saber una empresa, en qué orden y con qué nivel de detalle para dar el siguiente paso.',
     ],
     challenge:
       'Su autoridad se explicaba de persona a persona. Quien llegaba por recomendación no encontraba un resumen claro de su experiencia ni una forma ordenada de escribirle.',
     solution: [
-      'Construimos un sitio sobrio, con su trayectoria, sus áreas de trabajo y una forma simple de agendar una conversación.',
-      'Cada consulta llega con contexto: quién escribe, qué necesita y para cuándo. Menos ida y vuelta antes de la primera reunión.',
+      'Construimos un sitio sobrio con su trayectoria, sus áreas de trabajo y un recorrido claro hacia la agenda.',
+      'La arquitectura de contenidos separa experiencia, servicios y prueba. Cada sección responde una pregunta distinta y termina en una acción concreta.',
+      'El formulario pide el contexto justo: quién escribe, qué necesita y para cuándo. La consulta llega lista para agendar, no para empezar a averiguar.',
     ],
     result:
       'Las consultas llegan ordenadas desde el primer contacto. Su experiencia se entiende sin una llamada previa, incluso cuando ella está en otra reunión.',
@@ -370,9 +371,9 @@ export const projects: Project[] = [
     location: 'Rancagua, VI',
     projectType: 'Sitio de proyecto',
     deliveryTime: '3 semanas',
-    package: 'Presencia Digital',
+    package: 'Webs y Plataformas',
     year: '2025',
-    status: 'Entregado',
+    status: 'Completado',
 
     description: [
       'Cucháforas es un proyecto de artesanía y memoria colectiva financiado por Fondart. Reúne el trabajo de mujeres artesanas de la región y necesitaba un espacio propio para contar su historia, mostrar sus piezas y coordinar talleres.',

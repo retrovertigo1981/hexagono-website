@@ -16,13 +16,13 @@ export function Contacto() {
             <div className="max-w-[1300px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-[100px] items-start">
                 {/* Left */}
                 <div className="rv">
-                    <span className="font-mono text-[10px] tracking-[0.3em] text-primary uppercase block mb-5">{'// 05 \u2014 El Primer Paso'}</span>
+                    <span className="font-mono text-[10px] tracking-[0.3em] text-primary uppercase block mb-5">06 — El primer paso</span>
                     <h2 className="text-[clamp(2.8rem,5.5vw,4.5rem)] font-[900] tracking-[-0.05em] leading-none text-[var(--hex-black)] mb-6">
-                        Empezar<br />proyecto
+                        Hablemos<br />de tu sistema
                     </h2>
                     <p className="text-[15px] leading-[1.9] text-[rgba(10,10,10,0.5)] mb-10">
-                        Sin formularios eternos ni contratos innecesarios. Cuéntanos qué se te está
-                        complicando y vemos si somos el equipo que necesitas.
+                        Sin formularios eternos ni permanencia. Cuéntanos qué se te está
+                        complicando y vemos si HEXAGONO 8 es lo que necesitas.
                     </p>
                     <div className="flex flex-col gap-4">
                         {info.map((text, i) => (
@@ -64,26 +64,29 @@ export function Contacto() {
                     </div>
                     <div>
                         <label className="font-mono text-[9px] tracking-[0.25em] uppercase text-[rgba(10,10,10,0.4)] block mb-[7px]">
-                            Solución de interés
+                            Qué necesitas
                         </label>
                         <select
                             value={formData.paquete}
                             onChange={e => setFormData(p => ({ ...p, paquete: e.target.value }))}
                             className="w-full bg-[#ffffff] border border-[rgba(10,10,10,0.12)] rounded-sm px-[18px] py-[15px] font-sans text-sm text-[var(--hex-black)] outline-none transition-all duration-200 focus:border-primary focus:shadow-[0_0_0_3px_rgba(255,107,53,0.1)] appearance-none"
                         >
-                            <option value="" disabled>Selecciona una solución</option>
-                            <option>Webs y Plataformas</option>
-                            <option>Sistemas a medida</option>
-                            <option>Integraciones y automatización</option>
-                            <option>Evolución de sistemas</option>
-                            <option>Auditoría y seguridad de datos</option>
-                            <option>Plan Continuidad (mantenimiento) — $45000/mes</option>
+                            <option value="" disabled>Selecciona una opción</option>
+                            <optgroup label="Proyecto nuevo">
+                                <option>Webs y Plataformas</option>
+                                <option>Sistemas a Medida</option>
+                                <option>Integraciones e IA</option>
+                            </optgroup>
+                            <optgroup label="Sistema existente">
+                                <option>Auditoría y plan de mejoras</option>
+                                <option>Retainer de Evolución — desde $120.000/mes</option>
+                            </optgroup>
                             <option>Aún no lo sé / quiero asesoría</option>
                         </select>
                     </div>
                     <div>
                         <label className="font-mono text-[9px] tracking-[0.25em] uppercase text-[rgba(10,10,10,0.4)] block mb-[7px]">
-                            {'En que andas?'}
+                            Cuéntanos
                         </label>
                         <textarea
                             placeholder="Cuéntanos qué pasa hoy en tu operación, qué has intentado y qué necesitas resolver primero."
@@ -96,7 +99,7 @@ export function Contacto() {
                         type="submit"
                         className="self-start px-9 py-[17px] bg-[var(--hex-black)] text-[var(--hex-white)] font-mono text-[11px] font-bold tracking-[0.12em] uppercase border-none rounded-sm transition-all duration-200 hover:bg-primary hover:-translate-y-0.5"
                     >
-                        {'Cotizar solución \u2192'}
+                        {'Enviar consulta \u2192'}
                     </button>
                 </form>
             </div>

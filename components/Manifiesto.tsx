@@ -5,15 +5,15 @@ import { Check } from 'lucide-react'
 
 const checks = [
     { bold: 'La información de tu negocio deja de estar regada.', text: ' Ventas, stock y clientes viven en el mismo sistema.' },
-    { bold: 'El software queda en tus manos.', text: ' Sin licencias ni arriendos mensuales por algo que ya pagaste.' },
+    { bold: 'El software queda en tus manos.', text: ' Sin licencias ni arriendos de software por algo que ya pagaste.' },
     { bold: 'Se adapta a cómo trabajas hoy.', text: ' No al revés: no cambias tu operación para que calce con una plantilla.' },
     { bold: 'Precio y plazo acordados antes de empezar.', text: ' Sabes qué recibes y cuándo, antes de pagar.' },
 ]
 
 const stats = [
-    { num: '1\u00D7', title: 'Pagas una vez', desc: 'Sin mensualidades ni licencias. El código queda en tu servidor.' },
+    { num: '1\u00D7', title: 'Pagas el proyecto una vez', desc: 'Sin licencias ni mensualidades obligatorias. El código queda en tu servidor.' },
     { num: '0', title: 'Planillas paralelas', desc: 'Ventas, stock y clientes en el mismo lugar, actualizados al día.' },
-    { num: '100%', title: 'El código es tuyo', desc: 'Puedes moverlo, modificarlo o cambiar de proveedor cuando quieras.' },
+    { num: '100%', title: 'El código es tuyo', desc: 'Al completar el pago, el sistema queda a tu nombre. Puedes moverlo, modificarlo o cambiar de proveedor cuando quieras.' },
 ]
 
 export function Manifiesto() {
@@ -22,21 +22,8 @@ export function Manifiesto() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
                 {/* Left */}
                 <div className="rv">
-                    {/* <span className="font-mono text-[13px] tracking-[0.3em] text-accent uppercase block mb-6">
-                        {'// 00 \u2014 El Problema que Resolvemos'}
-                    </span> */}
-                    {/* <h2 className="text-[clamp(2.8rem,5vw,4.5rem)] font-black tracking-[-0.05em] leading-[1.02] mb-8 text-balance">
-                        {'Tienes un buen negocio,'}
-                        
-                        <br />
-                        {'pero tu web '}
-                        <span className="text-primary">{'no lo refleja.'}</span>
-                    </h2>
-                    <p className="text-base leading-[1.9] text-foreground/45 mb-9">
-                        La mayoría de negocios en la región no tienen una web, o tienen una web que existe pero no trabaja. Carga lento, se ve igual que la competencia, nadie la encuentra en Google y el cliente que llega no entiende en 5 segundos qué haces ni por qué elegirte. Eso tiene un costo real — cada visita que se va sin contactarte es un cliente que fue a otra parte.
-                    </p> */}
-                    <span className="font-mono text-[13px] tracking-[0.3em] text-accent uppercase block mb-6">
-                        {'// 00 — Lo que resolvemos.'}
+                    <span className="font-mono text-[11px] tracking-[0.3em] text-accent uppercase block mb-6">
+                        00 — Lo que resolvemos
                     </span>
                     <h2 className="text-[clamp(2.8rem,5vw,4.5rem)] font-black tracking-[-0.05em] leading-[1.02] mb-8 text-balance">
                         {'Tu negocio creció. '}

@@ -20,6 +20,10 @@ pnpm lint       # ESLint
 pnpm typecheck  # TypeScript without emitting
 ```
 
+## Documentación interna
+
+La estrategia de mensaje, el modelo del Retainer de Evolución y las reglas de copy están en [`docs/estrategia-de-mensaje.md`](docs/estrategia-de-mensaje.md). Es la fuente de verdad para la web y las propuestas comerciales.
+
 ## Modo sitio en construcción
 
 Por defecto, `/` muestra la página de construcción (`components/UnderConstruction.tsx`), tanto en local como en producción.

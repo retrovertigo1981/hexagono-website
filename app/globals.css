@@ -84,6 +84,19 @@
 
 }
 
+/* Hero — flujo de los conectores del lienzo de nodos */
+@keyframes node-dash-flow {
+  to { stroke-dashoffset: -24; }
+}
+
+.node-path {
+  animation: node-dash-flow 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node-path { animation: none; }
+}
+
 /* Scrollbar */
 
 ::-webkit-scrollbar {width: 2px;}

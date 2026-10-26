@@ -347,7 +347,7 @@ export function UnderConstruction() {
         <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-5 md:grid-cols-2 md:gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8 xl:grid-cols-2 xl:gap-10">
           <div>
             <p className="uc-label font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-primary md:text-[12px]">
-              {'// 00 — Estado del sitio'}
+              {'00 — Estado del sitio'}
             </p>
 
             <h1 className="mt-3 text-[clamp(1.75rem,7.4vw,2.25rem)] font-black leading-[1.0] tracking-[-0.045em] md:mt-5 md:text-[clamp(2rem,4.8vw,3.5rem)]">
@@ -365,7 +365,7 @@ export function UnderConstruction() {
             </h1>
 
             <p className="uc-copy mt-3.5 max-w-[34rem] text-base leading-[1.7] text-foreground/75 md:mt-5 md:text-[17px]">
-              Mismo equipo, mismo estándar. Estamos afinando los últimos detalles para abrir una
+              Mismo estudio, mismo estándar. Estamos afinando los últimos detalles para abrir una
               versión más rápida y clara del sitio.
             </p>
           </div>

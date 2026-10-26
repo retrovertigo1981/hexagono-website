@@ -4,69 +4,71 @@ const steps = [
     {
         num: '01',
         title: 'Diagnóstico',
-        desc: 'Antes de escribir una línea de código, entendemos dónde se pierde el tiempo y el dinero en tu operación.',
-        tags: ['Operación', 'Datos', 'Prioridades']
+        desc: 'Entendemos el problema',
     },
     {
         num: '02',
         title: 'Desarrollo',
-        desc: "Código legible, pruebas reales y despliegues controlados. Nada de 'funciona en mi máquina'.",
-        tags: ['Código propio', 'Pruebas reales', 'Despliegue controlado']
+        desc: 'Construimos y probamos',
     },
-
     {
         num: '03',
         title: 'Evolución',
-        desc: 'Entregamos, capacitamos y quedamos disponibles. El software no es un entregable; es un activo que sigue vivo.',
-        tags: ['Capacitación', 'Soporte', 'Mejora continua'],
+        desc: 'Desplegamos y acompañamos',
     },
 ]
 
 export function Metodo() {
     return (
         <section id="metodo" className="py-20 md:py-35 px-6 md:px-12 max-w-325 mx-auto">
-            <div className="rv grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 items-end mb-20">
+            <div className="rv grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 items-end mb-16 md:mb-24">
                 <div>
-                    <p className="font-mono text-[13px] tracking-[0.3em] text-accent uppercase mb-4">{'// 02 \u2014 Cómo trabajamos'}</p>
+                    <p className="font-mono text-[11px] tracking-[0.3em] text-accent uppercase mb-4">02 — Cómo trabajamos</p>
                     <h2 className="text-[clamp(2.8rem,5vw,4.2rem)] font-black tracking-[-0.05em] leading-none">
                         {'Tres Pasos.'}<br /><span className="text-primary">{'Cero sorpresas.'}</span>
                     </h2>
                 </div>
-                <p className="text-base leading-[1.9] text-foreground/40 lg:self-end">
-                    Antes de escribir una línea de código, revisamos dónde se pierde el tiempo y el dinero.
-                    El diagnóstico define qué construir primero y qué no vale la pena tocar.
+                <p className="text-base leading-[1.9] text-foreground/40 lg:self-end max-w-xl">
+                    Primero entendemos dónde se pierde el tiempo y el dinero. Después construimos,
+                    probamos y acompañamos. Cada etapa cierra con un hito revisable antes de pasar a la siguiente.
                 </p>
             </div>
-            <div className="border-t border-(--hex-border)">
-                {steps.map((step, i) => (
-                    <div
-                        key={i}
-                        className="step-row grid grid-cols-[52px_1fr] lg:grid-cols-[80px_1fr_260px] gap-0 border-b border-(--hex-border) py-9 items-start relative overflow-hidden transition-[padding] duration-300 hover:pl-3 group"
-                    >
-                        <div className="absolute left-0 top-0 bottom-0 w-0 bg-primary/4 transition-[width] duration-400 group-hover:w-full" />
-                        <span className="font-mono text-[10px] tracking-[0.2em] text-foreground/18 pt-1.5 relative z-1">
-                            {step.num} {'——'}
-                        </span>
-                        <div className="relative z-1">
-                            <h3 className="text-[clamp(1.7rem,3vw,2.6rem)] font-black tracking-[-0.04em] mb-3 transition-colors duration-300 group-hover:text-primary">
+
+            {/* Timeline */}
+            <div className="relative mt-4">
+                {/* Línea móvil */}
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-y-0 left-[3px] w-px bg-linear-to-b from-primary/60 via-white/10 to-accent/50 md:hidden"
+                />
+                {/* Línea desktop */}
+                <div
+                    aria-hidden="true"
+                    className="absolute left-0 right-0 top-[5px] hidden h-px bg-linear-to-r from-primary/70 via-white/15 to-accent/60 md:block"
+                />
+
+                <div className="grid grid-cols-1 gap-14 md:grid-cols-3 md:gap-10">
+                    {steps.map((step) => (
+                        <div key={step.num} className="step-row group relative pl-8 md:pl-0">
+                            {/* Nodo móvil */}
+                            <span className="absolute left-0 top-2 h-1.5 w-1.5 rounded-full bg-primary md:hidden" />
+                            {/* Nodo desktop */}
+                            <span className="absolute left-0 top-0 hidden h-[10px] w-[10px] rounded-full border-2 border-primary bg-background transition-shadow duration-300 group-hover:shadow-[0_0_16px_rgba(255,107,53,0.7)] md:block" />
+
+                            <span className="block text-[clamp(4rem,8vw,6.5rem)] font-black leading-[0.8] tracking-[-0.06em] text-white/[0.03] [-webkit-text-stroke:1px_rgba(255,255,255,0.18)] transition-all duration-300 group-hover:[-webkit-text-stroke-color:rgba(255,107,53,0.6)] md:mt-12">
+                                {step.num}
+                            </span>
+
+                            <h3 className="mt-6 text-[clamp(1.7rem,3vw,2.6rem)] font-black tracking-[-0.04em] transition-colors duration-300 group-hover:text-primary md:mt-7">
                                 {step.title}
                             </h3>
-                            <p className="text-sm leading-[1.8] text-foreground/38 max-w-115">{step.desc}</p>
+                            <p className="mt-3 max-w-xs text-[15px] leading-[1.7] text-foreground/40">
+                                {step.desc}
+                            </p>
                         </div>
-                        <div className="hidden lg:flex flex-wrap gap-2 self-center justify-end relative z-1 mr-5">
-                            {step.tags.map(tag => (
-                                <span
-                                    key={tag}
-                                    className="font-mono text-[9px] tracking-widest px-3 py-1.5 border border-(--hex-border) rounded-full text-foreground/30 uppercase transition-all duration-200 group-hover:border-primary/30 group-hover:text-primary"
-                                >
-                                    {tag}
-                                </span>
-                            ))}
-                        </div>
-                    </div>
-                ))}
+                    ))}
+                </div>
             </div>
-
         </section>
     )
 }

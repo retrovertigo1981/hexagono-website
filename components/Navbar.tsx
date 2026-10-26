@@ -12,8 +12,8 @@ const itemsMenu = [
     { label: 'Manifiesto', num: '01', href: '#manifiesto' },
     { label: 'Proyectos', num: '02', href: '#work' },
     { label: 'Soluciones', num: '03', href: '#soluciones' },
-    { label: 'Nosotros', num: '04', href: '#valor' },
-    { label: 'Empezar Proyecto', num: '05', href: '#contacto' },
+    { label: 'Por qué nosotros', num: '04', href: '#valor' },
+    { label: 'Hablemos', num: '05', href: '#contacto' },
 ]
 
 /* ── SVG illustrations (one per menu item) ── */

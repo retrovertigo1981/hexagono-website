@@ -1,11 +1,13 @@
 'use client'
 
+import { Check } from 'lucide-react'
+
 const values = [
     {
         num: '01',
         tag: 'El software es tuyo',
-        title: 'Pagas una vez. No arriendas.',
-        desc: 'No dependes de una licencia mensual ni de un proveedor que puede desaparecer. El código queda en tus manos: puedes moverlo, modificarlo o cambiarte de equipo cuando quieras.',
+        title: 'Pagas el proyecto. El software es tuyo.',
+        desc: 'No dependes de una licencia mensual ni de un proveedor que puede desaparecer. Al completar el pago, el sistema queda a tu nombre: puedes moverlo, modificarlo o cambiarte de equipo cuando quieras.',
         quote: '"Tu operación no debería vivir dentro de la plataforma de otro."',
     },
     {
@@ -19,21 +21,15 @@ const values = [
         num: '03',
         tag: 'Sin sorpresas',
         title: 'Sabes qué recibes antes de pagar.',
-        desc: 'Precio cerrado, alcance por escrito y fechas claras. Si algo cambia, lo conversamos antes, no en la factura final.',
-        quote: '"Un trato directo con quien escribe el código."',
+        desc: 'Precio cerrado por alcance, fechas claras y acuerdos por escrito. El retainer se cotiza aparte según el sistema. Si algo cambia, lo conversamos antes, no en el cobro final.',
+        quote: '"Un trato directo con quien construye tu sistema."',
     },
 ]
 
-// const nosomos = [
-//     'Necesitas algo listo mañana. Trabajar bien toma el tiempo que toma — no cortamos esquinas.',
-//     'Buscas el precio más bajo posible. No competimos en precio, competimos en lo que entregas a tu cliente.',
-//     'Quieres pagar $49.990 por una web. Eso existe — pero no es lo que hacemos ni lo que te vamos a ofrecer.',
-// ]
-// En lugar de "No somos para ti si...", usa:
 const somosPara = [
-    'Prefieres un socio técnico que te hable claro sobre lo que se puede y lo que no, antes que un vendedor de humo.',
-    'Quieres que el software sea tuyo y no pagar una suscripción eterna por algo que deberías poseer.',
-    'Tienes un problema operativo concreto (inventario, reservas, clientes, datos) y necesitas una solución a la medida, no un template.',
+    'Prefieres un socio técnico que te hable claro sobre lo que se puede y lo que no.',
+    'Quieres que el software sea tuyo y no pagar una suscripción eterna.',
+    'Tienes un problema operativo concreto (inventario, reservas, clientes) y necesitas una solución a la medida.',
 ]
 
 export function Valor() {
@@ -43,13 +39,13 @@ export function Valor() {
                 {/* Header */}
                 <div className="rv flex justify-between items-end mb-18 flex-wrap gap-8">
                     <div>
-                        <p className="font-mono text-[13px] tracking-[0.3em] text-accent uppercase mb-4">{'// 04 \u2014 Lo que nos diferencia'}</p>
+                        <p className="font-mono text-[11px] tracking-[0.3em] text-accent uppercase mb-4">05 — Lo que nos diferencia</p>
                         <h2 className="text-[clamp(2.5rem,5vw,4rem)] font-black tracking-[-0.05em] leading-none">
                             {'Lo que obtienes'}<br />{'trabajando con nosotros'}
                         </h2>
                     </div>
                     <p className="text-sm leading-[1.8] text-foreground/35 max-w-[320px] md:text-right">
-                        Tres compromisos concretos. Sin promesas de agencia.
+                        Estudio independiente. Tres compromisos concretos, sin capas de agencia.
                     </p>
                 </div>
 
@@ -72,22 +68,35 @@ export function Valor() {
                     ))}
                 </div>
 
-                {/* No somos */}
-                <div className="rv bg-primary/[0.04] border border-primary/[0.12] rounded-sm p-10 md:p-14 mt-12">
-                    <div className="flex justify-between items-center mb-10 flex-wrap gap-4">
-                        <h3 className="text-[clamp(1.8rem,3.5vw,2.8rem)] font-[900] tracking-[-0.04em]">
-                            {'Trabajamos contigo '}
-                            <span className="text-primary">{'si...'}</span>
-                        </h3>
-                        <span className="font-mono text-[9px] tracking-[0.2em] text-foreground/20 uppercase border border-[var(--hex-border)] px-3 py-1.5 rounded-full">
-                            Filtro de clientes
+                {/* Trabajamos contigo si... */}
+                <div className="rv mt-12 overflow-hidden rounded-2xl border border-primary/15 bg-primary/[0.04] p-8 md:p-12">
+                    <div className="flex flex-wrap items-end justify-between gap-5">
+                        <div>
+                            <p className="font-mono text-[9px] tracking-[0.25em] text-primary uppercase mb-3">
+                                Filtro de clientes
+                            </p>
+                            <h3 className="text-[clamp(1.8rem,3.5vw,2.8rem)] font-[900] tracking-[-0.04em]">
+                                {'Trabajamos contigo '}
+                                <span className="text-primary">{'si...'}</span>
+                            </h3>
+                        </div>
+                        <span className="font-mono text-[9px] tracking-[0.2em] text-foreground/25 uppercase border border-(--hex-border) px-3 py-1.5 rounded-full">
+                            Tres condiciones
                         </span>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-8">
+
+                    <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 md:grid-cols-3">
                         {somosPara.map((text, i) => (
-                            <div key={i}>
-                                {/* <span className="font-mono text-base text-primary block mb-2.5">{'\u2717'}</span> */}
-                                <p className="text-sm leading-[1.7] text-foreground/[0.45]">{text}</p>
+                            <div key={text} className="flex flex-col gap-5 bg-[#141414] p-7 md:p-8">
+                                <div className="flex items-center justify-between">
+                                    <span className="flex h-7 w-7 items-center justify-center rounded-full border border-primary/30 bg-primary/10">
+                                        <Check size={12} className="text-primary" strokeWidth={3} />
+                                    </span>
+                                    <span className="font-mono text-[10px] tracking-[0.18em] text-white/15">
+                                        0{i + 1}
+                                    </span>
+                                </div>
+                                <p className="text-[14px] leading-[1.75] text-white/50">{text}</p>
                             </div>
                         ))}
                     </div>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 
-const row1 = ['Webs y landings', 'Sistemas a medida', 'Integraciones', 'Automatización', 'Código propio', 'Next.js']
+const row1 = ['Webs y landings', 'Sistemas a Medida', 'Integraciones', 'Automatización', 'Código propio', 'Next.js']
 const row2 = ['Rancagua', 'Rengo', 'Santiago', 'Node.js', 'PostgreSQL', 'APIs']
 
 export function Skills() {
@@ -28,7 +28,7 @@ export function Skills() {
     return (
         <div id="skills" className="py-[72px] border-t border-[var(--hex-border)] overflow-hidden">
             <span className="font-mono text-[10px] tracking-[0.3em] text-foreground/[0.18] uppercase px-6 md:px-12 block mb-9">
-                {'// Especialidades'}
+                Especialidades
             </span>
             <div ref={r1Ref} className="flex whitespace-nowrap w-max mb-3">
                 {[...row1, ...row1].map((s, i) => (

@@ -209,7 +209,7 @@ export function WorkSection() {
                 {/* Header */}
                 <div className="absolute top-10 left-6 md:left-12 z-[2]">
                     <span className="font-mono text-[10px] tracking-[0.3em] text-[#FF6B35] uppercase opacity-60">
-                        {'// 02 \u2014 Proyectos reales'}
+                        01 — Proyectos reales
                     </span>
                 </div>
 
@@ -269,7 +269,7 @@ export function WorkSection() {
                     <div className="project-card shrink-0 w-[clamp(17.5rem,42vw,22.5rem)] h-[clamp(24rem,58vw,31.25rem)] relative overflow-hidden rounded-sm bg-[rgba(255,107,53,.05)] border border-[rgba(255,107,53,.14)] flex items-center justify-center flex-col text-center p-8 md:p-10">
                         <span className="text-[3.5rem] opacity-[.12] mb-5">⬡</span>
                         <p className="font-mono text-[10px] tracking-[.25em] text-white/25 uppercase mb-[14px]">
-                            Próximo espécimen
+                            Próximo proyecto
                         </p>
                         <h3 className="text-[1.6rem] font-black text-[#FF6B35] tracking-[-0.03em] mb-7">
                             ¿El tuyo?

@@ -290,13 +290,6 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
                 />
                 {/* Gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-br from-[rgba(10,10,10,.6)] via-[rgba(10,10,10,.3)] to-[rgba(255,107,53,.04)]" />
-                {/* Scanlines */}
-                <div
-                    className="absolute inset-0 pointer-events-none"
-                    style={{
-                        background: 'repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.08) 2px,rgba(0,0,0,.08) 4px)',
-                    }}
-                />
 
                 <div className="relative z-10 max-w-[1300px] mx-auto w-full">
                     <p className="pd-hero-tag flex items-center gap-3 font-mono text-[9px] tracking-[.3em] text-[#FF6B35] uppercase mb-6
@@ -410,13 +403,13 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
 
                     {/* Info del proyecto */}
                     <div className="pd-rv bg-[#141414] border border-white/[0.07] px-8 py-7 rounded-t-md">
-                        <p className="font-mono text-[9px] tracking-[.3em] text-white/30 uppercase mb-5">{'// Info del proyecto'}</p>
+                        <p className="font-mono text-[9px] tracking-[.3em] text-white/30 uppercase mb-5">Info del proyecto</p>
                         {[
                             { key: 'Cliente', val: project.client },
                             { key: 'Ciudad', val: project.location },
                             { key: 'Sector', val: project.type },
                             { key: 'Tipo', val: project.projectType },
-                            { key: 'Entrega', val: project.deliveryTime },
+                            { key: 'Plazo', val: project.deliveryTime },
                             { key: 'Paquete', val: project.package },
                         ].map(({ key, val }, i, arr) => (
                             <div
@@ -431,7 +424,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
 
                     {/* Stack tecnológico */}
                     <div className="pd-rv bg-[#141414] border border-white/[0.07] px-8 py-7">
-                        <p className="font-mono text-[9px] tracking-[.3em] text-white/30 uppercase mb-5">{'// Stack tecnológico'}</p>
+                        <p className="font-mono text-[9px] tracking-[.3em] text-white/30 uppercase mb-5">Stack tecnológico</p>
                         <div className="pd-tech-grid flex flex-wrap gap-2">
                             {project.tech.map(t => (
                                 <span key={t.name} className="pd-tech-tag">
@@ -443,7 +436,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
 
                     {/* Links */}
                     <div className="pd-rv bg-[#141414] border border-white/[0.07] px-8 py-7">
-                        <p className="font-mono text-[9px] tracking-[.3em] text-white/30 uppercase mb-5">{'// Acceso'}</p>
+                        <p className="font-mono text-[9px] tracking-[.3em] text-white/30 uppercase mb-5">Acceso</p>
                         <div className="flex flex-col gap-[10px]">
                             {project.liveUrl ? (
                                 <a
@@ -506,7 +499,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
                         <div className="pd-rv flex items-center justify-between mb-10 flex-wrap gap-4">
                             <div>
                                 <p className="font-mono text-[9px] tracking-[.3em] text-white/25 uppercase mb-2">
-                                    {'// Capturas del proyecto'}
+                                    Capturas del proyecto
                                 </p>
                                 <h2 className="text-[clamp(1.4rem,2.5vw,2rem)] font-black tracking-[-0.04em]">
                                     Más vistas
