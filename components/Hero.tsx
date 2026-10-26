@@ -10,7 +10,7 @@ export function Hero() {
 
     const canvasRef = useRef<HTMLCanvasElement>(null)
     const trackRef = useRef<HTMLDivElement>(null)
-    const drivenWordHeight = 'clamp(58px, 9vw, 84px)'
+    const drivenWordHeight = 'clamp(58px, 9vw, 92px)'
 
     useEffect(() => {
         const canvas = canvasRef.current
@@ -179,9 +179,9 @@ export function Hero() {
 
             <div className="relative max-w-400 min-h-screen mx-auto w-full flex flex-col">
                 {/* Hero system diagram */}
-                <div className="hero-system-wrap absolute right-0 top-1/2 -translate-y-1/2 hidden lg:block rotate-6 pointer-events-none w-[clamp(22rem,42vw,37.5rem)] h-[clamp(22rem,42vw,37.5rem)]">
+                <div className="hero-system-wrap absolute right-0 top-1/2 -translate-y-1/2 hidden lg:block rotate-6 pointer-events-none w-[clamp(24rem,42vw,40rem)] h-[clamp(14rem,24.5vw,23.5rem)]">
                     <div className="w-full h-full opacity-80">
-                        <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+                        <svg viewBox="60 220 480 280" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
                             {/* Líneas de conexión */}
                             <path className="hero-link-path" style={{ strokeDashoffset: 48 }} d="M150 300 L300 300" stroke="rgba(255, 107, 53, 0.3)" strokeWidth="2" strokeDasharray="8 8" />
                             <path className="hero-link-path" style={{ strokeDashoffset: 48 }} d="M300 300 L450 300" stroke="rgba(0, 240, 255, 0.3)" strokeWidth="2" strokeDasharray="8 8" />
@@ -249,8 +249,8 @@ export function Hero() {
                                 {drivenWords.map((word, i) => (
                                     <div
                                         key={i}
-                                        className={`dw-item whitespace-nowrap text-[clamp(2.05rem,10.8vw,6rem)] font-black tracking-[-0.045em] md:tracking-[-0.05em] leading-[1.08] flex items-center ${i % 2 !== 0 ? 'text-primary' : 'text-foreground'}`}
-                                        style={{ height: drivenWordHeight }}
+                                        className={`dw-item whitespace-nowrap font-black tracking-[-0.045em] md:tracking-[-0.05em] leading-[1.08] flex items-center ${i % 2 !== 0 ? 'text-primary' : 'text-foreground'}`}
+                                        style={{ height: drivenWordHeight, fontSize: 'clamp(2.05rem, 8.2vw, 5rem)' }}
                                     >
                                         {word}
                                     </div>
