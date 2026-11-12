@@ -3,17 +3,18 @@
 import { useEffect, useState, useRef, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import gsap from 'gsap'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 
 gsap.registerPlugin(ScrollToPlugin);
 
 const itemsMenu = [
-    { label: 'Manifiesto', num: '01', href: '#manifiesto' },
-    { label: 'Proyectos', num: '02', href: '#work' },
+    { label: 'Manifiesto', num: '00', href: '#manifiesto' },
+    { label: 'Proyectos', num: '01', href: '#work' },
     { label: 'Soluciones', num: '03', href: '#soluciones' },
-    { label: 'Por qué nosotros', num: '04', href: '#valor' },
-    { label: 'Hablemos', num: '05', href: '#contacto' },
+    { label: 'Por qué nosotros', num: '05', href: '#valor' },
+    { label: 'Hablemos', num: '06', href: '#contacto' },
 ]
 
 /* ── SVG illustrations (one per menu item) ── */
@@ -80,6 +81,7 @@ export function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [activeImg, setActiveImg] = useState(0);
     const [mounted, setMounted] = useState(false);
+    const router = useRouter();
     const linksRef = useRef<HTMLAnchorElement[]>([]);
     const imgRefs = useRef<(HTMLDivElement | null)[]>([]);
     const prevImgRef = useRef(0);
@@ -143,6 +145,9 @@ export function Navbar() {
         const target = document.querySelector(href)
         if (target) {
             gsap.to(window, { scrollTo: { y: target, offsetY: 0 }, duration: 1.2, ease: 'power3.inOut' })
+        } else {
+            // En /work o /work/[slug] no existen las secciones del home.
+            router.push(`/${href}`)
         }
     }
 

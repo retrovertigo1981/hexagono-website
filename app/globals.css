@@ -82,6 +82,10 @@
     @apply bg-background text-foreground;
   }
 
+  html,
+  body {
+    overflow-x: clip;
+  }
 }
 
 /* Hero — flujo de los conectores del lienzo de nodos */
@@ -95,6 +99,21 @@
 
 @media (prefers-reduced-motion: reduce) {
   .node-path { animation: none; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Accesibilidad: foco visible en enlaces y botones */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }
 
 /* Scrollbar */

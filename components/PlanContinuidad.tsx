@@ -5,10 +5,10 @@ import Link from 'next/link'
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
 const FEATURES: string[] = [
-    'Bolsón de 4 horas mensuales para desarrollo (nuevas funciones o mejoras).',
     'Monitoreo proactivo de rendimiento, errores y seguridad.',
     'Parches críticos y actualizaciones de dependencias.',
-    'Soporte prioritario con SLA: primera respuesta el mismo día hábil para incidentes críticos; 1 a 2 días hábiles para el resto.',
+    'Bolsón de 4 horas mensuales para desarrollo (nuevas funciones o mejoras).',
+    'Soporte prioritario: tus requerimientos pasan al frente de la fila frente a clientes nuevos.',
     'Respaldos automáticos, verificación de restauración y plan de recuperación.',
     'Reporte mensual con horas usadas, incidentes y prioridades.',
 ]
@@ -64,10 +64,10 @@ function PlanCard() {
                 <p className="text-[12px] leading-[1.7] text-white/30">
                     Este plan está diseñado para sistemas en producción. Es opcional: el sistema
                     sigue siendo tuyo y puedes administrarlo por tu cuenta. El primer mes incluye
-                    onboarding técnico; el SLA comienza cuando la base está verificada.
+                    onboarding técnico; el acompañamiento comienza cuando la base está verificada.
                 </p>
                 <p className="mt-3 font-mono text-[10px] leading-relaxed text-white/25">
-                    SLA prioritario y horas extra se cotizan aparte. No incluye 24/7 ni
+                    Horas extra y requerimientos fuera de alcance se cotizan aparte. No incluye 24/7 ni
                     emergencias fuera de horario.
                 </p>
             </div>

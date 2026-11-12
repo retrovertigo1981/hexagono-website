@@ -419,7 +419,7 @@ export function Hero() {
                 equipo. Desde una web que de verdad vende hasta el software
                 interno que te devuelve el control.{" "}
                 <strong className="text-foreground ml-0.5">
-                  Tuyo al completar el pago. Sin licencias obligatorias.
+                  Tuyo al completar el pago. Código propio, sin arriendos ni licencias obligatorias.
                 </strong>
               </p>
               <div className="flex gap-4 flex-wrap items-center">
@@ -447,7 +447,7 @@ export function Hero() {
         <div
           ref={nodesRef}
           aria-hidden="true"
-          className="hero-system-wrap relative z-10 mx-auto mt-14 h-[560px] w-full max-w-[32rem] xl:absolute xl:right-36 xl:top-74 xl:mt-0 xl:w-[clamp(24rem,34vw,34rem)] xl:max-w-none xl:-translate-y-1/2"
+          className="hero-system-wrap relative z-10 mx-auto mt-14 h-[560px] w-full max-w-[32rem] xl:absolute xl:right-1/8 xl:top-[40%] xl:mt-0 xl:w-[clamp(24rem,34vw,34rem)] xl:max-w-none xl:-translate-y-1/2"
         >
           {/* Resplandores de fondo */}
           <div className="pointer-events-none absolute -left-10 top-16 h-44 w-44 rounded-full bg-primary/10 blur-[80px]" />

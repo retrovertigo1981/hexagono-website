@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowUpRight, Boxes, MonitorSmartphone, ShieldCheck, Workflow } from 'lucide-react'
+import { ArrowUpRight, Boxes, MonitorSmartphone, RefreshCw, ShieldCheck, Workflow } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -14,7 +14,7 @@ interface Solution {
     pitch: string
     points: string[]
     accent: 'amber' | 'cyan'
-    span: 'wide' | 'narrow'
+    span: 'wide' | 'narrow' | 'full'
     icon: LucideIcon
 }
 
@@ -80,6 +80,21 @@ const SOLUTIONS: Solution[] = [
         accent: 'cyan',
         span: 'wide',
         icon: ShieldCheck,
+    },
+    {
+        id: 'evolucion',
+        index: '05',
+        tag: 'Para mantener',
+        name: 'Evolución y Mantenimiento',
+        pitch: 'Tu sistema sigue creciendo después de la entrega, no queda congelado.',
+        points: [
+            'Mejoras continuas sobre código que ya conoces.',
+            'Monitoreo, parches y respaldos sin contratar un equipo interno.',
+            'Prioridad para tus requerimientos frente a clientes nuevos.',
+        ],
+        accent: 'amber',
+        span: 'full',
+        icon: RefreshCw,
     },
 ]
 
@@ -196,7 +211,11 @@ function SolutionCard({ solution }: { solution: Solution }) {
             className={[
                 'package-card group relative flex overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] p-7',
                 'transition-colors duration-300 hover:border-white/20 md:p-9',
-                isWide ? 'md:col-span-2' : 'md:col-span-1',
+                solution.span === 'full'
+                    ? 'md:col-span-3'
+                    : solution.span === 'wide'
+                        ? 'md:col-span-2'
+                        : 'md:col-span-1',
             ].join(' ')}
         >
             {/* Resplandor al hover */}
@@ -296,7 +315,7 @@ export function Paquetes() {
                         </h2>
                     </div>
                     <p className="max-w-md text-[14px] leading-[1.8] text-white/40 md:text-right">
-                        Cuatro frentes de trabajo. Si tu problema no encaja exacto en uno,
+                        Cinco frentes de trabajo. Si tu problema no encaja exacto en uno,
                         lo conversamos y armamos el alcance que corresponde.
                     </p>
                 </div>

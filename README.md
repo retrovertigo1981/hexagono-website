@@ -24,6 +24,8 @@ pnpm typecheck  # TypeScript without emitting
 
 La estrategia de mensaje, el modelo del Retainer de Evolución y las reglas de copy están en [`docs/estrategia-de-mensaje.md`](docs/estrategia-de-mensaje.md). Es la fuente de verdad para la web y las propuestas comerciales.
 
+La guía para editar los casos de estudio —textos, métricas, testimonios e imágenes— está en [`docs/casos-de-estudio.md`](docs/casos-de-estudio.md).
+
 ## Modo sitio en construcción
 
 Por defecto, `/` muestra la página de construcción (`components/UnderConstruction.tsx`), tanto en local como en producción.

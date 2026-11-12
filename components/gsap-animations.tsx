@@ -11,6 +11,7 @@ export function GsapAnimations() {
             const { gsap } = await import('gsap')
             const { ScrollTrigger } = await import('gsap/ScrollTrigger')
             if (!mounted) return
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
             gsap.registerPlugin(ScrollTrigger)
             const ctx = gsap.context(() => {
 

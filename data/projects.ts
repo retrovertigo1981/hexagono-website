@@ -2,6 +2,12 @@
 // HEXAGONO 8 — Fuente de datos de proyectos
 // Agrega, edita o elimina proyectos desde este archivo.
 // El slug debe ser único — se usa como ruta: /work/[slug]
+//
+// CÓMO CAMBIAR LAS IMÁGENES
+// Cada ProjectImage tiene `src: null` mientras no exista la captura real.
+// Cuando tengas la imagen, guárdala en /public/images/work/[slug]/ y cambia
+// `src` por la ruta, por ejemplo: '/images/work/aura-tcg-store/cover.webp'.
+// Si `src` sigue en null, la web muestra un placeholder diseñado con el slot.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type ProjectStatus = 'En producción' | 'En desarrollo' | 'Completado'
@@ -10,46 +16,80 @@ export interface TechTag {
   name: string
   /** Color del dot indicador. Usa un hex o color CSS. */
   color: string
+  /** Qué hace esa tecnología en el proyecto. Se muestra en el detalle. */
+  role: string
 }
 
 export interface ProjectImage {
-  /** Ruta relativa desde /public, ej: '/images/project-ecommerce.jpg' */
-  src: string
+  /** Ruta relativa desde /public. null = placeholder visible. */
+  src: string | null
   alt: string
-  /** Etiqueta que aparece al hover en la galería, ej: 'Hero section' */
+  /** Etiqueta que aparece sobre la imagen o en el placeholder. */
   label: string
+  /** Texto opcional bajo la imagen en la galería. */
+  caption?: string
+}
+
+export interface ProjectMetric {
+  value: string
+  label: string
+  note?: string
+}
+
+export interface ProjectDecision {
+  title: string
+  text: string
+}
+
+export interface ProjectTestimonial {
+  quote: string
+  author: string
+  role: string
+}
+
+export interface BeforeAfter {
+  before: string[]
+  after: string[]
 }
 
 export interface Project {
   /** Identificador único — define la URL: /work/[slug] */
   slug: string
 
-  // ── Card en WorkSection ─────────────────────────────
-  /** Ej: 'E-commerce · Retail' */
+  // ── Orden y card ────────────────────────────────────
+  order: number
+  featured: boolean
+  /** Ej: 'E-commerce · TCG' */
   type: string
-  /** Nombre corto visible en la card del carril */
+  /** Nombre corto visible en la card */
   name: string
-  /** Imagen de portada para la card del carril */
-  image: string
+  /** Imagen de portada para la card y el preview */
+  cover: ProjectImage
 
   // ── Hero de la página de detalle ───────────────────
   /** Título completo del proyecto, puede ser diferente a name */
   title: string
   /** Parte del título que se renderiza en color amber */
   titleAccent: string
-  /** Categorías del hero, ej: 'Corporativo · Salud · Landing' */
+  /** Categorías del hero, ej: 'E-commerce · TCG · Rengo' */
   category: string
+  /** Titular de resultado. Es lo primero que se lee en la card. */
+  outcome: string
+  /** Bajada de una línea para la card y el hero. */
+  summary: string
+  /** Beneficio de negocio en una frase. */
+  benefit: string
 
   // ── Metadatos del sidebar ───────────────────────────
   client: string
   city: string
-  /** Ej: 'Santiago, RM' | 'Rancagua, VI' | 'Providencia, RM' */
+  /** Ej: 'Rengo, VI' */
   location: string
-  /** Ej: 'Landing page' | 'E-commerce' | 'Web corporativa' */
+  /** Ej: 'E-commerce' | 'Web corporativa' */
   projectType: string
-  /** Ej: '3 semanas' | '5 días hábiles' */
+  /** Ej: '8 semanas' — usa '[PLAZO]' si aún no está confirmado. */
   deliveryTime: string
-  /** Ej: 'Webs y Plataformas' | 'Sistemas a Medida' | 'Integraciones e IA' */
+  /** Ej: 'Sistemas a Medida' | 'Webs y Plataformas' */
   package: string
   year: string
   status: ProjectStatus
@@ -57,12 +97,22 @@ export interface Project {
   // ── Contenido editorial ─────────────────────────────
   /** Párrafos de descripción. Cada string = un <p> */
   description: string[]
-  /** Bloque callout del problema del cliente */
+  /** Párrafo del problema */
   challenge: string
-  /** Párrafos de la solución */
-  solution: string[]
-  /** Bloque callout del resultado */
+  /** Bullets del problema */
+  challengePoints: string[]
+  /** Párrafo introductorio de la solución */
+  solution: string
+  /** Tres decisiones concretas de la solución */
+  decisions: ProjectDecision[]
+  /** Frase de resultado */
   result: string
+  /** Métricas o hechos de implementación */
+  metrics: ProjectMetric[]
+  /** Comparación antes / después */
+  beforeAfter: BeforeAfter
+  /** Lista de lo que quedó construido */
+  scope: string[]
 
   // ── Imágenes ────────────────────────────────────────
   /** Imagen principal del mockup de browser */
@@ -75,16 +125,16 @@ export interface Project {
   // ── Stack ───────────────────────────────────────────
   tech: TechTag[]
 
+  // ── Prueba social ──────────────────────────────────
+  /** null = se muestra un bloque "testimonio pendiente" */
+  testimonial: ProjectTestimonial | null
+
   // ── Links ───────────────────────────────────────────
-  /** URL del sitio en producción. null si no es público aún. */
   liveUrl: string | null
-  /** URL del repo. null si es privado o no aplica. */
   repoUrl: string | null
 
   // ── Navegación prev/next ────────────────────────────
-  /** slug del proyecto anterior (null si es el primero) */
   prevSlug: string | null
-  /** slug del proyecto siguiente (null si es el último) */
   nextSlug: string | null
 }
 
@@ -95,132 +145,308 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'aura-tcg-store',
-    type: 'E-commerce · Trading Cards',
+    order: 1,
+    featured: true,
+    type: 'E-commerce · TCG',
     name: 'Aura TCG Store',
-    image: '/images/project-ecommerce.jpg',
+    cover: {
+      src: null,
+      alt: 'Portada de Aura TCG Store, tienda online de cartas coleccionables',
+      label: 'Portada',
+    },
 
     title: 'Aura TCG',
     titleAccent: 'Store',
-    category: 'E-commerce · TCG · Retail',
+    category: 'E-commerce · TCG · Rengo',
+    outcome: 'El catálogo dejó de vivir en WhatsApp.',
+    summary:
+      'Sellados, singles, accesorios y juegos con stock, precio y preventa en línea. El checkout ordena el pedido antes de coordinar el pago.',
+    benefit:
+      'Menos mensajes repetidos, más ventas que llegan solas y un historial que el equipo puede consultar.',
 
-    client: 'Aura TCG',
+    client: 'Aura TCG Store',
     city: 'Rengo',
     location: 'Rengo, VI',
-    projectType: 'E-commerce + plataforma',
-    deliveryTime: '8 semanas',
+    projectType: 'E-commerce + catálogo',
+    deliveryTime: '[PLAZO]',
     package: 'Sistemas a Medida',
     year: '2026',
     status: 'En producción',
 
     description: [
-      'Tienda online con catálogo, pagos y control de inventario. Conectada desde el primer día con la plataforma de torneos del mismo negocio.',
-      'Aura TCG vende cartas coleccionables y organiza torneos todas las semanas en Rengo. El catálogo vivía en una planilla, los pedidos en WhatsApp y las inscripciones en un formulario aparte. Cada venta obligaba a repetir datos; cada torneo, a revisar a mano quién había pagado.',
-      'La tienda y los torneos son dos productos independientes que comparten backend y un login único (SSO). El jugador compra y compite con la misma cuenta. El equipo administra una sola base de clientes.',
+      'Aura TCG Store vende cartas selladas, singles, accesorios y juegos de mesa en Rengo. También organiza torneos. La tienda y la comunidad crecían juntas, pero el catálogo vivía en planillas y el pedido en WhatsApp.',
+      'Construimos la tienda completa: catálogo con filtros, búsqueda, cuenta de usuario, carrito, checkout y preventas. El stock es real y cada pedido queda registrado antes de coordinar el pago.',
+      'La tienda comparte un backend con AuraTOM: un mismo backend compartido y un login unificado (SSO). Comprar y competir son dos productos distintos, pero el usuario entra una sola vez y su cuenta, su historial y sus datos viajan entre ambos.',
     ],
     challenge:
-      'El jugador compraba en un lugar y se inscribía en otro. Dos cuentas, dos contraseñas, dos bases de datos. El equipo corregía a mano lo que el sistema debía resolver solo.',
-    solution: [
-      'Construimos Aura TCG Store: catálogo, carrito, pagos y control de inventario. Cada carta vendida descuenta stock y queda asociada a la cuenta del jugador.',
-      'La tienda se apoya en un backend compartido con Aura Torneos. Un solo registro (SSO) habilita la compra, la inscripción y el historial del jugador. No hay cuentas duplicadas ni datos que se pisen.',
-      'Store y Torneos se despliegan por separado. Una campaña nueva en la tienda no toca el sistema de torneos, y una regla nueva en los torneos no obliga a republicar la tienda.',
+      'Publicar stock, responder precios y cerrar pedidos por mensaje no escala. Cada preventa era una conversación aparte y el catálogo se desactualizaba.',
+    challengePoints: [
+      'Stock en planilla.',
+      'Pedidos en WhatsApp.',
+      'Catálogo que dependía de una respuesta manual.',
+    ],
+    solution:
+      'La tienda se construyó sobre tres decisiones: que el catálogo se pueda recorrer solo, que el pedido quede registrado y que la confianza se vea en los detalles.',
+    decisions: [
+      {
+        title: 'Catálogo que se puede filtrar',
+        text: 'Juego, tipo de producto, estado y precio. Cada ficha muestra stock y si es preventa.',
+      },
+      {
+        title: 'Checkout que ordena el pedido',
+        text: 'El carrito genera un pedido formal y deriva al canal de pago que el negocio ya usa: transferencia y WhatsApp.',
+      },
+      {
+        title: 'Confianza en los detalles',
+        text: 'Cuentas con Google y Discord, historial, FAQ, envíos, retiro en tienda y páginas legales. La tienda se ve tan seria como el negocio.',
+      },
     ],
     result:
-      'Un solo registro para comprar y competir. La tienda y los torneos operan con los mismos datos, sin planillas paralelas ni cuentas duplicadas.',
+      'El catálogo se consulta sin preguntar. El pedido llega ordenado y la tienda queda disponible aunque el equipo esté en un torneo o el local esté cerrado.',
+    metrics: [
+      { value: '04', label: 'categorías', note: 'Sellados, singles, accesorios y juegos' },
+      { value: '02', label: 'accesos', note: 'Google y Discord' },
+      { value: '01', label: 'flujo de pedido', note: 'Carrito + checkout' },
+    ],
+    beforeAfter: {
+      before: [
+        'Stock en planilla.',
+        'Pedidos en WhatsApp.',
+        'Catálogo que dependía de una respuesta manual.',
+      ],
+      after: [
+        'Catálogo con stock y precio.',
+        'Pedido registrado en el checkout.',
+        'Pago coordinado con contexto.',
+      ],
+    },
+    scope: [
+      'Catálogo y filtros',
+      'Búsqueda',
+      'Ficha de producto',
+      'Cuenta Google/Discord',
+      'Carrito y checkout',
+      'Preventas',
+      'Envíos y retiro',
+      'Páginas legales',
+      'Login unificado (SSO)',
+      'Enlaces AuraTOM',
+    ],
 
     mainImage: {
-      src: '/images/project-ecommerce.jpg',
-      alt: 'Aura TCG Store — tienda online',
+      src: null,
+      alt: 'Vista principal de la tienda Aura TCG Store',
       label: 'Tienda',
+      caption: 'Home de la tienda con catálogo destacado.',
     },
     thumbnails: [
-      { src: '/images/project-ecommerce.jpg', alt: 'Catálogo de cartas', label: 'Catálogo' },
-      { src: '/images/project-saas.jpg', alt: 'Cuenta de jugador', label: 'Cuenta' },
-      { src: '/images/project-corporate.jpg', alt: 'Proceso de pago', label: 'Pago' },
+      {
+        src: null,
+        alt: 'Catálogo de productos con filtros por juego y tipo',
+        label: 'Catálogo',
+        caption: 'Filtros por juego, tipo, estado y precio.',
+      },
+      {
+        src: null,
+        alt: 'Ficha de producto con stock y preventa',
+        label: 'Producto',
+        caption: 'Ficha con stock real y estado de preventa.',
+      },
+      {
+        src: null,
+        alt: 'Carrito y checkout de Aura TCG Store',
+        label: 'Checkout',
+        caption: 'Pedido generado antes de coordinar el pago.',
+      },
     ],
     gallery: [
-      { src: '/images/project-ecommerce.jpg', alt: 'Vista de la tienda', label: 'Tienda' },
-      { src: '/images/project-saas.jpg', alt: 'Panel de cuenta', label: 'Cuenta' },
-      { src: '/images/project-branding.jpg', alt: 'Vista mobile', label: 'Mobile' },
+      {
+        src: null,
+        alt: 'Página de inicio de Aura TCG Store',
+        label: 'Inicio',
+        caption: 'Portada con categorías y productos destacados.',
+      },
+      {
+        src: null,
+        alt: 'Catálogo de cartas singles',
+        label: 'Singles',
+        caption: 'Catálogo de cartas individuales.',
+      },
+      {
+        src: null,
+        alt: 'Vista móvil de la tienda',
+        label: 'Mobile',
+        caption: 'Navegación y compra desde el celular.',
+      },
     ],
 
     tech: [
-      { name: 'Next.js',       color: '#ffffff' },
-      { name: 'TypeScript',    color: '#3178c6' },
-      { name: 'PostgreSQL',    color: '#4169e1' },
-      { name: 'Prisma',        color: '#ffffff' },
-      { name: 'Webpay',        color: '#e31837' },
-      { name: 'SSO',           color: '#00F0FF' },
-      { name: 'Tailwind',      color: '#38bdf8' },
+      { name: 'Next.js', color: '#ffffff', role: 'Frontend y SSR' },
+      { name: 'TypeScript', color: '#3178c6', role: 'Tipado' },
+      { name: 'Tailwind', color: '#38bdf8', role: 'Sistema visual' },
+      { name: 'Supabase', color: '#3ecf8e', role: 'Datos, auth y almacenamiento' },
+      { name: 'TCGdex', color: '#f2c94c', role: 'Catálogo e imágenes de cartas' },
+      { name: 'Vercel', color: '#ffffff', role: 'Despliegue' },
     ],
 
-    liveUrl: null,
+    testimonial: null,
+
+    liveUrl: 'https://auratcgstore.cl',
     repoUrl: null,
 
     prevSlug: null,
-    nextSlug: 'aura-tcg-torneos',
+    nextSlug: 'aura-torneos',
   },
 
   {
-    slug: 'aura-tcg-torneos',
-    type: 'Plataforma · Torneos',
-    name: 'Aura TCG Torneos',
-    image: '/images/project-saas.jpg',
+    slug: 'aura-torneos',
+    order: 2,
+    featured: true,
+    type: 'Plataforma · Comunidad',
+    name: 'Aura Torneos',
+    cover: {
+      src: null,
+      alt: 'Portada de Aura Torneos, plataforma de gestión de torneos TCG',
+      label: 'Portada',
+    },
 
-    title: 'Aura TCG',
+    title: 'Aura',
     titleAccent: 'Torneos',
-    category: 'Torneos · TCG · Comunidad',
+    category: 'Plataforma · Torneos · Comunidad',
+    outcome: 'Torneos sin planilla ni grupo de WhatsApp.',
+    summary:
+      'Pairings, standings y ranking en vivo. El jugador consulta solo; el organizador vuelve a mirar la mesa, no la pantalla.',
+    benefit:
+      'Menos errores de armado, menos consultas y una comunidad que vuelve por el ranking.',
 
     client: 'Aura TCG',
     city: 'Rengo',
     location: 'Rengo, VI',
-    projectType: 'Plataforma web',
-    deliveryTime: '6 semanas',
+    projectType: 'Plataforma de torneos',
+    deliveryTime: '[PLAZO]',
     package: 'Sistemas a Medida',
     year: '2026',
     status: 'En producción',
 
     description: [
-      'Plataforma de gestión de torneos en tiempo real. Emparejamientos automáticos, rankings en vivo y administración de usuarios.',
-      'Aura Torneos nació para ordenar los torneos de cartas que antes se armaban en una planilla y un grupo de WhatsApp. Inscripciones, pagos, parejas y resultados vivían en lugares distintos.',
-      'Es una plataforma independiente de la tienda, pero comparte su backend y su login. El jugador que compra una carta en Store entra a Torneos con la misma cuenta.',
+      'Aura Torneos es la plataforma con la que Aura TCG organiza torneos en Rengo y O’Higgins. Comparte el backend con la tienda —mismo backend compartido— y usa un login unificado (SSO): la cuenta del jugador sirve para comprar y para competir.',
+      'Antes, los pairings se armaban a mano y los resultados se preguntaban por WhatsApp. Hoy el jugador entra a su portal, ve su mesa, su ronda y su posición. El organizador administra el torneo desde un panel.',
+      'Funciona en el celular, en la mesa del torneo, y soporta modo offline cuando la señal no ayuda.',
     ],
     challenge:
-      'Los emparejamientos se hacían a mano. Un error en la ronda 3 obligaba a rearmar todo el torneo. Los jugadores preguntaban por su posición por WhatsApp y el organizador respondía uno por uno.',
-    solution: [
-      'Construimos la gestión del torneo en tiempo real: inscripción de jugadores, generación automática de emparejamientos, carga de resultados y ranking que se actualiza al instante.',
-      'La administración de usuarios vive en el mismo backend que la tienda. Un solo registro (SSO) habilita la compra y la inscripción. El organizador ve el estado del torneo desde un panel; el jugador ve su posición sin preguntar.',
-      'Torneos puede cambiar sin arrastrar a la tienda. Si una ronda necesita una regla nueva, se toca esa plataforma y el resto sigue igual.',
+      'Un error en una ronda obligaba a rehacer el torneo. El organizador respondía uno por uno y el ranking se actualizaba cuando alguien tenía tiempo.',
+    challengePoints: [
+      'Pairings manuales.',
+      'Resultados consultados por WhatsApp.',
+      'Ranking desactualizado.',
+    ],
+    solution:
+      'La plataforma se ordenó alrededor de un solo estado del torneo. Todo lo demás —portal, panel, ranking— lee y escribe sobre esa misma fuente.',
+    decisions: [
+      {
+        title: 'Un solo estado del torneo',
+        text: 'Inscripción, pairings, resultados y standings salen de la misma fuente. Un cambio en la ronda se refleja para todos.',
+      },
+      {
+        title: 'Cada rol ve lo suyo',
+        text: 'El jugador entra a su portal y ve mesa, ronda y posición. El staff administra desde un panel. El público sigue el torneo sin preguntar.',
+      },
+      {
+        title: 'Pensado para el local',
+        text: 'Funciona en el celular y soporta modo offline. Si la señal falla, la interfaz sigue y avisa cuando está sin conexión.',
+      },
     ],
     result:
-      'Torneos administrados sin planillas ni mensajes sueltos. El jugador usa un solo login para comprar cartas y gestionar sus torneos, sin duplicar datos ni fricción.',
+      'El torneo se administra desde un solo lugar. El jugador deja de preguntar y el organizador recupera el tiempo que gastaba respondiendo.',
+    metrics: [
+      { value: '03', label: 'vistas', note: 'Jugador, staff y público' },
+      { value: '01', label: 'estado del torneo', note: 'Pairings, resultados y ranking' },
+      { value: 'PWA', label: 'offline', note: 'Sigue disponible sin conexión' },
+    ],
+    beforeAfter: {
+      before: [
+        'Planilla para armar rondas.',
+        'Grupo de WhatsApp para resultados.',
+        'Organizador respondiendo posición por posición.',
+      ],
+      after: [
+        'Un estado único del torneo.',
+        'Acceso por rol: jugador, staff y público.',
+        'Ranking en vivo.',
+      ],
+    },
+    scope: [
+      'Inscripciones',
+      'Pairings',
+      'Resultados',
+      'Standings',
+      'Ranking',
+      'Portal jugador',
+      'Panel staff',
+      'PWA / offline',
+      'Multi-juego',
+      'Listado de torneos',
+    ],
 
     mainImage: {
-      src: '/images/project-saas.jpg',
-      alt: 'Aura TCG Torneos — panel de administración',
-      label: 'Panel',
+      src: null,
+      alt: 'Vista principal de Aura Torneos',
+      label: 'Plataforma',
+      caption: 'Home con próximos torneos y acceso al portal.',
     },
     thumbnails: [
-      { src: '/images/project-saas.jpg', alt: 'Emparejamientos del torneo', label: 'Rondas' },
-      { src: '/images/project-corporate.jpg', alt: 'Ranking en vivo', label: 'Ranking' },
-      { src: '/images/project-ecommerce.jpg', alt: 'Inscripción de jugadores', label: 'Inscripción' },
+      {
+        src: null,
+        alt: 'Listado de torneos disponibles',
+        label: 'Torneos',
+        caption: 'Próximos torneos y filtros.',
+      },
+      {
+        src: null,
+        alt: 'Detalle de torneo con pairings y standings',
+        label: 'Pairings',
+        caption: 'Rondas, mesas y resultados.',
+      },
+      {
+        src: null,
+        alt: 'Ranking comunitario de jugadores',
+        label: 'Ranking',
+        caption: 'Posiciones de la comunidad.',
+      },
     ],
     gallery: [
-      { src: '/images/project-saas.jpg', alt: 'Panel del organizador', label: 'Panel' },
-      { src: '/images/project-corporate.jpg', alt: 'Ranking en vivo', label: 'Ranking' },
-      { src: '/images/project-ecommerce.jpg', alt: 'Vista mobile', label: 'Mobile' },
+      {
+        src: null,
+        alt: 'Portal del jugador de Aura Torneos',
+        label: 'Jugador',
+        caption: 'Inscripción y estado del torneo.',
+      },
+      {
+        src: null,
+        alt: 'Panel de administración del staff',
+        label: 'Staff',
+        caption: 'Control de rondas y resultados.',
+      },
+      {
+        src: null,
+        alt: 'Vista móvil de Aura Torneos',
+        label: 'Mobile',
+        caption: 'Uso en la mesa del torneo.',
+      },
     ],
 
     tech: [
-      { name: 'Next.js',       color: '#ffffff' },
-      { name: 'TypeScript',    color: '#3178c6' },
-      { name: 'Node.js',       color: '#339933' },
-      { name: 'PostgreSQL',    color: '#4169e1' },
-      { name: 'WebSockets',    color: '#FF6B35' },
-      { name: 'SSO',           color: '#00F0FF' },
-      { name: 'Tailwind',      color: '#38bdf8' },
+      { name: 'Next.js', color: '#ffffff', role: 'Frontend' },
+      { name: 'TypeScript', color: '#3178c6', role: 'Tipado' },
+      { name: 'Tailwind', color: '#38bdf8', role: 'Sistema visual' },
+      { name: 'Supabase', color: '#3ecf8e', role: 'Datos y auth' },
+      { name: 'PWA', color: '#00F0FF', role: 'Resiliencia offline' },
+      { name: 'Vercel', color: '#ffffff', role: 'Despliegue' },
     ],
 
-    liveUrl: null,
+    testimonial: null,
+
+    liveUrl: 'https://torneos.auratcgstore.cl',
     repoUrl: null,
 
     prevSlug: 'aura-tcg-store',
@@ -229,207 +455,331 @@ export const projects: Project[] = [
 
   {
     slug: 'muebles-el-romero',
-    type: 'E-commerce · Retail',
+    order: 3,
+    featured: true,
+    type: 'Catálogo interactivo · Retail',
     name: 'Muebles El Romero',
-    image: '/images/mueblesromero_inicio_shots_so.webp',
+    cover: {
+      src: null,
+      alt: 'Portada de Muebles El Romero, catálogo interactivo de muebles',
+      label: 'Portada',
+    },
 
     title: 'Muebles El',
     titleAccent: 'Romero',
-    category: 'E-commerce · Retail · Región',
+    category: 'Catálogo interactivo · Retail · Santiago',
+    outcome: 'El mueble se arma antes de pedir presupuesto.',
+    summary:
+      'El cliente combina madera, cubierta y tela sobre una foto real. Llega al formulario con una configuración, no con una duda.',
+    benefit:
+      'Menos idas y vueltas para cotizar, menos preguntas repetidas y un catálogo que el negocio puede actualizar sin depender de un desarrollador.',
 
     client: 'Muebles El Romero',
-    city: 'Rancagua',
-    location: 'Rancagua, VI',
-    projectType: 'E-commerce',
-    deliveryTime: '6 semanas',
+    city: 'Santiago',
+    location: 'La Granja, RM',
+    projectType: 'Catálogo interactivo',
+    deliveryTime: '[PLAZO]',
     package: 'Sistemas a Medida',
-    year: '2025',
+    year: '[AÑO]',
     status: 'En producción',
 
     description: [
-      'Una tienda online que conecta catálogo, pagos y stock. El cliente compra sin llamar y el equipo vende sin fricción.',
-      'Muebles El Romero lleva más de 15 años vendiendo en Rancagua. La tienda online les abrió la región sin sumar otro teléfono que atender ni otra planilla que mantener.',
+      'Muebles El Romero fabrica comedores y muebles a medida en La Granja, Santiago, desde 2010. Su catálogo se vende en el local y por WhatsApp, pero el cliente no podía imaginar cómo se vería su combinación.',
+      'Construimos dos catálogos: uno clásico para recorrer los modelos y uno interactivo para personalizarlos. El cliente elige el mueble, cambia la madera, la cubierta y la tela de las sillas, y ve el resultado en capas sobre una foto real.',
+      'La configuración llega al formulario de pedido. El equipo recibe una intención concreta, no una pregunta abierta sobre colores.',
     ],
     challenge:
-      'Todo el catálogo dependía del local. Fuera de horario, el cliente no podía ver precios ni disponibilidad, y el equipo respondía las mismas preguntas por WhatsApp todos los días.',
-    solution: [
-      'Construimos la tienda con catálogo, filtros, carrito y pagos en línea con Webpay y MercadoPago. El stock se descuenta al confirmar la compra, no cuando alguien lo revisa a mano.',
-      'El equipo carga productos, precios, fotos y disponibilidad sin depender de un desarrollador. Catálogo, pagos y stock quedan en el mismo panel, así que una venta no obliga a actualizar tres lugares.',
+      'Cada cotización empezaba con las mismas preguntas: qué modelo, qué madera, qué color, qué tela. El cliente decidía a ciegas y el equipo repetía explicaciones.',
+    challengePoints: [
+      'Cotizaciones que empezaban de cero.',
+      'Decisiones de color sin referencia visual.',
+      'Catálogo dependiente de un tercero para actualizarse.',
+    ],
+    solution:
+      'El configurador se planteó como una decisión guiada por datos del producto, no como un formulario largo. Primero se elige el mueble; después, los materiales.',
+    decisions: [
+      {
+        title: 'Dos formas de recorrer el catálogo',
+        text: 'Un catálogo clásico para ver modelos, medidas y materiales; un configurador para el cliente que ya sabe qué quiere cambiar.',
+      },
+      {
+        title: 'Configurador por capas',
+        text: 'Madera, cubierta y tela de las sillas. Cada cambio se ve al instante sobre una foto real del mueble.',
+      },
+      {
+        title: 'Del configurador al pedido',
+        text: 'La configuración se resume en el formulario. El equipo recibe una intención concreta y el catálogo se administra desde WordPress.',
+      },
     ],
     result:
-      'Más de 80 productos publicados y la primera venta online en la primera semana. La tienda atiende sola mientras el local está cerrado.',
+      'El cliente llega a la cotización con una combinación elegida. El equipo responde sobre un pedido concreto y el catálogo se actualiza desde el panel.',
+    metrics: [
+      { value: '03', label: 'capas', note: 'Madera, cubierta y tela' },
+      { value: '10', label: 'modelos', note: 'Catálogo al momento de revisar' },
+      { value: '01', label: 'panel', note: 'Catálogo administrable en WordPress' },
+    ],
+    beforeAfter: {
+      before: [
+        'El cliente preguntaba colores por mensaje.',
+        'El equipo explicaba combinaciones una por una.',
+        'La cotización empezaba sin referencia visual.',
+      ],
+      after: [
+        'El cliente arma la combinación y la ve.',
+        'El formulario llega con la configuración resuelta.',
+        'El catálogo se actualiza desde WordPress.',
+      ],
+    },
+    scope: [
+      'Catálogo clásico',
+      'Configurador interactivo',
+      'Fichas de producto',
+      'Formulario de pedido',
+      'Panel WordPress',
+      'SEO local',
+      'WhatsApp',
+      'Medios de pago',
+    ],
 
     mainImage: {
-      src: '/images/mueblesromero_inicio_shots_so.webp',
-      alt: 'Muebles El Romero — tienda online',
-      label: 'Tienda',
+      src: null,
+      alt: 'Vista principal de Muebles El Romero',
+      label: 'Inicio',
+      caption: 'Portada con acceso a los dos catálogos.',
     },
     thumbnails: [
-      { src: '/images/mueblesromero_inicio_shots_so.webp', alt: 'Catálogo de productos', label: 'Catálogo' },
-      { src: '/images/project-ecommerce.jpg', alt: 'Detalle de producto', label: 'Producto' },
-      { src: '/images/project-saas.jpg', alt: 'Carrito de compras', label: 'Carrito' },
+      {
+        src: null,
+        alt: 'Catálogo clásico de muebles',
+        label: 'Catálogo',
+        caption: 'Modelos, medidas y materiales.',
+      },
+      {
+        src: null,
+        alt: 'Configurador interactivo de muebles',
+        label: 'Configurador',
+        caption: 'Capas de madera, cubierta y tela.',
+      },
+      {
+        src: null,
+        alt: 'Formulario de pedido de muebles',
+        label: 'Pedido',
+        caption: 'Resumen de la configuración.',
+      },
     ],
     gallery: [
-      { src: '/images/mueblesromero_inicio_shots_so.webp', alt: 'Página de inicio', label: 'Inicio' },
-      { src: '/images/project-ecommerce.jpg', alt: 'Catálogo', label: 'Catálogo' },
-      { src: '/images/project-saas.jpg', alt: 'Vista mobile', label: 'Mobile' },
+      {
+        src: null,
+        alt: 'Ficha de producto de un comedor',
+        label: 'Producto',
+        caption: 'Detalle de medidas y materiales.',
+      },
+      {
+        src: null,
+        alt: 'Configurador con cambio de color de madera',
+        label: 'Configurador',
+        caption: 'Vista previa por capas.',
+      },
+      {
+        src: null,
+        alt: 'Vista móvil del catálogo',
+        label: 'Mobile',
+        caption: 'Catálogo y configuración desde el celular.',
+      },
     ],
 
     tech: [
-      { name: 'Next.js',    color: '#ffffff' },
-      { name: 'TypeScript', color: '#3178c6' },
-      { name: 'Tailwind',   color: '#38bdf8' },
-      { name: 'shadcn/ui',  color: '#ffffff' },
-      { name: 'Webpay',     color: '#e31837' },
-      { name: 'MercadoPago', color: '#00b1ea' },
+      { name: 'React', color: '#61dafb', role: 'Interfaz' },
+      { name: 'Vite', color: '#646cff', role: 'Build' },
+      { name: 'TypeScript', color: '#3178c6', role: 'Tipado' },
+      { name: 'Tailwind', color: '#38bdf8', role: 'Sistema visual' },
+      { name: 'Fabric.js', color: '#FF6B35', role: 'Canvas del configurador' },
+      { name: 'WordPress API', color: '#21759b', role: 'Catálogo administrable' },
+      { name: 'Hostinger', color: '#673de6', role: 'Hosting' },
     ],
 
-    liveUrl: 'https://mueblesromero.cl',
+    testimonial: null,
+
+    liveUrl: 'https://muebleselromero.cl',
     repoUrl: null,
 
-    prevSlug: 'aura-tcg-torneos',
-    nextSlug: 'cecilia-porta',
+    prevSlug: 'aura-torneos',
+    nextSlug: 'delomai',
   },
 
   {
-    slug: 'cecilia-porta',
-    type: 'Consultoría · Marca personal',
-    name: 'Cecilia Porta',
-    image: '/images/project-corporate.jpg',
+    slug: 'delomai',
+    order: 4,
+    featured: true,
+    type: 'Sitio de marca · Cerveza artesanal',
+    name: 'Délomai',
+    cover: {
+      src: null,
+      alt: 'Portada de Délomai, cervecería artesanal de Rancagua',
+      label: 'Portada',
+    },
 
-    title: 'Cecilia',
-    titleAccent: 'Porta',
-    category: 'Consultoría · Minería · Desarrollo profesional',
+    title: 'Cervecería',
+    titleAccent: 'Délomai',
+    category: 'Sitio de marca · Cerveza artesanal · Rancagua',
+    outcome: 'Una marca con historia, sin depender de Instagram para contarla.',
+    summary:
+      'Seis variedades, beerpacks y el relato de la cervecería en un solo lugar. El pedido sigue llegando por WhatsApp, pero ahora llega con contexto.',
+    benefit:
+      'Más claridad para el cliente, menos preguntas repetidas para el equipo y una marca que se ve del tamaño de su historia.',
 
-    client: 'Cecilia Porta',
-    city: 'Santiago',
-    location: 'Santiago, RM',
-    projectType: 'Sitio profesional',
-    deliveryTime: '4 semanas',
+    client: 'Cervecería Délomai',
+    city: 'Rancagua',
+    location: 'Rancagua, VI',
+    projectType: 'Sitio de marca',
+    deliveryTime: '[PLAZO]',
     package: 'Webs y Plataformas',
-    year: '2026',
+    year: '[AÑO]',
     status: 'En producción',
 
     description: [
-      'Un sitio que proyecta autoridad y ordena las consultas desde el primer contacto, sin depender de que el teléfono suene.',
-      'Cecilia Porta es consultora en minería, gobierno corporativo y desarrollo profesional. Su trabajo tenía peso, pero el sitio no lo mostraba: la información estaba repartida entre LinkedIn, presentaciones y correos.',
-      'Antes de diseñar, definimos la arquitectura de contenidos: qué necesita saber una empresa, en qué orden y con qué nivel de detalle para dar el siguiente paso.',
+      'Délomai es una microcervecería de Rancagua que nació en 2019. Hace cerveza con cuatro ingredientes y una historia que hasta entonces se contaba en redes sociales, boca a boca y en la etiqueta.',
+      'El sitio reúne la historia, las seis variedades y los beerpacks en un recorrido que se siente como la marca: fotografía, color y texto con espacio. Cada variedad tiene su ficha; cada pack, un camino directo a WhatsApp.',
+      'No es una tienda online. Es la casa digital de la marca: el lugar al que se manda a alguien cuando pregunta qué hacen, qué venden y dónde comprar.',
     ],
     challenge:
-      'Su autoridad se explicaba de persona a persona. Quien llegaba por recomendación no encontraba un resumen claro de su experiencia ni una forma ordenada de escribirle.',
-    solution: [
-      'Construimos un sitio sobrio con su trayectoria, sus áreas de trabajo y un recorrido claro hacia la agenda.',
-      'La arquitectura de contenidos separa experiencia, servicios y prueba. Cada sección responde una pregunta distinta y termina en una acción concreta.',
-      'El formulario pide el contexto justo: quién escribe, qué necesita y para cuándo. La consulta llega lista para agendar, no para empezar a averiguar.',
+      'La marca existía, pero su relato estaba disperso. Quien quería conocer las variedades o comprar un pack dependía de una conversación.',
+    challengePoints: [
+      'Historia repartida entre redes y etiquetas.',
+      'Variedades sin fichas propias.',
+      'Pedido que empezaba con “hola, ¿qué tienen?”.',
+    ],
+    solution:
+      'La marca se ordenó como un recorrido: primero la historia, después las variedades y al final el pedido. Sin carrito, porque la operación no lo necesita.',
+    decisions: [
+      {
+        title: 'Arquitectura de marca',
+        text: 'Inicio, historia, seis fichas de variedad y beerpacks. Un recorrido que se puede entender sin haber probado la cerveza.',
+      },
+      {
+        title: 'Fotografía y ritmo',
+        text: 'El layout deja respirar las botellas; el texto acompaña. La marca se ve como lo que es, no como un catálogo genérico.',
+      },
+      {
+        title: 'Pedido sin fricción',
+        text: 'Cada CTA deriva a WhatsApp. No prometemos un carrito que la operación no necesita: el pedido empieza con el producto ya elegido.',
+      },
     ],
     result:
-      'Las consultas llegan ordenadas desde el primer contacto. Su experiencia se entiende sin una llamada previa, incluso cuando ella está en otra reunión.',
+      'La marca tiene un lugar propio para explicarse y vender. El catálogo se comparte con un link y la conversación empieza con el producto elegido.',
+    metrics: [
+      { value: '06', label: 'variedades', note: 'Cada una con ficha propia' },
+      { value: '09', label: 'páginas', note: 'Inicio, about, variedades y packs' },
+      { value: '01', label: 'canal', note: 'Pedido por WhatsApp' },
+    ],
+    beforeAfter: {
+      before: [
+        'Historia repartida entre redes y etiquetas.',
+        'Variedades sin una ficha central.',
+        'Pedido que empezaba preguntando qué había.',
+      ],
+      after: [
+        'Un sitio que ordena el relato.',
+        'Seis variedades y beerpacks con link propio.',
+        'Pedido por WhatsApp con el producto elegido.',
+      ],
+    },
+    scope: [
+      'Arquitectura de contenido',
+      'Diseño visual',
+      '9 páginas',
+      'Fichas de variedad',
+      'Beerpacks',
+      'Integración WhatsApp',
+      'SEO y Open Graph',
+      'Imágenes WebP',
+    ],
 
     mainImage: {
-      src: '/images/project-corporate.jpg',
-      alt: 'Cecilia Porta — sitio profesional',
+      src: null,
+      alt: 'Vista principal del sitio de Délomai',
       label: 'Inicio',
+      caption: 'Portada con la fotografía de marca.',
     },
     thumbnails: [
-      { src: '/images/project-corporate.jpg', alt: 'Presentación profesional', label: 'Inicio' },
-      { src: '/images/project-branding.jpg', alt: 'Áreas de trabajo', label: 'Servicios' },
-      { src: '/images/project-ecommerce.jpg', alt: 'Formulario de contacto', label: 'Contacto' },
+      {
+        src: null,
+        alt: 'Ficha de una variedad de cerveza Délomai',
+        label: 'Variedad',
+        caption: 'Ficha de producto con notas y relato.',
+      },
+      {
+        src: null,
+        alt: 'Página de beerpacks de Délomai',
+        label: 'Beerpacks',
+        caption: 'Packs y camino a WhatsApp.',
+      },
+      {
+        src: null,
+        alt: 'Historia de la cervecería Délomai',
+        label: 'Historia',
+        caption: 'About de la marca.',
+      },
     ],
     gallery: [
-      { src: '/images/project-corporate.jpg', alt: 'Página de inicio', label: 'Inicio' },
-      { src: '/images/project-branding.jpg', alt: 'Áreas de trabajo', label: 'Servicios' },
-      { src: '/images/project-saas.jpg', alt: 'Vista mobile', label: 'Mobile' },
+      {
+        src: null,
+        alt: 'Página de inicio de Délomai',
+        label: 'Inicio',
+        caption: 'Fotografía y relato de marca.',
+      },
+      {
+        src: null,
+        alt: 'Ficha de variedad Amber Ale',
+        label: 'Variedades',
+        caption: 'Seis fichas de producto.',
+      },
+      {
+        src: null,
+        alt: 'Vista móvil del sitio Délomai',
+        label: 'Mobile',
+        caption: 'Navegación y pedido desde el celular.',
+      },
     ],
 
     tech: [
-      { name: 'Next.js',    color: '#ffffff' },
-      { name: 'TypeScript', color: '#3178c6' },
-      { name: 'Tailwind',   color: '#38bdf8' },
-      { name: 'GSAP',       color: '#88ce02' },
-      { name: 'Vercel',     color: '#ffffff' },
+      { name: 'Astro', color: '#ff5d01', role: 'Sitio estático' },
+      { name: 'CSS', color: '#663399', role: 'Sistema visual' },
+      { name: 'WebP', color: '#00F0FF', role: 'Optimización de imágenes' },
+      { name: 'WhatsApp', color: '#25d366', role: 'Canal de pedido' },
+      { name: 'SEO / OG', color: '#00F0FF', role: 'Indexación y compartir' },
     ],
 
-    liveUrl: 'https://www.ceciliaporta.cl',
+    testimonial: null,
+
+    liveUrl: 'https://delomai.cl',
     repoUrl: null,
 
     prevSlug: 'muebles-el-romero',
-    nextSlug: 'cuchadoras',
-  },
-
-  {
-    slug: 'cuchadoras',
-    type: 'Arte · Fondart',
-    name: 'Cucháforas',
-    image: '/images/cuchaforas_shots_so.webp',
-
-    title: 'Proyecto',
-    titleAccent: 'Cucháforas',
-    category: 'Artesanía · Comunidad · Fondart',
-
-    client: 'Cucháforas',
-    city: 'Rancagua',
-    location: 'Rancagua, VI',
-    projectType: 'Sitio de proyecto',
-    deliveryTime: '3 semanas',
-    package: 'Webs y Plataformas',
-    year: '2025',
-    status: 'Completado',
-
-    description: [
-      'Cucháforas es un proyecto de artesanía y memoria colectiva financiado por Fondart. Reúne el trabajo de mujeres artesanas de la región y necesitaba un espacio propio para contar su historia, mostrar sus piezas y coordinar talleres.',
-      'La información estaba repartida entre redes sociales y documentos. Quien quería conocer el proyecto o inscribirse en un taller tenía que escribir para preguntar lo básico.',
-    ],
-    challenge:
-      'Un proyecto con respaldo institucional que se veía más pequeño de lo que era. Sin un lugar central, cada consulta dependía de una respuesta manual.',
-    solution: [
-      'Construimos un sitio claro y sobrio: historia del proyecto, galería de piezas, calendario de talleres y un formulario de contacto ordenado.',
-      'El diseño respeta el trabajo de las artesanas. Las fotos y los textos tienen espacio para respirar; la navegación no compite con las piezas.',
-    ],
-    result:
-      'Un sitio que presenta el proyecto como lo que es: una iniciativa cultural con trayectoria. Las inscripciones y consultas llegan por un solo canal.',
-
-    mainImage: {
-      src: '/images/cuchaforas_shots_so.webp',
-      alt: 'Cucháforas — proyecto de artesanía',
-      label: 'Inicio',
-    },
-    thumbnails: [
-      { src: '/images/cuchaforas_shots_so.webp', alt: 'Galería de piezas', label: 'Piezas' },
-      { src: '/images/project-branding.jpg', alt: 'Historia del proyecto', label: 'Proyecto' },
-      { src: '/images/project-corporate.jpg', alt: 'Talleres', label: 'Talleres' },
-    ],
-    gallery: [
-      { src: '/images/cuchaforas_shots_so.webp', alt: 'Página de inicio', label: 'Inicio' },
-      { src: '/images/project-branding.jpg', alt: 'Galería de piezas', label: 'Galería' },
-      { src: '/images/project-ecommerce.jpg', alt: 'Vista mobile', label: 'Mobile' },
-    ],
-
-    tech: [
-      { name: 'Next.js',       color: '#ffffff' },
-      { name: 'Tailwind',      color: '#38bdf8' },
-      { name: 'GSAP',          color: '#88ce02' },
-      { name: 'ScrollTrigger', color: '#88ce02' },
-      { name: 'Vercel',        color: '#ffffff' },
-    ],
-
-    liveUrl: null,
-    repoUrl: null,
-
-    prevSlug: 'cecilia-porta',
     nextSlug: null,
   },
 ]
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
+/** Retorna todos los proyectos ordenados por `order`. */
+export function getProjects(): Project[] {
+  return [...projects].sort((a, b) => a.order - b.order)
+}
+
+/** Retorna los proyectos destacados, ordenados. */
+export function getFeaturedProjects(): Project[] {
+  return getProjects().filter(project => project.featured)
+}
+
 /** Retorna un proyecto por slug. Undefined si no existe. */
 export function getProjectBySlug(slug: string): Project | undefined {
-  return projects.find(p => p.slug === slug)
+  return projects.find(project => project.slug === slug)
 }
 
 /** Retorna todos los slugs — útil para generateStaticParams en Next.js */
 export function getAllProjectSlugs(): string[] {
-  return projects.map(p => p.slug)
+  return projects.map(project => project.slug)
 }
 
 /** Retorna el nombre del proyecto prev/next para la navegación */
