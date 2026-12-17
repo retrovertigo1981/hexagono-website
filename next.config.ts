@@ -1,6 +1,9 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: 'security',
+  },
   async redirects() {
     return [
       // Slugs anteriores que ya no existen en la fuente de datos.
