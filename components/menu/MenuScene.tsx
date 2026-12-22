@@ -640,7 +640,7 @@ function SceneSenal({ active }: SceneProps) {
                         stroke="rgba(255,255,255,0.12)"
                     />
                     <text x="112" y="270" className="font-mono" fontSize="8" letterSpacing="2.6" fill="rgba(255,255,255,0.3)">PARA</text>
-                    <text x="150" y="270" className="font-mono" fontSize="11" fill="rgba(255,255,255,0.7)">hola@hexagono.cl</text>
+                    <text x="150" y="270" className="font-mono" fontSize="11" fill="rgba(255,255,255,0.7)">hola@hexagono8.cl</text>
                     <rect x="112" y="284" width="216" height="1" fill="rgba(255,255,255,0.10)" />
                     <text className="typed font-mono" x="112" y="318" fontSize="11" fill="rgba(255,255,255,0.88)">{MSG}</text>
                     <rect

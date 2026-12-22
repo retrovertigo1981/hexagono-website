@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getAllProjectSlugs } from '@/data/projects'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://hexagono8.vercel.app'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://hexagono8.cl'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()

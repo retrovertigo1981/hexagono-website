@@ -4,46 +4,47 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Base  */
-  --background: oklch(14.5% 0 0);
-  --foreground: oklch(97.5% 0 0);          
+  /* Base */
+  --background: #0A0A0A;
+  --foreground: #F5F5F5;
 
   /* Cards & Popovers */
-  --card: oklch(18.5% 0 0);                
-  --card-foreground: oklch(97.5% 0 0);     
-  --popover: oklch(18.5% 0 0);             
-  --popover-foreground: oklch(97.5% 0 0);  
+  --card: #1A1A1A;
+  --card-foreground: #F5F5F5;
+  --popover: #1A1A1A;
+  --popover-foreground: #F5F5F5;
 
-  /* Brand Colors (Primary & Accent) */
-  --primary: oklch(65% 0.21 45);           
-  --primary-foreground: oklch(14.5% 0 0);  
-  --accent: oklch(85% 0.18 195);           
-  --accent-foreground: oklch(14.5% 0 0);  
+  /* Brand Colors (Primary & Accent) — brand book v2.0 */
+  --primary: #FF6B35;
+  --primary-foreground: #0A0A0A;
+  --accent: #00F0FF;
+  --accent-foreground: #0A0A0A;
 
   /* Feedback & UI Elements */
-  --destructive: oklch(62.8% 0.25 29);     
-  --destructive-foreground: oklch(97.5% 0 0);
-  
-  --secondary: oklch(22.5% 0 0);           
-  --secondary-foreground: oklch(97.5% 0 0);
-  
-  --muted: oklch(22.5% 0 0);               
-  --muted-foreground: oklch(97.5% 0 0 / 0.4); 
+  --destructive: oklch(62.8% 0.25 29);
+  --destructive-foreground: #F5F5F5;
 
-  --border: oklch(100% 0 0 / 0.07);        
-  --input: oklch(100% 0 0 / 0.07);
-  --ring: oklch(65% 0.21 45);             
+  --secondary: #1A1A1A;
+  --secondary-foreground: #F5F5F5;
+
+  --muted: #1A1A1A;
+  --muted-foreground: rgba(245, 245, 245, 0.4);
+
+  --border: rgba(245, 245, 245, 0.07);
+  --input: rgba(245, 245, 245, 0.07);
+  --ring: #FF6B35;
   --radius: 0.25rem;
 
-  /* Custom Hexagono tokens */
-  --hex-black: oklch(14.5% 0 0);
-  --hex-amber: oklch(65% 0.21 45);
-  --hex-pearl: oklch(91.5% 0 0);           
-  --hex-cyan: oklch(85% 0.18 195);
-  --hex-white: oklch(97.5% 0 0);
-  --hex-gray: oklch(18.5% 0 0);
-  --hex-gray2: oklch(22.5% 0 0);
-  --hex-border: oklch(100% 0 0 / 0.07);
+  /* Custom Hexagono tokens — brand book v2.0 */
+  --hex-black: #0A0A0A;
+  --hex-amber: #FF6B35;
+  --hex-pearl: #E5E5E5;
+  --hex-cyan: #00F0FF;
+  --hex-cyan-dark: #00B8CC;
+  --hex-white: #F5F5F5;
+  --hex-gray: #1A1A1A;
+  --hex-gray2: #1A1A1A;
+  --hex-border: rgba(245, 245, 245, 0.07);
 }
 
 @theme inline {

@@ -27,13 +27,23 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/work/muebles-el-romero',
+        destination: '/work',
+        permanent: true,
+      },
+      {
         source: '/work/cecilia-porta',
         destination: '/work',
         permanent: true,
       },
       {
         source: '/work/cuchadoras',
-        destination: '/work',
+        destination: '/work/proyecto-cuchaforas',
+        permanent: true,
+      },
+      {
+        source: '/work/cuchaforas',
+        destination: '/work/proyecto-cuchaforas',
         permanent: true,
       },
     ]

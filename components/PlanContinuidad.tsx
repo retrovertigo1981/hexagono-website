@@ -34,7 +34,7 @@ function PlanCard() {
             </div>
 
             {/* Plan name */}
-            <h3 className="text-[1.4rem] font-black tracking-[-0.03em] mb-[6px] text-white">
+            <h3 className="text-[1.4rem] font-extrabold tracking-[-0.03em] mb-[6px] text-white">
                 Retainer de Evolución
             </h3>
             <p className="font-mono text-[10px] text-white/30 tracking-[.1em] mb-7">
@@ -42,7 +42,7 @@ function PlanCard() {
             </p>
 
             {/* Price */}
-            <div className="text-[clamp(1.6rem,3.4vw,2rem)] font-black tracking-[-0.04em] mb-1 text-white">
+            <div className="text-[clamp(1.6rem,3.4vw,2rem)] font-extrabold tracking-[-0.04em] mb-1 text-white">
                 Desde $120.000{' '}
                 <span className="text-[1rem] text-white/30 font-normal">/mes</span>
             </div>
@@ -100,7 +100,7 @@ export function PlanContinuidad() {
                             04 — El sistema como un activo vivo
                         </p>
 
-                        <h2 className="text-[clamp(2rem,4vw,3rem)] font-black tracking-[-0.04em] leading-[1.1] mb-6">
+                        <h2 className="text-[clamp(2rem,4vw,3rem)] font-extrabold tracking-[-0.04em] leading-[1.1] mb-6">
                             Tu software no termina en la entrega.
                             <br />
                             Empieza a{' '}

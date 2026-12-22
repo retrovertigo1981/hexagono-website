@@ -47,16 +47,16 @@ src: '/images/work/aura-tcg-store/cover.webp',
 public/images/work/
   aura-tcg-store/
     cover.webp          1600×1000   card / preview
-    hero.webp           2400×1500   imagen principal
-    thumb-01.webp       1200×800
-    thumb-02.webp       1200×800
-    thumb-03.webp       1200×800
+    hero.webp           1600×1000   imagen principal
+    thumb-01.webp       1200×750
+    thumb-02.webp       1200×750
+    thumb-03.webp       1200×750
     gallery-01.webp     1600×1000
     gallery-02.webp     1600×1000
     gallery-03.webp      900×1600   mobile
-    og.webp             1200×630
   aura-torneos/
-  muebles-el-romero/
+  proyecto-cuchaforas/
+  up10/
   delomai/
 ```
 
@@ -66,6 +66,9 @@ Recomendaciones:
 - Capturas sin barra del navegador; el marco se agrega con CSS.
 - Sin datos personales visibles.
 - `alt` descriptivo, no “imagen del proyecto”.
+- Las capturas móviles verticales (`gallery-03`, 900×1600) deben llevar
+  `orientation: 'portrait'` en `ProjectImage`; así se renderizan como mockup
+  móvil dentro de la galería y no como una captura landscape encajada.
 
 ## 3. Métricas
 

@@ -33,7 +33,7 @@ export function WorkSection() {
             <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary">
               01 — Proyectos en producción
             </p>
-            <h2 className="mt-4 text-[clamp(2.8rem,5vw,4.5rem)] font-black leading-[0.98] tracking-[-0.05em]">
+            <h2 className="mt-4 text-[clamp(2.8rem,5vw,4.5rem)] font-extrabold leading-[0.98] tracking-[-0.05em]">
               Trabajo real.
               <br />
               <span className="text-primary">Resultados concretos.</span>
@@ -42,13 +42,13 @@ export function WorkSection() {
 
           <div className="max-w-md md:text-right">
             <p className="text-[14px] leading-[1.8] text-white/40">
-              Cuatro negocios, cuatro problemas distintos. No son maquetas:
+              Cinco proyectos, cinco problemas distintos. No son maquetas:
               son sitios que puedes abrir, comprar y usar hoy.
             </p>
             <div className="mt-6 flex flex-wrap gap-5 md:justify-end">
               {stats.map(stat => (
                 <div key={stat.label} className="flex items-baseline gap-2">
-                  <span className="text-[1.35rem] font-black tracking-[-0.03em] text-primary">
+                  <span className="text-[1.35rem] font-extrabold tracking-[-0.03em] text-primary">
                     {stat.value}
                   </span>
                   <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/25">
@@ -93,7 +93,7 @@ export function WorkSection() {
                       <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/40">
                         {activeProject.type}
                       </p>
-                      <h3 className="mt-2 truncate text-[clamp(1.4rem,2.4vw,2.1rem)] font-black tracking-[-0.04em] text-white">
+                      <h3 className="mt-2 truncate text-[clamp(1.4rem,2.4vw,2.1rem)] font-extrabold tracking-[-0.04em] text-white">
                         {activeProject.name}
                       </h3>
                       <p className="mt-2 max-w-md text-[13px] leading-[1.6] text-white/50">
@@ -176,7 +176,7 @@ export function WorkSection() {
                     </div>
 
                     <h3
-                      className={`mt-4 text-[clamp(1.5rem,2.2vw,2.1rem)] font-black tracking-[-0.04em] transition-colors duration-300 ${
+                      className={`mt-4 text-[clamp(1.5rem,2.2vw,2.1rem)] font-extrabold tracking-[-0.04em] transition-colors duration-300 ${
                         isActive ? 'text-white' : 'text-white/55 group-hover:text-white'
                       }`}
                     >
@@ -277,7 +277,7 @@ export function WorkSection() {
                 <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-primary">
                   {project.type}
                 </p>
-                <h3 className="mt-2 text-[1.45rem] font-black tracking-[-0.04em] text-white">
+                <h3 className="mt-2 text-[1.45rem] font-extrabold tracking-[-0.04em] text-white">
                   {project.name}
                 </h3>
                 <p className="mt-2 text-[14px] leading-[1.6] text-white/65">
@@ -345,7 +345,7 @@ export function WorkSection() {
             <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-primary">
               ¿El próximo caso es el tuyo?
             </p>
-            <p className="mt-2 max-w-2xl text-[clamp(1.35rem,2.4vw,2rem)] font-black leading-[1.05] tracking-[-0.04em]">
+            <p className="mt-2 max-w-2xl text-[clamp(1.35rem,2.4vw,2rem)] font-extrabold leading-[1.05] tracking-[-0.04em]">
               Cuéntame qué se está rompiendo en tu operación.
             </p>
           </div>

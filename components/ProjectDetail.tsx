@@ -62,21 +62,32 @@ function DetailThumb({
   projectName: string
 }) {
   return (
-    <div className="group relative aspect-[16/10] overflow-hidden bg-[#0d0d0d] lg:aspect-auto lg:min-h-[170px] lg:flex-1 lg:border-b lg:border-white/[0.07] lg:last:border-b-0">
-      <ProjectMedia
-        image={img}
-        projectName={projectName}
-        compact
-        className="h-full w-full"
-        sizes="(max-width: 1024px) 33vw, 420px"
-      />
-      <span className="absolute bottom-3.5 left-3.5 z-10 font-mono text-[8px] uppercase tracking-[0.2em] text-white/60 opacity-0 transition-all duration-300 group-hover:opacity-100">
-        {img.label}
-      </span>
-      <span className="absolute right-3 top-3 z-10 font-mono text-[9px] tracking-[0.15em] text-white/20">
-        {String(index + 1).padStart(2, '0')}
-      </span>
-    </div>
+    <figure className="group overflow-hidden rounded-md border border-white/[0.08] bg-[#0d0d0d] transition-colors duration-300 hover:border-primary/25">
+      <div className="relative aspect-[16/10] overflow-hidden">
+        <ProjectMedia
+          image={img}
+          projectName={projectName}
+          compact
+          className="h-full w-full"
+          sizes="(max-width: 640px) 100vw, 420px"
+        />
+        <span className="absolute right-3 top-3 z-10 rounded-full border border-white/15 bg-black/50 px-2 py-0.5 font-mono text-[8px] tracking-[0.15em] text-white/65 backdrop-blur-sm">
+          {String(index + 2).padStart(2, '0')}
+        </span>
+      </div>
+      {(img.label || img.caption) && (
+        <figcaption className="border-t border-white/[0.07] px-3 py-2.5">
+          {img.label && (
+            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-primary/80">
+              {img.label}
+            </p>
+          )}
+          {img.caption && (
+            <p className="mt-1 text-[11px] leading-[1.5] text-white/45">{img.caption}</p>
+          )}
+        </figcaption>
+      )}
+    </figure>
   )
 }
 
@@ -301,7 +312,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
             {project.category}
           </p>
 
-          <h1 className="pd-hero-title mt-5 text-[clamp(3.5rem,8vw,7.5rem)] font-black leading-[0.92] tracking-[-0.055em]">
+          <h1 className="pd-hero-title mt-5 text-[clamp(3.5rem,8vw,7.5rem)] font-extrabold leading-[0.92] tracking-[-0.055em]">
             {project.title}
             <br />
             <em className="not-italic text-primary">{project.titleAccent}</em>
@@ -338,30 +349,37 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
 
       {/* ── IMAGEN PRINCIPAL ──────────────────────────────────────────────── */}
       <div className="border-y border-white/[0.07] bg-card">
-        <div className="mx-auto grid min-h-[420px] max-w-[1300px] grid-cols-1 lg:grid-cols-[minmax(0,1fr)_clamp(18rem,31vw,26.25rem)]">
-          <div className="relative min-h-[320px] overflow-hidden border-b border-white/[0.07] bg-[#0d0d0d] lg:border-b-0 lg:border-r">
-            <ProjectMedia
-              image={project.mainImage}
-              projectName={project.name}
-              priority
-              className="h-full w-full"
-              sizes="(max-width: 1024px) 100vw, 68vw"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                backgroundImage:
-                  'linear-gradient(rgba(0,240,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,.025) 1px, transparent 1px)',
-                backgroundSize: '48px 48px',
-              }}
-            />
-            <span className="absolute bottom-4 left-6 z-10 font-mono text-[10px] tracking-[0.2em] text-white/20">
-              01 / {project.thumbnails.length + 1}
-            </span>
-          </div>
+        <div className="mx-auto max-w-[1300px] px-6 py-8 md:px-12 md:py-10">
+          <figure className="overflow-hidden rounded-md border border-white/[0.08] bg-[#0d0d0d]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden">
+              <ProjectMedia
+                image={project.mainImage}
+                projectName={project.name}
+                priority
+                className="h-full w-full"
+                sizes="(max-width: 768px) 100vw, 1300px"
+              />
+              <span className="absolute right-4 top-4 z-10 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 font-mono text-[9px] tracking-[0.16em] text-white/70 backdrop-blur-sm">
+                01 / {String(project.thumbnails.length + 1).padStart(2, '0')}
+              </span>
+            </div>
+            {(project.mainImage.label || project.mainImage.caption) && (
+              <figcaption className="flex flex-col gap-1 border-t border-white/[0.07] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                {project.mainImage.label && (
+                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-primary/80">
+                    {project.mainImage.label}
+                  </p>
+                )}
+                {project.mainImage.caption && (
+                  <p className="text-[11px] leading-[1.5] text-white/45">
+                    {project.mainImage.caption}
+                  </p>
+                )}
+              </figcaption>
+            )}
+          </figure>
 
-          <div className="grid grid-cols-3 gap-[2px] bg-white/[0.07] lg:flex lg:flex-col lg:gap-0 lg:bg-transparent">
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {project.thumbnails.map((img, index) => (
               <DetailThumb
                 key={`${img.label}-${index}`}
@@ -381,7 +399,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
           {/* Descripción */}
           <section className="pd-rv mb-10">
             <SectionTag>El proyecto</SectionTag>
-            <h2 className="mb-6 text-[clamp(1.8rem,3vw,2.6rem)] font-black leading-[1.05] tracking-[-0.04em]">
+            <h2 className="mb-6 text-[clamp(1.8rem,3vw,2.6rem)] font-extrabold leading-[1.05] tracking-[-0.04em]">
               {project.name}
             </h2>
             <div className="space-y-4 text-[15px] leading-[1.9] text-white/55">
@@ -408,7 +426,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
           {/* Solución */}
           <section className="pd-rv mb-12">
             <SectionTag>La solución</SectionTag>
-            <h2 className="mb-5 text-[clamp(1.8rem,3vw,2.6rem)] font-black leading-[1.05] tracking-[-0.04em]">
+            <h2 className="mb-5 text-[clamp(1.8rem,3vw,2.6rem)] font-extrabold leading-[1.05] tracking-[-0.04em]">
               Cómo lo resolvimos
             </h2>
             <p className="mb-8 text-[15px] leading-[1.9] text-white/55">{project.solution}</p>
@@ -512,7 +530,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
             <div className="mt-5 grid grid-cols-3 gap-3">
               {project.metrics.map(metric => (
                 <div key={metric.label}>
-                  <p className="text-[1.65rem] font-black leading-none tracking-[-0.04em] text-primary">
+                  <p className="text-[1.65rem] font-extrabold leading-none tracking-[-0.04em] text-primary">
                     {metric.value}
                   </p>
                   <p className="mt-1.5 font-mono text-[8px] uppercase leading-[1.3] tracking-[0.12em] text-white/45">
@@ -633,7 +651,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
             <div className="pd-rv mb-10 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <SectionTag>Capturas del proyecto</SectionTag>
-                <h2 className="text-[clamp(1.4rem,2.5vw,2rem)] font-black tracking-[-0.04em]">
+                <h2 className="text-[clamp(1.4rem,2.5vw,2rem)] font-extrabold tracking-[-0.04em]">
                   Más vistas
                 </h2>
               </div>
@@ -642,35 +660,58 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-[2px] overflow-hidden rounded-sm border border-white/[0.07] bg-white/[0.07] md:grid-cols-2 lg:grid-cols-3">
-              {project.gallery.map((img, index) => (
-                <div
-                  key={`${img.label}-${index}`}
-                  className="pd-rv group relative aspect-[16/10] overflow-hidden bg-[#0d0d0d]"
-                >
-                  <ProjectMedia
-                    image={img}
-                    projectName={project.name}
-                    contain
-                    className="h-full w-full"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    tone={index % 2 === 0 ? 'cyan' : 'amber'}
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <div className="absolute bottom-4 left-4 z-10">
-                    {img.src && (
-                      <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/70">
-                        {img.label}
-                      </p>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+              {project.gallery.map((img, index) => {
+                const isPortrait = img.orientation === 'portrait'
+
+                return (
+                  <figure
+                    key={`${img.label}-${index}`}
+                    className="pd-rv group overflow-hidden rounded-md border border-white/[0.08] bg-[#0d0d0d] transition-colors duration-300 hover:border-primary/25"
+                  >
+                    {isPortrait ? (
+                      <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#0b0b0b] bg-gradient-to-br from-white/[0.05] via-transparent to-transparent p-6">
+                        <div className="relative aspect-[9/16] h-full max-h-full max-w-full overflow-hidden rounded-xl border border-white/15 bg-black shadow-2xl shadow-black/60">
+                          <ProjectMedia
+                            image={img}
+                            projectName={project.name}
+                            contain
+                            className="h-full w-full"
+                            sizes="(max-width: 768px) 45vw, 220px"
+                            tone={index % 2 === 0 ? 'cyan' : 'amber'}
+                          />
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="relative aspect-[16/10] overflow-hidden">
+                        <ProjectMedia
+                          image={img}
+                          projectName={project.name}
+                          contain
+                          className="h-full w-full"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          tone={index % 2 === 0 ? 'cyan' : 'amber'}
+                        />
+                      </div>
                     )}
-                    {img.caption && (
-                      <p className="mt-1 text-[11px] leading-[1.4] text-white/40">
-                        {img.caption}
-                      </p>
+
+                    {(img.label || img.caption) && (
+                      <figcaption className="border-t border-white/[0.07] bg-card px-4 py-3.5">
+                        {img.src && img.label && (
+                          <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-primary/80">
+                            {img.label}
+                          </p>
+                        )}
+                        {img.caption && (
+                          <p className="mt-1 text-[11px] leading-[1.5] text-white/45">
+                            {img.caption}
+                          </p>
+                        )}
+                      </figcaption>
                     )}
-                  </div>
-                </div>
-              ))}
+                  </figure>
+                )
+              })}
             </div>
           </div>
         </section>
@@ -687,7 +728,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
               <span className="mb-2 font-mono text-[8px] uppercase tracking-[0.3em] text-white/20">
                 ← Anterior
               </span>
-              <span className="text-[clamp(1.1rem,2vw,1.5rem)] font-black tracking-[-0.03em] text-white transition-colors duration-200 group-hover:text-primary">
+              <span className="text-[clamp(1.1rem,2vw,1.5rem)] font-extrabold tracking-[-0.03em] text-white transition-colors duration-200 group-hover:text-primary">
                 {prev.name}
               </span>
             </Link>
@@ -710,7 +751,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
               <span className="mb-2 font-mono text-[8px] uppercase tracking-[0.3em] text-white/20">
                 Siguiente →
               </span>
-              <span className="text-[clamp(1.1rem,2vw,1.5rem)] font-black tracking-[-0.03em] text-white transition-colors duration-200 group-hover:text-primary">
+              <span className="text-[clamp(1.1rem,2vw,1.5rem)] font-extrabold tracking-[-0.03em] text-white transition-colors duration-200 group-hover:text-primary">
                 {next.name}
               </span>
             </Link>

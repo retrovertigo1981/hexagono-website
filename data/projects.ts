@@ -28,6 +28,8 @@ export interface ProjectImage {
   label: string
   /** Texto opcional bajo la imagen en la galería. */
   caption?: string
+  /** Orientación de la captura: landscape 16:10 (default) o portrait 9:16 para móvil. */
+  orientation?: 'landscape' | 'portrait'
 }
 
 export interface ProjectMetric {
@@ -150,7 +152,7 @@ export const projects: Project[] = [
     type: 'E-commerce · TCG',
     name: 'Aura TCG Store',
     cover: {
-      src: null,
+      src: '/images/work/aura-tcg-store/cover.webp',
       alt: 'Portada de Aura TCG Store, tienda online de cartas coleccionables',
       label: 'Portada',
     },
@@ -234,49 +236,50 @@ export const projects: Project[] = [
     ],
 
     mainImage: {
-      src: null,
-      alt: 'Vista principal de la tienda Aura TCG Store',
+      src: '/images/work/aura-tcg-store/hero.webp',
+      alt: 'Catálogo de productos sellados de Aura TCG Store con filtros y precios',
       label: 'Tienda',
-      caption: 'Home de la tienda con catálogo destacado.',
+      caption: 'Catálogo de sellados con filtros, stock y precios.',
     },
     thumbnails: [
       {
-        src: null,
-        alt: 'Catálogo de productos con filtros por juego y tipo',
-        label: 'Catálogo',
-        caption: 'Filtros por juego, tipo, estado y precio.',
-      },
-      {
-        src: null,
-        alt: 'Ficha de producto con stock y preventa',
+        src: '/images/work/aura-tcg-store/thumb-01.webp',
+        alt: 'Ficha de producto 30th Celebration Binder Collection con stock y precio',
         label: 'Producto',
         caption: 'Ficha con stock real y estado de preventa.',
       },
       {
-        src: null,
-        alt: 'Carrito y checkout de Aura TCG Store',
-        label: 'Checkout',
-        caption: 'Pedido generado antes de coordinar el pago.',
+        src: '/images/work/aura-tcg-store/thumb-02.webp',
+        alt: 'Carrito lateral de Aura TCG Store con producto agregado y acceso al checkout',
+        label: 'Carrito',
+        caption: 'Pedido listo para ir al checkout.',
+      },
+      {
+        src: '/images/work/aura-tcg-store/thumb-03.webp',
+        alt: 'Catálogo de accesorios TCG de Aura TCG Store',
+        label: 'Accesorios',
+        caption: 'Fundas, playmats y cajas.',
       },
     ],
     gallery: [
       {
-        src: null,
-        alt: 'Página de inicio de Aura TCG Store',
+        src: '/images/work/aura-tcg-store/gallery-01.webp',
+        alt: 'Sección de sellados y beneficios en la tienda Aura TCG Store',
         label: 'Inicio',
-        caption: 'Portada con categorías y productos destacados.',
+        caption: 'Portada con sellados y productos destacados.',
       },
       {
-        src: null,
+        src: '/images/work/aura-tcg-store/gallery-02.webp',
         alt: 'Catálogo de cartas singles',
         label: 'Singles',
         caption: 'Catálogo de cartas individuales.',
       },
       {
-        src: null,
-        alt: 'Vista móvil de la tienda',
+        src: '/images/work/aura-tcg-store/gallery-03.webp',
+        alt: 'Vista móvil del catálogo de sellados',
         label: 'Mobile',
         caption: 'Navegación y compra desde el celular.',
+        orientation: 'portrait',
       },
     ],
 
@@ -305,7 +308,7 @@ export const projects: Project[] = [
     type: 'Plataforma · Comunidad',
     name: 'Aura Torneos',
     cover: {
-      src: null,
+      src: '/images/work/aura-torneos/cover.webp',
       alt: 'Portada de Aura Torneos, plataforma de gestión de torneos TCG',
       label: 'Portada',
     },
@@ -389,49 +392,50 @@ export const projects: Project[] = [
     ],
 
     mainImage: {
-      src: null,
-      alt: 'Vista principal de Aura Torneos',
+      src: '/images/work/aura-torneos/hero.webp',
+      alt: 'Home de Aura Torneos con acceso a torneos, ranking y portal de jugadores',
       label: 'Plataforma',
       caption: 'Home con próximos torneos y acceso al portal.',
     },
     thumbnails: [
       {
-        src: null,
-        alt: 'Listado de torneos disponibles',
+        src: '/images/work/aura-torneos/thumb-01.webp',
+        alt: 'Listado de torneos abiertos de AuraTOM',
         label: 'Torneos',
-        caption: 'Próximos torneos y filtros.',
+        caption: 'Calendario de torneos abiertos.',
       },
       {
-        src: null,
-        alt: 'Detalle de torneo con pairings y standings',
-        label: 'Pairings',
-        caption: 'Rondas, mesas y resultados.',
-      },
-      {
-        src: null,
-        alt: 'Ranking comunitario de jugadores',
+        src: '/images/work/aura-torneos/thumb-02.webp',
+        alt: 'Ranking comunitario de AuraTOM por juego y período',
         label: 'Ranking',
-        caption: 'Posiciones de la comunidad.',
+        caption: 'Ranking comunitario y esquema de puntos.',
+      },
+      {
+        src: '/images/work/aura-torneos/thumb-03.webp',
+        alt: 'Portal de jugadores de Aura Torneos con Google y Discord',
+        label: 'Portal',
+        caption: 'Acceso al portal de jugadores.',
       },
     ],
     gallery: [
       {
-        src: null,
-        alt: 'Portal del jugador de Aura Torneos',
-        label: 'Jugador',
-        caption: 'Inscripción y estado del torneo.',
-      },
-      {
-        src: null,
-        alt: 'Panel de administración del staff',
+        src: '/images/work/aura-torneos/gallery-01.webp',
+        alt: 'Acceso exclusivo para staff de Aura Torneos',
         label: 'Staff',
-        caption: 'Control de rondas y resultados.',
+        caption: 'Acceso exclusivo para staff.',
       },
       {
-        src: null,
-        alt: 'Vista móvil de Aura Torneos',
+        src: '/images/work/aura-torneos/gallery-02.webp',
+        alt: 'Vista móvil de la home de Aura Torneos',
         label: 'Mobile',
-        caption: 'Uso en la mesa del torneo.',
+        caption: 'Home responsive en el celular.',
+      },
+      {
+        src: '/images/work/aura-torneos/gallery-03.webp',
+        alt: 'Portal de jugadores de Aura Torneos en móvil',
+        label: 'Portal móvil',
+        caption: 'Acceso al portal desde el celular.',
+        orientation: 'portrait',
       },
     ],
 
@@ -450,171 +454,340 @@ export const projects: Project[] = [
     repoUrl: null,
 
     prevSlug: 'aura-tcg-store',
-    nextSlug: 'muebles-el-romero',
+    nextSlug: 'proyecto-cuchaforas',
   },
 
   {
-    slug: 'muebles-el-romero',
+    slug: 'proyecto-cuchaforas',
     order: 3,
     featured: true,
-    type: 'Catálogo interactivo · Retail',
-    name: 'Muebles El Romero',
+    type: 'Cartografía artística · Cultura',
+    name: 'Proyecto Cucháforas',
     cover: {
-      src: null,
-      alt: 'Portada de Muebles El Romero, catálogo interactivo de muebles',
+      src: '/images/work/proyecto-cuchaforas/cover.webp',
+      alt: 'Portada de Proyecto Cucháforas, cartografía artística de mujeres que crean y crían en Chile',
       label: 'Portada',
     },
 
-    title: 'Muebles El',
-    titleAccent: 'Romero',
-    category: 'Catálogo interactivo · Retail · Santiago',
-    outcome: 'El mueble se arma antes de pedir presupuesto.',
+    title: 'Proyecto',
+    titleAccent: 'Cucháforas',
+    category: 'Cartografía artística · Cultura · Chile',
+    outcome: 'Una cartografía que volvió a la vida sin tocar el frontend.',
     summary:
-      'El cliente combina madera, cubierta y tela sobre una foto real. Llega al formulario con una configuración, no con una duda.',
+      'El WordPress original se perdió. Reconstruimos el CMS headless y reconectamos el frontend para reunir 18 historias de artesanas de Chile.',
     benefit:
-      'Menos idas y vueltas para cotizar, menos preguntas repetidas y un catálogo que el negocio puede actualizar sin depender de un desarrollador.',
+      'El equipo editorial vuelve a publicar creadoras desde un panel propio sin depender de un desarrollador ni poner en riesgo el sitio.',
 
-    client: 'Muebles El Romero',
-    city: 'Santiago',
-    location: 'La Granja, RM',
-    projectType: 'Catálogo interactivo',
+    client: 'Proyecto Cucháforas',
+    city: 'Olmué',
+    location: 'Olmué, V',
+    projectType: 'Cartografía digital + CMS headless',
     deliveryTime: '[PLAZO]',
-    package: 'Sistemas a Medida',
-    year: '[AÑO]',
+    package: 'Webs y Plataformas',
+    year: '2026',
     status: 'En producción',
 
     description: [
-      'Muebles El Romero fabrica comedores y muebles a medida en La Granja, Santiago, desde 2010. Su catálogo se vende en el local y por WhatsApp, pero el cliente no podía imaginar cómo se vería su combinación.',
-      'Construimos dos catálogos: uno clásico para recorrer los modelos y uno interactivo para personalizarlos. El cliente elige el mueble, cambia la madera, la cubierta y la tela de las sillas, y ve el resultado en capas sobre una foto real.',
-      'La configuración llega al formulario de pedido. El equipo recibe una intención concreta, no una pregunta abierta sobre colores.',
+      'Cucháforas es una cartografía artística digital que reúne historias, obras y oficios de mujeres artesanas de Chile que crean y crían. El proyecto, financiado por Fondart 2025, tiene al taller y la cuchara como símbolo y a 18 creadoras como protagonistas.',
+      'Cuando el WordPress original se perdió, solo sobrevivió el frontend en React y Vite. Reconstruimos desde cero la capa de administración con WordPress headless, un plugin propio y Secure Custom Fields, manteniendo intacto el contrato que el frontend ya consumía.',
+      'Hoy el equipo vuelve a cargar artesanas, biografías, imágenes y trabajos desde wp-admin. El sitio se prerenderiza en cada build con sitemap, JSON-LD, redirects y un formulario de contacto propio con hCaptcha.',
     ],
     challenge:
-      'Cada cotización empezaba con las mismas preguntas: qué modelo, qué madera, qué color, qué tela. El cliente decidía a ciegas y el equipo repetía explicaciones.',
+      'El contenido había quedado atrapado: el CMS original no existía y el frontend no tenía de dónde leer las 18 fichas de creadoras. Había que recuperar la administración sin migrar datos ni reescribir el sitio.',
     challengePoints: [
-      'Cotizaciones que empezaban de cero.',
-      'Decisiones de color sin referencia visual.',
-      'Catálogo dependiente de un tercero para actualizarse.',
+      'WordPress original perdido y sin respaldo de contenido.',
+      'Solo sobrevivía el frontend React/Vite.',
+      'El contrato de la API debía mantenerse sin cambios.',
     ],
     solution:
-      'El configurador se planteó como una decisión guiada por datos del producto, no como un formulario largo. Primero se elige el mueble; después, los materiales.',
+      'Separamos el problema en dos: reconstruir la fuente de contenido con un CMS headless propio y dejar que el frontend siguiera hablando el mismo idioma de siempre.',
     decisions: [
       {
-        title: 'Dos formas de recorrer el catálogo',
-        text: 'Un catálogo clásico para ver modelos, medidas y materiales; un configurador para el cliente que ya sabe qué quiere cambiar.',
+        title: 'WordPress headless con plugin propio',
+        text: 'cuchaforas-core registra el CPT de artesanas, los campos SCF, la API cuchaforas/v1, el contacto y el hardening. Sin licencias ni builders.',
       },
       {
-        title: 'Configurador por capas',
-        text: 'Madera, cubierta y tela de las sillas. Cada cambio se ve al instante sobre una foto real del mueble.',
+        title: 'El frontend no se toca',
+        text: 'React, Vite y React Router siguen consumiendo la misma forma { id, title.rendered, acf }. La posición en la cartografía se deriva del id, no se administra.',
       },
       {
-        title: 'Del configurador al pedido',
-        text: 'La configuración se resume en el formulario. El equipo recibe una intención concreta y el catálogo se administra desde WordPress.',
+        title: 'SEO y contacto desde el build',
+        text: 'Prerender por ruta, sitemap, robots, JSON-LD, redirects 301 y formulario con hCaptcha, honeypot y rate limit dentro del plugin.',
       },
     ],
     result:
-      'El cliente llega a la cotización con una combinación elegida. El equipo responde sobre un pedido concreto y el catálogo se actualiza desde el panel.',
+      'La cartografía está en producción de nuevo. Las 18 creadoras se pueden recorrer, filtrar y abrir en fichas propias, y el equipo editorial recuperó el control sin tocar una línea del frontend.',
     metrics: [
-      { value: '03', label: 'capas', note: 'Madera, cubierta y tela' },
-      { value: '10', label: 'modelos', note: 'Catálogo al momento de revisar' },
-      { value: '01', label: 'panel', note: 'Catálogo administrable en WordPress' },
+      { value: '18', label: 'creadoras', note: 'Fichas y obras en la cartografía' },
+      { value: '06', label: 'rutas', note: 'Inicio, proyecto, proceso, creadoras, equipo y contacto' },
+      { value: '01', label: 'CMS headless', note: 'WordPress + plugin propio + SCF' },
     ],
     beforeAfter: {
       before: [
-        'El cliente preguntaba colores por mensaje.',
-        'El equipo explicaba combinaciones una por una.',
-        'La cotización empezaba sin referencia visual.',
+        'El CMS original ya no existía.',
+        'El frontend no tenía contenido que mostrar.',
+        'Actualizar una ficha dependía de un desarrollador.',
       ],
       after: [
-        'El cliente arma la combinación y la ve.',
-        'El formulario llega con la configuración resuelta.',
-        'El catálogo se actualiza desde WordPress.',
+        'Panel WordPress propio para el equipo.',
+        '18 artesanas publicadas con ficha y obras.',
+        'Build con prerender, sitemap y JSON-LD.',
       ],
     },
     scope: [
-      'Catálogo clásico',
-      'Configurador interactivo',
-      'Fichas de producto',
-      'Formulario de pedido',
-      'Panel WordPress',
-      'SEO local',
-      'WhatsApp',
-      'Medios de pago',
+      'Cartografía interactiva',
+      '18 fichas de creadoras',
+      'El Proyecto y El Proceso',
+      'Equipo y contacto',
+      'CMS WordPress headless',
+      'Plugin cuchaforas-core',
+      'API REST propia',
+      'SCF y biblioteca de medios',
+      'Formulario con hCaptcha',
+      'SEO, sitemap y JSON-LD',
+      'Prerender por ruta',
+      'Redirects 301',
     ],
 
     mainImage: {
-      src: null,
-      alt: 'Vista principal de Muebles El Romero',
-      label: 'Inicio',
-      caption: 'Portada con acceso a los dos catálogos.',
+      src: '/images/work/proyecto-cuchaforas/hero.webp',
+      alt: 'Cartografía interactiva de Cucháforas con puntos de artesanas sobre una madera',
+      label: 'Cartografía',
+      caption: 'Cartografía con las 18 creadoras y sus territorios.',
     },
     thumbnails: [
       {
-        src: null,
-        alt: 'Catálogo clásico de muebles',
-        label: 'Catálogo',
-        caption: 'Modelos, medidas y materiales.',
+        src: '/images/work/proyecto-cuchaforas/thumb-01.webp',
+        alt: 'Portada de la página El Proyecto de Cucháforas',
+        label: 'Proyecto',
+        caption: 'Arte, crianza y cuidado.',
       },
       {
-        src: null,
-        alt: 'Configurador interactivo de muebles',
-        label: 'Configurador',
-        caption: 'Capas de madera, cubierta y tela.',
+        src: '/images/work/proyecto-cuchaforas/thumb-02.webp',
+        alt: 'Página El Proceso de Cucháforas con los seis momentos del taller',
+        label: 'Proceso',
+        caption: 'Seis momentos del taller.',
       },
       {
-        src: null,
-        alt: 'Formulario de pedido de muebles',
-        label: 'Pedido',
-        caption: 'Resumen de la configuración.',
+        src: '/images/work/proyecto-cuchaforas/thumb-03.webp',
+        alt: 'Ficha de una creadora en Cucháforas con biografía y trabajos',
+        label: 'Creadora',
+        caption: 'Historia, oficio y obras.',
       },
     ],
     gallery: [
       {
-        src: null,
-        alt: 'Ficha de producto de un comedor',
-        label: 'Producto',
-        caption: 'Detalle de medidas y materiales.',
+        src: '/images/work/proyecto-cuchaforas/gallery-01.webp',
+        alt: 'Formulario de contacto de Cucháforas con hCaptcha',
+        label: 'Contacto',
+        caption: 'Formulario propio con hCaptcha y honeypot.',
       },
       {
-        src: null,
-        alt: 'Configurador con cambio de color de madera',
-        label: 'Configurador',
-        caption: 'Vista previa por capas.',
+        src: '/images/work/proyecto-cuchaforas/gallery-02.webp',
+        alt: 'Página del equipo de Cucháforas',
+        label: 'Equipo',
+        caption: 'Equipo interdisciplinario.',
       },
       {
-        src: null,
-        alt: 'Vista móvil del catálogo',
+        src: '/images/work/proyecto-cuchaforas/gallery-03.webp',
+        alt: 'Vista móvil de la portada de Cucháforas',
         label: 'Mobile',
-        caption: 'Catálogo y configuración desde el celular.',
+        caption: 'Portada responsive en el celular.',
+        orientation: 'portrait',
       },
     ],
 
     tech: [
       { name: 'React', color: '#61dafb', role: 'Interfaz' },
-      { name: 'Vite', color: '#646cff', role: 'Build' },
+      { name: 'Vite', color: '#646cff', role: 'Build y prerender' },
       { name: 'TypeScript', color: '#3178c6', role: 'Tipado' },
       { name: 'Tailwind', color: '#38bdf8', role: 'Sistema visual' },
-      { name: 'Fabric.js', color: '#FF6B35', role: 'Canvas del configurador' },
-      { name: 'WordPress API', color: '#21759b', role: 'Catálogo administrable' },
+      { name: 'WordPress', color: '#21759b', role: 'CMS headless' },
+      { name: 'SCF', color: '#00F0FF', role: 'Campos personalizados' },
       { name: 'Hostinger', color: '#673de6', role: 'Hosting' },
     ],
 
     testimonial: null,
 
-    liveUrl: 'https://muebleselromero.cl',
+    liveUrl: 'https://proyectocuchaforas.cl',
     repoUrl: null,
 
     prevSlug: 'aura-torneos',
+    nextSlug: 'up10',
+  },
+
+  {
+    slug: 'up10',
+    order: 4,
+    featured: true,
+    type: 'Revista musical · Medios',
+    name: 'UP10',
+    cover: {
+      src: '/images/work/up10/cover.webp',
+      alt: 'Portada de UP10, revista musical chilena',
+      label: 'Portada',
+    },
+
+    title: 'UP10',
+    titleAccent: 'Revista musical',
+    category: 'Revista musical · Medios · Chile',
+    outcome: 'Un medio musical con identidad propia, no un blog más.',
+    summary:
+      'Noticias, entrevistas, eventos, podcast y el Ranking UP10 conectado a Spotify. Todo administrado desde un CMS headless.',
+    benefit:
+      'El equipo publica desde WordPress y la revista se mantiene rápida, indexable y viva con datos reales de Spotify e Instagram.',
+
+    client: 'UP10',
+    city: 'Chile',
+    location: 'Chile',
+    projectType: 'Revista digital + CMS headless',
+    deliveryTime: '[PLAZO]',
+    package: 'Webs y Plataformas',
+    year: '2026',
+    status: 'En producción',
+
+    description: [
+      'UP10 es una revista musical chilena que desde 2018 cubre la actualidad de la música nacional y latinoamericana: noticias, entrevistas, eventos, podcast y su propio ranking. Su lema es “Más música, menos problemas”.',
+      'El sitio anterior era un WordPress tradicional y no representaba la ambición editorial del medio. Construimos una nueva plataforma con WordPress headless en api.up10.cl, un plugin propio (up10-core) y un frontend en React Router 8, React 19, Vite y Tailwind 4.',
+      'La portada reúne la noticia destacada, lo último, la playlist, el feed de Instagram y el newsletter. El Ranking UP10 se sincroniza con Spotify cada 30 minutos y guarda historial semanal; el feed de Instagram también se actualiza solo desde la API.',
+    ],
+    challenge:
+      'UP10 necesitaba dejar de sentirse como un blog y convertirse en una revista musical con personalidad, capaz de reunir editorial, redes, ranking, podcast y eventos sin que el equipo dependiera de un desarrollador.',
+    challengePoints: [
+      'WordPress tradicional y experiencia de blog.',
+      'Contenido disperso entre noticias, Instagram, Spotify y podcast.',
+      'Ranking semanal actualizado a mano y sin historial.',
+    ],
+    solution:
+      'La plataforma se armó alrededor de un CMS headless propio y un frontend desacoplado, con integraciones reales para que el contenido vivo no dependa de carga manual.',
+    decisions: [
+      {
+        title: 'Identidad editorial propia',
+        text: 'Paleta crema y vino oscuro, tipografía de revista y el número 10 como sistema: 10 noticias, 10 canciones, 10 piezas de Instagram.',
+      },
+      {
+        title: 'CMS headless con contrato tipado',
+        text: 'up10-core registra CPTs, taxonomías, SCF y la API up10/v1. El frontend consume tipos compartidos desde packages/api-client y prerenderiza cada ruta.',
+      },
+      {
+        title: 'Integraciones que se mantienen solas',
+        text: 'Ranking UP10 con Spotify e historial semanal por cron; Instagram con caché y fallback; podcast y YouTube; newsletter y formulario de contacto.',
+      },
+    ],
+    result:
+      'UP10 opera como una revista digital completa: el equipo publica en WordPress, el ranking y el Instagram se actualizan solos y cada nota tiene su HTML, metadatos, OG y RSS listos para compartir.',
+    metrics: [
+      { value: '10', label: 'canciones', note: 'Ranking semanal sincronizado con Spotify' },
+      { value: '10', label: 'piezas IG', note: 'Feed de Instagram con caché y fallback' },
+      { value: '+136k', label: 'seguidores', note: 'Audiencia de marca desde 2018' },
+    ],
+    beforeAfter: {
+      before: [
+        'Blog tradicional poco representativo del medio.',
+        'Ranking UP10 actualizado a mano.',
+        'Instagram y Spotify sin conexión con el sitio.',
+      ],
+      after: [
+        'Portada editorial con noticias, playlist e Instagram.',
+        'Ranking semanal con historial y movimientos.',
+        'CMS headless, prerender y una nota lista para compartir.',
+      ],
+    },
+    scope: [
+      'Portada editorial',
+      'Noticias y categorías',
+      'Entrevistas y eventos',
+      'Ranking UP10 con Spotify',
+      'Feed de Instagram',
+      'Podcast y YouTube',
+      'Newsletter',
+      'Buscador',
+      'Páginas institucionales',
+      'WordPress headless + SCF',
+      'Plugin up10-core',
+      'SEO, OG, RSS y JSON-LD',
+      'Prerender por ruta',
+      'Hardening y cron en Hostinger',
+    ],
+
+    mainImage: {
+      src: '/images/work/up10/hero.webp',
+      alt: 'Portada editorial de UP10 con grilla de noticias musicales',
+      label: 'Portada',
+      caption: 'Portada editorial con noticias destacadas y lo último.',
+    },
+    thumbnails: [
+      {
+        src: '/images/work/up10/thumb-01.webp',
+        alt: 'Ranking UP10 con las diez canciones de la semana',
+        label: 'Ranking',
+        caption: 'Top 10 semanal conectado a Spotify.',
+      },
+      {
+        src: '/images/work/up10/thumb-02.webp',
+        alt: 'Artículo de UP10 con titular, bajada e imagen principal',
+        label: 'Noticia',
+        caption: 'Nota editorial con SEO y OG propios.',
+      },
+      {
+        src: '/images/work/up10/thumb-03.webp',
+        alt: 'Sección de podcast de UP10',
+        label: 'Podcast',
+        caption: 'Episodios y reproductor integrados.',
+      },
+    ],
+    gallery: [
+      {
+        src: '/images/work/up10/gallery-01.webp',
+        alt: 'Archivo de noticias de UP10',
+        label: 'Noticias',
+        caption: 'Archivo editorial con portada y últimas notas.',
+      },
+      {
+        src: '/images/work/up10/gallery-02.webp',
+        alt: 'Portada de UP10 con la noticia destacada y estadísticas de marca',
+        label: 'Inicio',
+        caption: 'Noticia destacada y cifras de la marca.',
+      },
+      {
+        src: '/images/work/up10/gallery-03.webp',
+        alt: 'Vista móvil de la portada de UP10',
+        label: 'Mobile',
+        caption: 'Portada responsive en el celular.',
+        orientation: 'portrait',
+      },
+    ],
+
+    tech: [
+      { name: 'React 19', color: '#61dafb', role: 'Interfaz' },
+      { name: 'React Router 8', color: '#ca4245', role: 'Framework y rutas' },
+      { name: 'Tailwind 4', color: '#38bdf8', role: 'Sistema visual' },
+      { name: 'WordPress', color: '#21759b', role: 'CMS headless' },
+      { name: 'Vite', color: '#646cff', role: 'Build y prerender' },
+      { name: 'TypeScript', color: '#3178c6', role: 'Tipado' },
+      { name: 'SCF', color: '#00F0FF', role: 'Campos personalizados' },
+      { name: 'Spotify API', color: '#1db954', role: 'Ranking UP10' },
+      { name: 'Instagram API', color: '#e1306c', role: 'Feed de Instagram' },
+      { name: 'Hostinger', color: '#673de6', role: 'Hosting y cron' },
+    ],
+
+    testimonial: null,
+
+    liveUrl: 'https://up10.cl',
+    repoUrl: null,
+
+    prevSlug: 'proyecto-cuchaforas',
     nextSlug: 'delomai',
   },
 
   {
     slug: 'delomai',
-    order: 4,
+    order: 5,
     featured: true,
     type: 'Sitio de marca · Cerveza artesanal',
     name: 'Délomai',
     cover: {
-      src: null,
+      src: '/images/work/delomai/cover.webp',
       alt: 'Portada de Délomai, cervecería artesanal de Rancagua',
       label: 'Portada',
     },
@@ -696,26 +869,26 @@ export const projects: Project[] = [
     ],
 
     mainImage: {
-      src: null,
+      src: '/images/work/delomai/hero.webp',
       alt: 'Vista principal del sitio de Délomai',
       label: 'Inicio',
       caption: 'Portada con la fotografía de marca.',
     },
     thumbnails: [
       {
-        src: null,
-        alt: 'Ficha de una variedad de cerveza Délomai',
+        src: '/images/work/delomai/thumb-01.webp',
+        alt: 'Ficha de la variedad Amber Ale de Délomai',
         label: 'Variedad',
         caption: 'Ficha de producto con notas y relato.',
       },
       {
-        src: null,
+        src: '/images/work/delomai/thumb-02.webp',
         alt: 'Página de beerpacks de Délomai',
         label: 'Beerpacks',
         caption: 'Packs y camino a WhatsApp.',
       },
       {
-        src: null,
+        src: '/images/work/delomai/thumb-03.webp',
         alt: 'Historia de la cervecería Délomai',
         label: 'Historia',
         caption: 'About de la marca.',
@@ -723,22 +896,23 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: null,
-        alt: 'Página de inicio de Délomai',
+        src: '/images/work/delomai/gallery-01.webp',
+        alt: 'Sección de valores de la cervecería Délomai',
         label: 'Inicio',
         caption: 'Fotografía y relato de marca.',
       },
       {
-        src: null,
-        alt: 'Ficha de variedad Amber Ale',
+        src: '/images/work/delomai/gallery-02.webp',
+        alt: 'Ficha de la variedad IPA de Délomai',
         label: 'Variedades',
         caption: 'Seis fichas de producto.',
       },
       {
-        src: null,
+        src: '/images/work/delomai/gallery-03.webp',
         alt: 'Vista móvil del sitio Délomai',
         label: 'Mobile',
         caption: 'Navegación y pedido desde el celular.',
+        orientation: 'portrait',
       },
     ],
 
@@ -755,7 +929,7 @@ export const projects: Project[] = [
     liveUrl: 'https://delomai.cl',
     repoUrl: null,
 
-    prevSlug: 'muebles-el-romero',
+    prevSlug: 'up10',
     nextSlug: null,
   },
 ]

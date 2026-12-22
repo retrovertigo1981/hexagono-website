@@ -15,18 +15,13 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap'
 })
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://hexagono8.cl'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'HEXAGONO 8 — Estudio de software para pymes',
   description:
     'Estudio independiente de software para pymes. Construimos sistemas, integraciones y plataformas a medida. Código propio y propiedad del cliente al completar el pago.',
-  // icons: {
-  //   icon: [
-  //     { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-  //     { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-  //     { url: '/icon.svg', type: 'image/svg+xml' },
-  //   ],
-  //   apple: '/apple-icon.png',
-  // },
 }
 
 

@@ -393,7 +393,7 @@ export function Hero() {
                 {drivenWords.map((word, i) => (
                   <div
                     key={i}
-                    className={`dw-item whitespace-nowrap font-black tracking-[-0.045em] md:tracking-[-0.05em] leading-[1.08] flex items-center ${i % 2 !== 0 ? "text-primary" : "text-foreground"}`}
+                    className={`dw-item whitespace-nowrap font-extrabold tracking-[-0.045em] md:tracking-[-0.05em] leading-[1.08] flex items-center ${i % 2 !== 0 ? "text-primary" : "text-foreground"}`}
                     style={{
                       height: drivenWordHeight,
                       fontSize: "clamp(2.05rem, 8.2vw, 5rem)",
@@ -582,7 +582,7 @@ export function Hero() {
               </span>
             </div>
             <div className="mt-2 flex items-end justify-between sm:mt-3">
-              <span className="text-[20px] font-black leading-none tracking-[-0.04em] text-white sm:text-[26px]">
+              <span className="text-[20px] font-extrabold leading-none tracking-[-0.04em] text-white sm:text-[26px]">
                 +24%
               </span>
               <span className="font-mono text-[8px] text-white/30 sm:text-[9px]">

@@ -25,7 +25,7 @@ export function WorkArchive() {
               <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary">
                 01 — Proyectos en producción
               </p>
-              <h1 className="mt-4 text-[clamp(2.8rem,6vw,5rem)] font-black leading-[0.96] tracking-[-0.055em]">
+              <h1 className="mt-4 text-[clamp(2.8rem,6vw,5rem)] font-extrabold leading-[0.96] tracking-[-0.055em]">
                 Trabajo real.
                 <br />
                 <span className="text-primary">Resultados concretos.</span>
@@ -34,12 +34,12 @@ export function WorkArchive() {
 
             <div className="max-w-md md:text-right">
               <p className="text-[14px] leading-[1.8] text-white/40">
-                Cuatro negocios, cuatro problemas distintos. Todos los sitios están en
+                Cinco proyectos, cinco problemas distintos. Todos los sitios están en
                 producción: puedes abrirlos, comprarlos y usarlos hoy.
               </p>
               <div className="mt-6 flex flex-wrap gap-5 md:justify-end">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-[1.35rem] font-black tracking-[-0.03em] text-primary">
+                  <span className="text-[1.35rem] font-extrabold tracking-[-0.03em] text-primary">
                     {String(projects.length).padStart(2, '0')}
                   </span>
                   <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/25">
@@ -47,7 +47,7 @@ export function WorkArchive() {
                   </span>
                 </div>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-[1.35rem] font-black tracking-[-0.03em] text-primary">
+                  <span className="text-[1.35rem] font-extrabold tracking-[-0.03em] text-primary">
                     {String(liveCount).padStart(2, '0')}
                   </span>
                   <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/25">
@@ -55,7 +55,7 @@ export function WorkArchive() {
                   </span>
                 </div>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-[1.35rem] font-black tracking-[-0.03em] text-primary">
+                  <span className="text-[1.35rem] font-extrabold tracking-[-0.03em] text-primary">
                     00
                   </span>
                   <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/25">
@@ -110,7 +110,7 @@ export function WorkArchive() {
                 <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/30">
                   {project.type}
                 </p>
-                <h2 className="mt-2 text-[clamp(1.5rem,2.4vw,2.2rem)] font-black tracking-[-0.04em] text-white">
+                <h2 className="mt-2 text-[clamp(1.5rem,2.4vw,2.2rem)] font-extrabold tracking-[-0.04em] text-white">
                   {project.name}
                 </h2>
                 <p className="mt-2 text-[15px] leading-[1.6] text-white/70">
@@ -169,7 +169,7 @@ export function WorkArchive() {
             <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-primary">
               ¿El próximo caso es el tuyo?
             </p>
-            <p className="mt-2 max-w-2xl text-[clamp(1.35rem,2.4vw,2rem)] font-black leading-[1.05] tracking-[-0.04em]">
+            <p className="mt-2 max-w-2xl text-[clamp(1.35rem,2.4vw,2rem)] font-extrabold leading-[1.05] tracking-[-0.04em]">
               Cuéntame qué se está rompiendo en tu operación.
             </p>
           </div>

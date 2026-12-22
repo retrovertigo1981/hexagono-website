@@ -11,7 +11,7 @@ import { SmoothScroll } from '@/components/Smooth-scroll'
 import { CustomCursor } from '@/components/custom-cursor'
 import { GsapAnimations } from '@/components/gsap-animations'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://hexagono8.vercel.app'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://hexagono8.cl'
 
 // ── Static generation ──────────────────────────────────────────────────────
 

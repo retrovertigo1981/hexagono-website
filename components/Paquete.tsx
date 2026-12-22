@@ -241,7 +241,7 @@ function SolutionCard({ solution }: { solution: Solution }) {
                     <p className={`mt-7 font-mono text-[9px] uppercase tracking-[0.24em] ${TAG_STYLES[solution.accent]}`}>
                         {solution.tag}
                     </p>
-                    <h3 className="mt-2.5 text-[clamp(1.5rem,2.4vw,2.15rem)] font-black leading-[1.02] tracking-[-0.04em] text-white">
+                    <h3 className="mt-2.5 text-[clamp(1.5rem,2.4vw,2.15rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-white">
                         {solution.name}
                     </h3>
                     <p className="mt-3 max-w-md text-[14px] leading-[1.7] text-white/45">
@@ -308,7 +308,7 @@ export function Paquetes() {
                         <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-primary">
                             03 — Líneas de solución
                         </p>
-                        <h2 className="mt-4 text-[clamp(2.5rem,5vw,4rem)] font-black leading-none tracking-[-0.05em]">
+                        <h2 className="mt-4 text-[clamp(2.5rem,5vw,4rem)] font-extrabold leading-none tracking-[-0.05em]">
                             Tecnología a la medida.{' '}
                             <br />
                             <span className="text-primary">Sin humo.</span>

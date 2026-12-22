@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 import gsap from 'gsap'
 import { TextPlugin } from 'gsap/TextPlugin'
 import { CustomCursor } from '@/components/custom-cursor'
+import { Logo } from '@/components/Logo'
 
 gsap.registerPlugin(TextPlugin)
 
@@ -327,10 +328,7 @@ export function UnderConstruction() {
 
       <header className="uc-header relative z-10 border-b border-white/10">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-2.5 md:px-10 md:py-4">
-          <p className="font-mono text-[14px] font-bold tracking-[0.18em] text-foreground md:text-[15px]">
-            {'HEXAGONO 8'}
-            <span className="text-primary">.</span>
-          </p>
+          <Logo variant="cyan" tone="dark" height={36} title="HEXAGONO 8" />
 
           <div className="flex items-center gap-2 border border-white/[0.12] px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-foreground/75 md:gap-2.5 md:px-3 md:text-[12px] md:tracking-[0.2em]">
             <span className="relative flex h-1.5 w-1.5">
@@ -350,7 +348,7 @@ export function UnderConstruction() {
               {'00 — Estado del sitio'}
             </p>
 
-            <h1 className="mt-3 text-[clamp(1.75rem,7.4vw,2.25rem)] font-black leading-[1.0] tracking-[-0.045em] md:mt-5 md:text-[clamp(2rem,4.8vw,3.5rem)]">
+            <h1 className="mt-3 text-[clamp(1.75rem,7.4vw,2.25rem)] font-extrabold leading-[1.0] tracking-[-0.045em] md:mt-5 md:text-[clamp(2rem,4.8vw,3.5rem)]">
               {[
                 { text: 'ESTAMOS', accent: false },
                 { text: 'CONSTRUYENDO', accent: true },
@@ -456,7 +454,7 @@ export function UnderConstruction() {
 
       <footer className="uc-footer relative z-10 border-t border-white/10 px-5 py-2.5 md:px-10 md:py-4">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-1.5 font-mono text-[11px] tracking-[0.1em] text-foreground/70 md:flex-row md:items-center md:justify-between md:text-[12px] md:tracking-[0.12em]">
-          <p>{`© ${year} Hexagono 8 Studio`}</p>
+          <p>{`© ${year} Hexágono 8`}</p>
           <p>Rengo — Rancagua · Santiago, CL</p>
         </div>
       </footer>

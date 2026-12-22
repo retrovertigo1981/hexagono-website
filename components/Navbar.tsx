@@ -8,6 +8,7 @@ import gsap from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { MenuVideo } from "@/components/menu/MenuVideo";
 import { MenuScene, type MenuSceneName } from "@/components/menu/MenuScene";
+import { Logo } from "@/components/Logo";
 
 gsap.registerPlugin(ScrollToPlugin);
 
@@ -57,10 +58,10 @@ const ITEMS: MenuItem[] = [
     num: "01",
     href: "#work",
     kicker: "Proyectos",
-    title: "Cuatro sistemas en producción.",
+    title: "Cinco proyectos en producción.",
     blurb:
-      "Tienda, torneos, catálogo interactivo y sitio de marca. Cada uno resuelve una operación distinta.",
-    meta: ["04 casos", "04 en línea"],
+      "Tienda, torneos, cartografía artística, revista musical y sitio de marca. Cada uno resuelve una operación distinta.",
+    meta: ["05 casos", "05 en línea"],
     preview: {
       kind: "video",
       webm: "/videos/menu/proyectos.webm",
@@ -107,7 +108,7 @@ const ITEMS: MenuItem[] = [
     title: "Respondemos en un día hábil.",
     blurb:
       "Cuéntanos qué se está complicando. Sin formularios eternos, sin permanencia.",
-    meta: ["hola@hexagono.cl", "< 24 horas"],
+    meta: ["hola@hexagono8.cl", "< 24 horas"],
     preview: { kind: "scene", scene: "senal" },
   },
 ];
@@ -249,7 +250,7 @@ export function Navbar() {
                 </span>
                 <span
                   className={[
-                    "text-[clamp(2rem,4.4vw,3.7rem)] font-black leading-[1.14] tracking-[-0.045em] transition-colors duration-300",
+                    "text-[clamp(2rem,4.4vw,3.7rem)] font-extrabold leading-[1.14] tracking-[-0.045em] transition-colors duration-300",
                     i === active
                       ? "text-foreground"
                       : "text-foreground/35 group-hover:text-foreground",
@@ -327,7 +328,7 @@ export function Navbar() {
                   <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-primary">
                     {item.kicker}
                   </p>
-                  <h2 className="mt-3 text-[clamp(1.8rem,2.6vw,2.8rem)] font-black leading-[1.04] tracking-[-0.045em] text-white">
+                  <h2 className="mt-3 text-[clamp(1.8rem,2.6vw,2.8rem)] font-extrabold leading-[1.04] tracking-[-0.045em] text-white">
                     {item.title}
                   </h2>
                   <p className="mt-3 text-[14px] leading-[1.75] text-white/60">
@@ -368,12 +369,10 @@ export function Navbar() {
     >
       <Link
         href="/"
-        className="font-mono text-[15px] font-bold tracking-[0.15rem] text-foreground no-underline"
+        aria-label="Hexágono 8 — Inicio"
+        className="inline-flex items-center no-underline"
       >
-        {"HEXAGONO 8"}
-        <span className="text-primary" style={{ fontSize: "normal" }}>
-          .
-        </span>
+        <Logo variant="cyan" tone="dark" height={36} />
       </Link>
       <div className="flex items-center gap-8">
         <span

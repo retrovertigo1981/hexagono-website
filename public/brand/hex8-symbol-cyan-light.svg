@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" role="img" aria-label="HEXAGONO 8">
+  <title>HEXAGONO 8</title>
+  <g fill="none">
+    <polygon points="44,4 78.641,24 78.641,64 44,84 9.359,64 9.359,24" stroke="#0A0A0A" stroke-width="2.1007" stroke-linejoin="round"/>
+    <path d="M44 44 L18.366 29.2 M44 44 L69.634 29.2 M44 44 L44 73.6" stroke="#FF6B35" stroke-width="1.9957" stroke-linecap="round"/>
+    <path d="M78.641 24 L78.641 64" stroke="#00B8CC" stroke-width="2.6259" stroke-linecap="round"/>
+  </g>
+</svg>

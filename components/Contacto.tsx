@@ -3,7 +3,7 @@
 import { useState } from 'react'
 
 const info = [
-    'hola@hexagono.cl',
+    'hola@hexagono8.cl',
     'Rancagua \u00B7 Santiago, Chile',
     'Respuesta en < 24 horas hábiles',
 ]
@@ -16,8 +16,8 @@ export function Contacto() {
             <div className="max-w-[1300px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-[100px] items-start">
                 {/* Left */}
                 <div className="rv">
-                    <span className="font-mono text-[10px] tracking-[0.3em] text-primary uppercase block mb-5">06 — El primer paso</span>
-                    <h2 className="text-[clamp(2.8rem,5.5vw,4.5rem)] font-[900] tracking-[-0.05em] leading-none text-[var(--hex-black)] mb-6">
+                    <span className="font-mono text-[10px] tracking-[0.3em] text-[var(--hex-black)] uppercase block mb-5">06 — El primer paso</span>
+                    <h2 className="text-[clamp(2.8rem,5.5vw,4.5rem)] font-extrabold tracking-[-0.05em] leading-none text-[var(--hex-black)] mb-6">
                         Hablemos<br />de tu sistema
                     </h2>
                     <p className="text-[15px] leading-[1.9] text-[rgba(10,10,10,0.5)] mb-10">
@@ -27,7 +27,7 @@ export function Contacto() {
                     <div className="flex flex-col gap-4">
                         {info.map((text, i) => (
                             <div key={i} className="flex items-center gap-3.5">
-                                <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-[var(--hex-black)] shrink-0" />
                                 <span className="font-mono text-[11px] tracking-[0.1em] text-[rgba(10,10,10,0.45)]">{text}</span>
                             </div>
                         ))}
@@ -97,7 +97,7 @@ export function Contacto() {
                     </div>
                     <button
                         type="submit"
-                        className="self-start px-9 py-[17px] bg-[var(--hex-black)] text-[var(--hex-white)] font-mono text-[11px] font-bold tracking-[0.12em] uppercase border-none rounded-sm transition-all duration-200 hover:bg-primary hover:-translate-y-0.5"
+                        className="self-start px-9 py-[17px] bg-[var(--hex-black)] text-[var(--hex-white)] font-mono text-[11px] font-bold tracking-[0.12em] uppercase border-none rounded-sm transition-all duration-200 hover:bg-primary hover:text-[var(--hex-black)] hover:-translate-y-0.5"
                     >
                         {'Enviar consulta \u2192'}
                     </button>

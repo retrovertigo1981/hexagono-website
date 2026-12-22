@@ -25,7 +25,7 @@ export function Manifiesto() {
                     <span className="font-mono text-[11px] tracking-[0.3em] text-accent uppercase block mb-6">
                         00 — Lo que resolvemos
                     </span>
-                    <h2 className="text-[clamp(2.8rem,5vw,4.5rem)] font-black tracking-[-0.05em] leading-[1.02] mb-8 text-balance">
+                    <h2 className="text-[clamp(2.8rem,5vw,4.5rem)] font-extrabold tracking-[-0.05em] leading-[1.02] mb-8 text-balance">
                         {'Tu negocio creció. '}
                         <br />
                         {'Tus procesos se quedaron '}
@@ -60,7 +60,7 @@ export function Manifiesto() {
                             className="stat-card bg-card border border-(--hex-border) rounded-sm px-9 py-10 relative overflow-hidden transition-colors duration-300 hover:bg-secondary group"
                         >
                             <div className="absolute top-0 left-0 w-0.75 h-0 bg-primary transition-[height] duration-400 group-hover:h-full" />
-                            <div className="text-[3.5rem] font-black tracking-[-0.05em] text-primary leading-none mb-2">{s.num}</div>
+                            <div className="text-[3.5rem] font-extrabold tracking-[-0.05em] text-primary leading-none mb-2">{s.num}</div>
                             <div className="text-sm text-foreground/40 leading-[1.6]">
                                 <strong className="text-foreground font-semibold block text-[15px] mb-1">{s.title}</strong>
                                 {s.desc}

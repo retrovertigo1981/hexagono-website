@@ -7,23 +7,38 @@ import { GsapAnimations } from '@/components/gsap-animations'
 import { WorkArchive } from '@/components/WorkArchive'
 import { getProjects } from '@/data/projects'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://hexagono8.vercel.app'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://hexagono8.cl'
 
 export const metadata: Metadata = {
   title: 'Proyectos — Casos de estudio · HEXAGONO 8',
   description:
-    'Cuatro proyectos en producción: e-commerce, plataforma de torneos, catálogo interactivo y sitio de marca. Problema, solución y resultado de cada caso.',
+    'Cinco proyectos en producción: e-commerce, plataforma de torneos, cartografía artística digital, revista musical y sitio de marca. Problema, solución y resultado de cada caso.',
   alternates: {
     canonical: `${SITE_URL}/work`,
   },
   openGraph: {
     title: 'Proyectos — Casos de estudio · HEXAGONO 8',
     description:
-      'Cuatro proyectos en producción: e-commerce, plataforma de torneos, catálogo interactivo y sitio de marca.',
+      'Cinco proyectos en producción: e-commerce, plataforma de torneos, cartografía artística digital, revista musical y sitio de marca.',
     url: `${SITE_URL}/work`,
     siteName: 'HEXAGONO 8',
     locale: 'es_CL',
     type: 'website',
+    images: [
+      {
+        url: `${SITE_URL}/opengraph-image.png`,
+        width: 1200,
+        height: 630,
+        alt: 'HEXAGONO 8 — Estudio independiente de software para pymes',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Proyectos — Casos de estudio · HEXAGONO 8',
+    description:
+      'Cinco proyectos en producción: e-commerce, plataforma de torneos, cartografía artística digital, revista musical y sitio de marca.',
+    images: [`${SITE_URL}/opengraph-image.png`],
   },
 }
 
