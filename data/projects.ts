@@ -12,12 +12,36 @@
 
 export type ProjectStatus = 'En producción' | 'En desarrollo' | 'Completado'
 
+export type TechIconName =
+  | 'nextdotjs'
+  | 'typescript'
+  | 'tailwindcss'
+  | 'supabase'
+  | 'vercel'
+  | 'react'
+  | 'vite'
+  | 'wordpress'
+  | 'hostinger'
+  | 'reactrouter'
+  | 'spotify'
+  | 'instagram'
+  | 'astro'
+  | 'css'
+  | 'whatsapp'
+  | 'pwa'
+  | 'webp'
+  | 'scf'
+  | 'tcdex'
+  | 'seo'
+
 export interface TechTag {
   name: string
-  /** Color del dot indicador. Usa un hex o color CSS. */
+  /** Color del dot indicador (fallback si no hay icono). */
   color: string
   /** Qué hace esa tecnología en el proyecto. Se muestra en el detalle. */
   role: string
+  /** Icono del stack en components/tech-icon.tsx. */
+  icon?: TechIconName
 }
 
 export interface ProjectImage {
@@ -279,17 +303,16 @@ export const projects: Project[] = [
         alt: 'Vista móvil del catálogo de sellados',
         label: 'Mobile',
         caption: 'Navegación y compra desde el celular.',
-        orientation: 'portrait',
       },
     ],
 
     tech: [
-      { name: 'Next.js', color: '#ffffff', role: 'Frontend y SSR' },
-      { name: 'TypeScript', color: '#3178c6', role: 'Tipado' },
-      { name: 'Tailwind', color: '#38bdf8', role: 'Sistema visual' },
-      { name: 'Supabase', color: '#3ecf8e', role: 'Datos, auth y almacenamiento' },
-      { name: 'TCGdex', color: '#f2c94c', role: 'Catálogo e imágenes de cartas' },
-      { name: 'Vercel', color: '#ffffff', role: 'Despliegue' },
+      { name: 'Next.js', color: '#ffffff', role: 'Frontend y SSR', icon: 'nextdotjs' },
+      { name: 'TypeScript', color: '#3178c6', role: 'Tipado', icon: 'typescript' },
+      { name: 'Tailwind', color: '#38bdf8', role: 'Sistema visual', icon: 'tailwindcss' },
+      { name: 'Supabase', color: '#3ecf8e', role: 'Datos, auth y almacenamiento', icon: 'supabase' },
+      { name: 'TCGdex', color: '#f2c94c', role: 'Catálogo e imágenes de cartas', icon: 'tcdex' },
+      { name: 'Vercel', color: '#ffffff', role: 'Despliegue', icon: 'vercel' },
     ],
 
     testimonial: null,
@@ -440,12 +463,12 @@ export const projects: Project[] = [
     ],
 
     tech: [
-      { name: 'Next.js', color: '#ffffff', role: 'Frontend' },
-      { name: 'TypeScript', color: '#3178c6', role: 'Tipado' },
-      { name: 'Tailwind', color: '#38bdf8', role: 'Sistema visual' },
-      { name: 'Supabase', color: '#3ecf8e', role: 'Datos y auth' },
-      { name: 'PWA', color: '#00F0FF', role: 'Resiliencia offline' },
-      { name: 'Vercel', color: '#ffffff', role: 'Despliegue' },
+      { name: 'Next.js', color: '#ffffff', role: 'Frontend', icon: 'nextdotjs' },
+      { name: 'TypeScript', color: '#3178c6', role: 'Tipado', icon: 'typescript' },
+      { name: 'Tailwind', color: '#38bdf8', role: 'Sistema visual', icon: 'tailwindcss' },
+      { name: 'Supabase', color: '#3ecf8e', role: 'Datos y auth', icon: 'supabase' },
+      { name: 'PWA', color: '#00F0FF', role: 'Resiliencia offline', icon: 'pwa' },
+      { name: 'Vercel', color: '#ffffff', role: 'Despliegue', icon: 'vercel' },
     ],
 
     testimonial: null,
@@ -598,13 +621,13 @@ export const projects: Project[] = [
     ],
 
     tech: [
-      { name: 'React', color: '#61dafb', role: 'Interfaz' },
-      { name: 'Vite', color: '#646cff', role: 'Build y prerender' },
-      { name: 'TypeScript', color: '#3178c6', role: 'Tipado' },
-      { name: 'Tailwind', color: '#38bdf8', role: 'Sistema visual' },
-      { name: 'WordPress', color: '#21759b', role: 'CMS headless' },
-      { name: 'SCF', color: '#00F0FF', role: 'Campos personalizados' },
-      { name: 'Hostinger', color: '#673de6', role: 'Hosting' },
+      { name: 'React', color: '#61dafb', role: 'Interfaz', icon: 'react' },
+      { name: 'Vite', color: '#646cff', role: 'Build y prerender', icon: 'vite' },
+      { name: 'TypeScript', color: '#3178c6', role: 'Tipado', icon: 'typescript' },
+      { name: 'Tailwind', color: '#38bdf8', role: 'Sistema visual', icon: 'tailwindcss' },
+      { name: 'WordPress', color: '#21759b', role: 'CMS headless', icon: 'wordpress' },
+      { name: 'SCF', color: '#00F0FF', role: 'Campos personalizados', icon: 'scf' },
+      { name: 'Hostinger', color: '#673de6', role: 'Hosting', icon: 'hostinger' },
     ],
 
     testimonial: null,
@@ -759,16 +782,16 @@ export const projects: Project[] = [
     ],
 
     tech: [
-      { name: 'React 19', color: '#61dafb', role: 'Interfaz' },
-      { name: 'React Router 8', color: '#ca4245', role: 'Framework y rutas' },
-      { name: 'Tailwind 4', color: '#38bdf8', role: 'Sistema visual' },
-      { name: 'WordPress', color: '#21759b', role: 'CMS headless' },
-      { name: 'Vite', color: '#646cff', role: 'Build y prerender' },
-      { name: 'TypeScript', color: '#3178c6', role: 'Tipado' },
-      { name: 'SCF', color: '#00F0FF', role: 'Campos personalizados' },
-      { name: 'Spotify API', color: '#1db954', role: 'Ranking UP10' },
-      { name: 'Instagram API', color: '#e1306c', role: 'Feed de Instagram' },
-      { name: 'Hostinger', color: '#673de6', role: 'Hosting y cron' },
+      { name: 'React 19', color: '#61dafb', role: 'Interfaz', icon: 'react' },
+      { name: 'React Router 8', color: '#ca4245', role: 'Framework y rutas', icon: 'reactrouter' },
+      { name: 'Tailwind 4', color: '#38bdf8', role: 'Sistema visual', icon: 'tailwindcss' },
+      { name: 'WordPress', color: '#21759b', role: 'CMS headless', icon: 'wordpress' },
+      { name: 'Vite', color: '#646cff', role: 'Build y prerender', icon: 'vite' },
+      { name: 'TypeScript', color: '#3178c6', role: 'Tipado', icon: 'typescript' },
+      { name: 'SCF', color: '#00F0FF', role: 'Campos personalizados', icon: 'scf' },
+      { name: 'Spotify API', color: '#1db954', role: 'Ranking UP10', icon: 'spotify' },
+      { name: 'Instagram API', color: '#e1306c', role: 'Feed de Instagram', icon: 'instagram' },
+      { name: 'Hostinger', color: '#673de6', role: 'Hosting y cron', icon: 'hostinger' },
     ],
 
     testimonial: null,
@@ -917,11 +940,11 @@ export const projects: Project[] = [
     ],
 
     tech: [
-      { name: 'Astro', color: '#ff5d01', role: 'Sitio estático' },
-      { name: 'CSS', color: '#663399', role: 'Sistema visual' },
-      { name: 'WebP', color: '#00F0FF', role: 'Optimización de imágenes' },
-      { name: 'WhatsApp', color: '#25d366', role: 'Canal de pedido' },
-      { name: 'SEO / OG', color: '#00F0FF', role: 'Indexación y compartir' },
+      { name: 'Astro', color: '#ff5d01', role: 'Sitio estático', icon: 'astro' },
+      { name: 'CSS', color: '#663399', role: 'Sistema visual', icon: 'css' },
+      { name: 'WebP', color: '#00F0FF', role: 'Optimización de imágenes', icon: 'webp' },
+      { name: 'WhatsApp', color: '#25d366', role: 'Canal de pedido', icon: 'whatsapp' },
+      { name: 'SEO / OG', color: '#00F0FF', role: 'Indexación y compartir', icon: 'seo' },
     ],
 
     testimonial: null,
